@@ -51,6 +51,14 @@ The rules live in [`bindings.ts`](./src/bindings.ts) so the Node can apply the s
 for them is `HubApi` in [`@treyam/contracts/hub`](../../packages/contracts/src/hub.ts). Another
 account's device or project answers 404, the same as a missing one, so ids do not leak.
 
+## Running
+
+`pnpm --filter @treyam/hub start` applies the migrations in [`schema/`](./schema) and serves the API.
+It reads `TREYAM_HUB_DATABASE_URL`, `TREYAM_HUB_CLERK_SECRET_KEY` (the same Clerk instance as
+TREYAM Connect), and optionally `TREYAM_HUB_CLERK_AUDIENCE`, `TREYAM_HUB_HOST` (default
+`127.0.0.1`) and `TREYAM_HUB_PORT` (default `8790`). An account is created the first time its Clerk
+user signs in.
+
 ## Security rules
 
 - Nodes dial out to the Hub; the Hub never needs inbound access to a user's machine.

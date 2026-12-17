@@ -26,18 +26,28 @@
     "./http": {
       "types": "./src/http.ts",
       "import": "./src/http.ts"
+    },
+    "./Accounts": {
+      "types": "./src/Accounts.ts",
+      "import": "./src/Accounts.ts"
+    },
+    "./ClerkIdentity": {
+      "types": "./src/ClerkIdentity.ts",
+      "import": "./src/ClerkIdentity.ts"
     }
   },
   "scripts": {
-    "test": "vp test run --config ../../vite.config.ts --dir ."
+    "test": "vp test run --config ../../vite.config.ts --dir .",
+    "start": "node src/main.ts"
   },
   "dependencies": {
+    "@clerk/backend": "catalog:",
+    "@effect/platform-node": "catalog:",
     "@effect/sql-pg": "catalog:",
     "@treyam/contracts": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@electric-sql/pglite": "0.3.15",
     "@types/node": "catalog:",
