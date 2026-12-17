@@ -297,6 +297,14 @@
       "types": "./src/relayJwt.ts",
       "import": "./src/relayJwt.ts"
     },
+    "./hubBindings": {
+      "types": "./src/hubBindings.ts",
+      "import": "./src/hubBindings.ts"
+    },
+    "./hubGateway": {
+      "types": "./src/hubGateway.ts",
+      "import": "./src/hubGateway.ts"
+    },
     "./oauthScope": {
       "types": "./src/oauthScope.ts",
       "import": "./src/oauthScope.ts"

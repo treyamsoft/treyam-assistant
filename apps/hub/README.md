@@ -46,7 +46,7 @@ with that key ([`pairing.ts`](./src/pairing.ts)). A device serves nothing until 
   project can get a narrower (or wider) permission or folder list.
 - Permission levels nest: read < write < run < full. An empty folder list allows any folder.
 
-The rules live in [`bindings.ts`](./src/bindings.ts) so the Node can apply the same ones, and
+The rules live in [`hubBindings.ts`](../../packages/shared/src/hubBindings.ts) so the Node can apply the same ones, and
 [`DeviceRegistry.ts`](./src/DeviceRegistry.ts) holds pairing, binding and revoking. The HTTP API
 for them is `HubApi` in [`@treyam/contracts/hub`](../../packages/contracts/src/hub.ts). Another
 account's device or project answers 404, the same as a missing one, so ids do not leak.
@@ -62,6 +62,12 @@ user signs in.
 On the machine to pair, `treyam hub pair <code> --url <hub>` sends the code with the public half of
 the Node's existing environment key; `treyam hub status` and `treyam hub forget` show and drop the
 pairing.
+
+A paired Node keeps a WebSocket open to `/v1/gateway`: it signs the Hub's challenge with its device
+key, then receives its bindings, again whenever they change, and `revoked` when the device is
+revoked. The Node checks Hub work against those bindings itself (`HubGateway.allows` in
+`apps/server`). Change notices are in-process, so a Hub run as several processes needs a shared
+channel such as Postgres `LISTEN/NOTIFY` first.
 
 ## Security rules
 

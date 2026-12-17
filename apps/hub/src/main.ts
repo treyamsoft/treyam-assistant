@@ -19,6 +19,7 @@ import * as HttpRouter from "effect/http/HttpRouter";
 import * as Accounts from "./Accounts.ts";
 import * as ClerkIdentity from "./ClerkIdentity.ts";
 import * as DeviceRegistry from "./DeviceRegistry.ts";
+import * as Gateway from "./Gateway.ts";
 import * as HubSql from "./HubSql.ts";
 import { layerRoutes } from "./http.ts";
 import * as PgDeviceStore from "./PgDeviceStore.ts";
@@ -49,11 +50,16 @@ const layerServer = Layer.unwrap(
   }),
 );
 
-const layerHub = HttpRouter.serve(layerRoutes).pipe(
+const layerHub = HttpRouter.serve(Layer.mergeAll(layerRoutes, Gateway.layerRoute)).pipe(
   Layer.provide([
-    DeviceRegistry.layer.pipe(Layer.provide([PgDeviceStore.layer, SecureRandom.layerWebCrypto])),
+    DeviceRegistry.layer,
     Accounts.layerSessions.pipe(Layer.provide([layerIdentity, Accounts.layerPgStore])),
     Etag.layerWeak,
+  ]),
+  Layer.provideMerge([
+    PgDeviceStore.layer,
+    DeviceRegistry.layerDeviceChanges,
+    SecureRandom.layerWebCrypto,
   ]),
   Layer.provide(Layer.effectDiscard(HubSql.migrate())),
   Layer.provide([layerSql, layerServer, NodeServices.layer]),

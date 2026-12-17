@@ -27,6 +27,7 @@ const routes = layerRoutes.pipe(
           ]),
         ),
         SecureRandom.layerWebCrypto,
+        DeviceRegistry.layerDeviceChanges,
       ]),
     ),
   ),

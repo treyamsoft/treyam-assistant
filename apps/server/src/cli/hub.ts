@@ -16,16 +16,9 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import { getOrCreateEnvironmentKeyPairFromSecretStore } from "../cloud/environmentKeys.ts";
+import { encodeHubDevice, HUB_DEVICE_SECRET, readHubDevice } from "../hub/HubDevice.ts";
 import { projectLocationFlags } from "./config.ts";
 import { runCloudCommand } from "./connect.ts";
-
-const HUB_DEVICE_SECRET = "hub-device";
-
-const HubDeviceRecord = Schema.fromJsonString(
-  Schema.Struct({ hubUrl: Schema.String, deviceId: Schema.String, name: Schema.String }),
-);
-const encodeRecord = Schema.encodeEffect(HubDeviceRecord);
-const decodeRecord = Schema.decodeUnknownEffect(HubDeviceRecord);
 
 export class HubPairingError extends Schema.TaggedError<HubPairingError>()("HubPairingError", {
   detail: Schema.String,
@@ -45,13 +38,6 @@ const rawPublicKey = (spkiPem: string) =>
 
 const hubOs = (platform: NodeJS.Platform): HubDeviceOs =>
   platform === "darwin" ? "macos" : platform === "win32" ? "windows" : "linux";
-
-const readRecord = Effect.gen(function* () {
-  const secrets = yield* ServerSecretStore.ServerSecretStore;
-  const stored = yield* secrets.get(HUB_DEVICE_SECRET);
-  if (Option.isNone(stored)) return Option.none();
-  return Option.some(yield* decodeRecord(new TextDecoder().decode(stored.value)));
-});
 
 const pairCommand = Command.make("pair", {
   ...projectLocationFlags,
@@ -101,10 +87,10 @@ const pairCommand = Command.make("pair", {
         const device = yield* HttpClientResponse.filterStatusOk(response).pipe(
           Effect.flatMap(HttpClientResponse.schemaBodyJson(HubDevice)),
         );
-        const record = yield* encodeRecord({ hubUrl, deviceId: device.id, name: device.name });
+        const record = yield* encodeHubDevice({ hubUrl, deviceId: device.id, name: device.name });
         yield* secrets.set(HUB_DEVICE_SECRET, new TextEncoder().encode(record));
         yield* Console.log(
-          `✓ Paired as ${device.name}\n\nNext\n  Bind it to your account or to a project in the app. Until then it serves nothing.`,
+          `✓ Paired as ${device.name}\n\nNext\n  Bind it to your account or to a project in the app, then restart TREYAM so it connects. Until then it serves nothing.`,
         );
       }),
     ),
@@ -117,7 +103,7 @@ const statusCommand = Command.make("status", { ...projectLocationFlags }).pipe(
     runCloudCommand(
       flags,
       Effect.gen(function* () {
-        const record = yield* readRecord;
+        const record = yield* readHubDevice;
         yield* Console.log(
           Option.match(record, {
             onNone: () => "Not paired with a Hub.",

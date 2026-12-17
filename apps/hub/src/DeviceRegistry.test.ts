@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as TestClock from "effect/testing/TestClock";
 
-import { folderAllowed, permits, projectAccess } from "./bindings.ts";
+import { folderAllowed, permits, projectAccess } from "@treyam/shared/hubBindings";
 import * as DeviceRegistry from "./DeviceRegistry.ts";
 import { HubSql, migrate } from "./HubSql.ts";
 import * as PgDeviceStore from "./PgDeviceStore.ts";
@@ -31,7 +31,11 @@ const projects = new Map([
   [ids.bobProject, ids.bob],
 ]);
 const memoryLayer = DeviceRegistry.layer.pipe(
-  Layer.provide([DeviceRegistry.layerMemoryStore(projects), SecureRandom.layerWebCrypto]),
+  Layer.provide([
+    DeviceRegistry.layerMemoryStore(projects),
+    SecureRandom.layerWebCrypto,
+    DeviceRegistry.layerDeviceChanges,
+  ]),
 );
 
 const seedPostgres = Effect.gen(function* () {
@@ -55,7 +59,11 @@ const seedPostgres = Effect.gen(function* () {
   }
 });
 const postgresLayer = DeviceRegistry.layer.pipe(
-  Layer.provide([PgDeviceStore.layer, SecureRandom.layerWebCrypto]),
+  Layer.provide([
+    PgDeviceStore.layer,
+    SecureRandom.layerWebCrypto,
+    DeviceRegistry.layerDeviceChanges,
+  ]),
   Layer.provideMerge(Layer.effectDiscard(seedPostgres)),
   Layer.provide([PgliteHubSql.layer, NodeServices.layer]),
 );
