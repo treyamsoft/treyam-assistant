@@ -22,6 +22,10 @@
     "./server/makeArtifactStore": {
       "types": "./src/server/makeArtifactStore.ts",
       "import": "./src/server/makeArtifactStore.ts"
+    },
+    "./server/moveArtifacts": {
+      "types": "./src/server/moveArtifacts.ts",
+      "import": "./src/server/moveArtifacts.ts"
     }
   },
   "scripts": {
