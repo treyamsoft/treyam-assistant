@@ -3012,6 +3012,8 @@ export const CLAUDE_READ_ONLY_T3_MCP_ALLOWED_TOOLS: ReadonlyArray<string> = [
   "mcp__treyam__treyam_environment_links",
   "mcp__treyam__treyam_mcp_servers_read",
   "mcp__treyam__treyam_theme_read",
+  "mcp__treyam__treyam_memory_list",
+  "mcp__treyam__treyam_memory_read",
   "mcp__treyam__treyam_widget_list",
   "mcp__treyam__html_preview",
   "mcp__treyam__html_render",

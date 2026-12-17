@@ -1530,6 +1530,42 @@
       }
     ]
   ],
+  "8872c3eaaf344bba": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已检查项目记忆 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "7ff8011112960267": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试检查项目记忆 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "a8b5f5b0f73b8bd6": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已更新项目记忆 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "d33e301f1d5fa0c1": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试更新项目记忆 ", ["count"], " 次"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",

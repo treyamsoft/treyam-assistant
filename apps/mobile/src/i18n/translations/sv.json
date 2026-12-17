@@ -6164,6 +6164,46 @@
       }
     ]
   ],
+  "8872c3eaaf344bba": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kontrollerade projektminnet ", ["count"], " gång"],
+        "other": ["Kontrollerade projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "7ff8011112960267": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte kontrollera projektminnet ", ["count"], " gång"],
+        "other": ["Försökte kontrollera projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "a8b5f5b0f73b8bd6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Uppdaterade projektminnet ", ["count"], " gång"],
+        "other": ["Uppdaterade projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "d33e301f1d5fa0c1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte uppdatera projektminnet ", ["count"], " gång"],
+        "other": ["Försökte uppdatera projektminnet ", ["count"], " gånger"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",

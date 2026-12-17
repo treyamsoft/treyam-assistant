@@ -55,6 +55,8 @@ export type TreyamMcpToolSummaryAction =
   | "environment-link"
   | "environment-unlink"
   | "environment-update"
+  | "memory-read"
+  | "memory-write"
   | "theme-read"
   | "theme-set"
   | "widget-set"
@@ -477,6 +479,12 @@ const TREYAM_MCP_TOOL_DEFINITIONS = {
     ["Update", "Updating", "Updated", "environment preferences"],
     "environment-update",
   ),
+  treyam_memory_list: tool(["List", "Listing", "Listed", "project memory"], "memory-read"),
+  treyam_memory_read: tool(["Read", "Reading", "Read", "project memory"], "memory-read"),
+  treyam_memory_write: tool(["Save", "Saving", "Saved", "project memory"], "memory-write"),
+  treyam_memory_append: tool(["Save", "Saving", "Saved", "project memory"], "memory-write"),
+  treyam_memory_replace: tool(["Update", "Updating", "Updated", "project memory"], "memory-write"),
+  treyam_memory_delete: tool(["Delete", "Deleting", "Deleted", "project memory"], "memory-write"),
   treyam_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   treyam_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
   treyam_widget_set: tool(["Set", "Setting", "Set", "a Home Screen widget"], "widget-set"),

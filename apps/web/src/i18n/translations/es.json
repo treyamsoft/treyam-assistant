@@ -1728,6 +1728,46 @@
       }
     ]
   ],
+  "8872c3eaaf344bba": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Consultó la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Consultó la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "7ff8011112960267": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó consultar la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Intentó consultar la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "a8b5f5b0f73b8bd6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Actualizó la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Actualizó la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
+  "d33e301f1d5fa0c1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Intentó actualizar la memoria del proyecto ", ["count"], " vez"],
+        "other": ["Intentó actualizar la memoria del proyecto ", ["count"], " veces"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",

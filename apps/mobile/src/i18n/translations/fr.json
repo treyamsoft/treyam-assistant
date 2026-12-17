@@ -6241,6 +6241,46 @@
       }
     ]
   ],
+  "8872c3eaaf344bba": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Mémoire du projet vérifiée ", ["count"], " fois"],
+        "other": ["Mémoire du projet vérifiée ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "7ff8011112960267": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de vérifier la mémoire du projet ", ["count"], " fois"],
+        "other": ["Tentative de vérifier la mémoire du projet ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "a8b5f5b0f73b8bd6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Mémoire du projet mise à jour ", ["count"], " fois"],
+        "other": ["Mémoire du projet mise à jour ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "d33e301f1d5fa0c1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de mettre à jour la mémoire du projet ", ["count"], " fois"],
+        "other": ["Tentative de mettre à jour la mémoire du projet ", ["count"], " fois"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",
