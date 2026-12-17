@@ -66,7 +66,10 @@ pairing.
 A paired Node keeps a WebSocket open to `/v1/gateway`: it signs the Hub's challenge with its device
 key, then receives its bindings, again whenever they change, and `revoked` when the device is
 revoked. The Node checks Hub work against those bindings itself (`HubGateway.allows` in
-`apps/server`). Change notices are in-process, so a Hub run as several processes needs a shared
+`apps/server`). `POST /v1/projects/:projectId/threads` sends a thread down that connection. The machine starts it
+only in a folder its binding allows and that is a TREYAM project there, with the project's default
+model; the binding's level sets the agent mode (read: plan only, write: ask before changes, run:
+edits auto-accepted, full: full access). Change notices and live connections are in-process, so a Hub run as several processes needs a shared
 channel such as Postgres `LISTEN/NOTIFY` first.
 
 ## Security rules

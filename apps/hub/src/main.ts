@@ -53,6 +53,7 @@ const layerServer = Layer.unwrap(
 const layerHub = HttpRouter.serve(Layer.mergeAll(layerRoutes, Gateway.layerRoute)).pipe(
   Layer.provide([
     DeviceRegistry.layer,
+    Gateway.layer,
     Accounts.layerSessions.pipe(Layer.provide([layerIdentity, Accounts.layerPgStore])),
     Etag.layerWeak,
   ]),

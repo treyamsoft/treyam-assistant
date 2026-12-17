@@ -96,6 +96,28 @@ export class HubDeviceKeyInUseError extends Schema.TaggedError<HubDeviceKeyInUse
   { httpApiStatus: 409 },
 ) {}
 
+export class HubDeviceOfflineError extends Schema.TaggedError<HubDeviceOfflineError>()(
+  "HubDeviceOfflineError",
+  {},
+  { httpApiStatus: 409 },
+) {}
+
+/** The machine said no: it is not bound for this, or it could not start the thread. */
+export class HubThreadRefusedError extends Schema.TaggedError<HubThreadRefusedError>()(
+  "HubThreadRefusedError",
+  { reason: Schema.String },
+  { httpApiStatus: 403 },
+) {}
+
+export const HubStartThreadRequest = Schema.Struct({
+  deviceId: Uuid,
+  /** Absolute folder on the machine; it must be a TREYAM project there. */
+  folder: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(1024)),
+  prompt: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(100_000)),
+  title: Schema.optional(Schema.String.check(Schema.isMaxLength(200))),
+});
+export type HubStartThreadRequest = typeof HubStartThreadRequest.Type;
+
 export class HubAccountPrincipal extends Context.Service<
   HubAccountPrincipal,
   { readonly accountId: string }
@@ -153,6 +175,17 @@ const HubDevicesGroup = HttpApiGroup.make("devices")
   )
   .middleware(HubAccountAuth);
 
+const HubThreadsGroup = HttpApiGroup.make("threads")
+  .add(
+    HttpApiEndpoint.post("startThread", "/v1/projects/:projectId/threads", {
+      params: Schema.Struct({ projectId: Uuid }),
+      payload: HubStartThreadRequest,
+      success: Schema.Struct({ threadId: Schema.String }),
+      error: [HubNotFoundError, HubDeviceOfflineError, HubThreadRefusedError],
+    }).annotate(OpenApi.Summary, "Start a thread for a project on one of its machines"),
+  )
+  .middleware(HubAccountAuth);
+
 const HubPairingGroup = HttpApiGroup.make("pairing").add(
   HttpApiEndpoint.post("pair", "/v1/devices/pair", {
     payload: HubPairingRequest,
@@ -161,7 +194,11 @@ const HubPairingGroup = HttpApiGroup.make("pairing").add(
   }).annotate(OpenApi.Summary, "Pair a Node with the account that issued the code"),
 );
 
-export class HubApi extends HttpApi.make("hub").add(HubDevicesGroup, HubPairingGroup) {}
+export class HubApi extends HttpApi.make("hub").add(
+  HubDevicesGroup,
+  HubThreadsGroup,
+  HubPairingGroup,
+) {}
 
 /**
  * The gateway a paired Node keeps open to the Hub. The Hub sends a challenge; the Node answers with
@@ -174,15 +211,35 @@ export const HubGatewayHubMessage = Schema.Union([
   Schema.Struct({ type: Schema.Literal("challenge"), nonce: Schema.String }),
   Schema.Struct({ type: Schema.Literal("bindings"), bindings: Schema.Array(HubDeviceBinding) }),
   Schema.Struct({ type: Schema.Literal("revoked") }),
+  Schema.Struct({
+    type: Schema.Literal("startThread"),
+    requestId: Schema.String,
+    projectId: Schema.String,
+    folder: Schema.String,
+    prompt: Schema.String,
+    title: Schema.optional(Schema.String),
+  }),
 ]);
 export type HubGatewayHubMessage = typeof HubGatewayHubMessage.Type;
 
-export const HubGatewayNodeMessage = Schema.Struct({
-  type: Schema.Literal("hello"),
-  deviceId: Schema.String.check(Schema.isMaxLength(64)),
-  /** base64url Ed25519 signature over `treyam-hub-handshake\n{deviceId}\n{nonce}`. */
-  signature: Schema.String.check(Schema.isMaxLength(128)),
-});
+export const HubGatewayNodeMessage = Schema.Union([
+  Schema.Struct({
+    type: Schema.Literal("hello"),
+    deviceId: Schema.String.check(Schema.isMaxLength(64)),
+    /** base64url Ed25519 signature over `treyam-hub-handshake\n{deviceId}\n{nonce}`. */
+    signature: Schema.String.check(Schema.isMaxLength(128)),
+  }),
+  Schema.Struct({
+    type: Schema.Literal("threadStarted"),
+    requestId: Schema.String,
+    threadId: Schema.String,
+  }),
+  Schema.Struct({
+    type: Schema.Literal("threadRefused"),
+    requestId: Schema.String,
+    reason: Schema.String.check(Schema.isMaxLength(500)),
+  }),
+]);
 export type HubGatewayNodeMessage = typeof HubGatewayNodeMessage.Type;
 
 export function hubHandshakeMessage(deviceId: string, nonce: string): Uint8Array<ArrayBuffer> {
