@@ -1,10 +1,9 @@
 name: CI
 
+# Paused in the TREYAM fork: every job targets T3's Blacksmith runners, which this repo
+# does not have. Run by hand once runners exist; full CI returns before the public release.
 on:
-  pull_request:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
