@@ -54,7 +54,7 @@ jobs:
   ios-testflight:
     name: iOS TestFlight
     if: github.repository == 'treyamsoft/treyam-assistant' && (github.event_name == 'push' || inputs.platform == 'ios' || inputs.platform == 'all')
-    runs-on: macos-latest
+    runs-on: xcode-27
     timeout-minutes: 60
     permissions:
       contents: read
@@ -91,6 +91,7 @@ jobs:
       - name: Select Xcode 27.1
         run: |
           xcode=/Applications/Xcode_27.1.app
+          [ -d "$xcode" ] || xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
           if [ ! -d "$xcode" ]; then
             ls -d /Applications/Xcode*.app
             echo "::error::Xcode 27.1 is not on this runner."
