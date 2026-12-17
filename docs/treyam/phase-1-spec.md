@@ -12,23 +12,23 @@ bindings, connectors and the scheduler.
 
 ## Claude Projects features to match
 
-| Area | Feature | Phase 1 |
-| --- | --- | --- |
-| Conversation | One project chat per project, talking to a coordinator | Yes |
-| Conversation | Coordinator routes asks to new or existing threads and reports back | Yes |
-| Conversation | One thread per task, each its own agent session on its own branch | Yes |
-| Conversation | Thread states: working, blocked, review ready, done, failed, stopped | Yes |
-| Conversation | Progress checklist, reactions, decision cards | Yes |
-| Conversation | Threads message each other and the coordinator | Yes |
-| Context | Project instructions | Yes |
-| Context | Shared memory: `MEMORY.md` index plus one note per subject | Yes |
-| Context | Library of uploads and thread outputs | Yes |
-| Code | Several repos per project; branches, tests, draft PRs, PR watching | Yes |
-| Tools | MCP connectors per project | Yes |
-| Devices | Use the user's own machines | Yes (Nodes) |
-| Automation | Scheduled tasks and self-reminders | Yes |
-| Settings | Model and effort per coordinator and thread; usage per project | Yes |
-| Access | Steer from phone; work continues when the laptop is closed | Yes |
+| Area         | Feature                                                              | Phase 1     |
+| ------------ | -------------------------------------------------------------------- | ----------- |
+| Conversation | One project chat per project, talking to a coordinator               | Yes         |
+| Conversation | Coordinator routes asks to new or existing threads and reports back  | Yes         |
+| Conversation | One thread per task, each its own agent session on its own branch    | Yes         |
+| Conversation | Thread states: working, blocked, review ready, done, failed, stopped | Yes         |
+| Conversation | Progress checklist, reactions, decision cards                        | Yes         |
+| Conversation | Threads message each other and the coordinator                       | Yes         |
+| Context      | Project instructions                                                 | Yes         |
+| Context      | Shared memory: `MEMORY.md` index plus one note per subject           | Yes         |
+| Context      | Library of uploads and thread outputs                                | Yes         |
+| Code         | Several repos per project; branches, tests, draft PRs, PR watching   | Yes         |
+| Tools        | MCP connectors per project                                           | Yes         |
+| Devices      | Use the user's own machines                                          | Yes (Nodes) |
+| Automation   | Scheduled tasks and self-reminders                                   | Yes         |
+| Settings     | Model and effort per coordinator and thread; usage per project       | Yes         |
+| Access       | Steer from phone; work continues when the laptop is closed           | Yes         |
 
 ## What TREYAM adds
 

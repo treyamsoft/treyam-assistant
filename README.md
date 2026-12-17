@@ -16,11 +16,11 @@ See the [phase 1 spec](./docs/treyam/phase-1-spec.md).
 
 ## How it fits together
 
-| Layer | What it is | Where it lives |
-| --- | --- | --- |
-| **Hub** | Accounts, projects, project chat, coordinator, threads, memory, library, device registry, connectors, scheduler | `apps/hub` (new) |
-| **Node** | Runs on each device you connect (Mac, Windows, Linux, server, VPS) and drives the agent harnesses there | `apps/server` (from the T3 Code fork) |
-| **Clients** | Web, desktop (Electron) and mobile (Expo) apps | `apps/web`, `apps/desktop`, `apps/mobile` |
+| Layer       | What it is                                                                                                      | Where it lives                            |
+| ----------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| **Hub**     | Accounts, projects, project chat, coordinator, threads, memory, library, device registry, connectors, scheduler | `apps/hub` (new)                          |
+| **Node**    | Runs on each device you connect (Mac, Windows, Linux, server, VPS) and drives the agent harnesses there         | `apps/server` (from the T3 Code fork)     |
+| **Clients** | Web, desktop (Electron) and mobile (Expo) apps                                                                  | `apps/web`, `apps/desktop`, `apps/mobile` |
 
 Devices can be bound to your whole account (every project may use them) or to specific projects
 only. Project memory and files can be stored in the Hub or in your own Google Drive.
