@@ -9,6 +9,8 @@ export type ThreadActionMenuId =
   | "popout"
   | "new-thread-on-branch"
   | "turn-into-project"
+  | "project-chat"
+  | "stop-project-chat"
   | "project-settings"
   | "pin"
   | "unpin"
@@ -140,6 +142,8 @@ export interface ThreadActionMenuState {
   readonly canMoveWorkspace?: boolean;
   /** A No project thread with its own folder, on a server that can promote it. */
   readonly canTurnIntoProject?: boolean;
+  /** Whether this is its project's chat; omitted where the choice is not offered. */
+  readonly isProjectChat?: boolean | undefined;
   /** Only for the open thread's menu: elsewhere these shortcuts would act on another thread. */
   readonly shortcutLabel?: (command: KeybindingCommand) => string | null;
 }
@@ -288,6 +292,26 @@ function snoozeChildren(
       label: resolve(msg("Custom…")),
       separatorBefore: presets.length > 0,
     },
+  ];
+}
+
+function projectChatItems(
+  isProjectChat: boolean | undefined,
+  resolve: MessageResolver,
+): ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> {
+  if (isProjectChat === undefined) return [];
+  return [
+    isProjectChat
+      ? {
+          id: "stop-project-chat",
+          label: resolve(msg("Stop using as project chat")),
+          icon: "message-square",
+        }
+      : {
+          id: "project-chat",
+          label: resolve(msg("Use as project chat")),
+          icon: "message-square",
+        },
   ];
 }
 
@@ -446,6 +470,7 @@ export function buildSidebarThreadMenuItems(
           },
         ]
       : []),
+    ...projectChatItems(state.isProjectChat, resolve).map(({ icon: _icon, ...item }) => item),
   ];
   const handOff: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = [
     ...(state.canContinueElsewhere
@@ -659,6 +684,7 @@ export function buildThreadActionMenuItems(
           },
         ]
       : []),
+    ...projectChatItems(state.isProjectChat, resolve),
     ...(state.supports.autoSettleOptOut
       ? [
           {

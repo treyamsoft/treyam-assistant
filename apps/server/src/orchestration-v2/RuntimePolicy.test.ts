@@ -6,6 +6,7 @@ import {
   type ManagedPolicySummary,
   type ModelSelection,
   type OrchestrationV2AppThread,
+  PROJECT_CHAT_TAG,
   ProjectId,
   ProviderInstanceId,
   type RuntimeMode,
@@ -218,12 +219,18 @@ it.effect("resolves the checkpoint root without walking the workspace until turn
   }).pipe(Effect.provide(layerWithPolicy(undefined, { workspaceFolders })));
 });
 
-it.effect("gives a turn the project's own instructions over the environment's", () =>
+it.effect("gives a turn the project's own instructions, and coordination in the project chat", () =>
   Effect.gen(function* () {
     const policy = yield* RuntimePolicy.RuntimePolicyV2;
     const thread = makeThread({ now: yield* DateTime.now, worktreePath: null });
     const turn = yield* policy.resolve({ thread, modelSelection });
     assert.equal(turn.projectInstructions, "Use pnpm.");
+    assert.isUndefined(turn.projectChat);
+    const chat = yield* policy.resolve({
+      thread: { ...thread, tags: [PROJECT_CHAT_TAG] },
+      modelSelection,
+    });
+    assert.isTrue(chat.projectChat);
   }).pipe(
     Effect.provide(
       layerWithPolicy(undefined, {

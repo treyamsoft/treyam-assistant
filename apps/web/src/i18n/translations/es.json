@@ -8001,6 +8001,8 @@
   "a775ec2c21165f4b": "No se pudieron posponer los hilos",
   "f6781685f0d26730": "Añadir a un grupo…",
   "78b96e6088c4cb45": "Quitar del grupo",
+  "a4919aa0510aa87e": "Dejar de usar como chat del proyecto",
+  "5509f22c9205a7a3": "Usar como chat del proyecto",
   "67b15904fced4288": [
     [
       "count",
@@ -8013,6 +8015,7 @@
   ],
   "fda0450ccea561e4": "Esto borra de forma permanente el historial de conversación de estos hilos.",
   "2f1902bea5d4da3c": "No se pudieron eliminar los hilos",
+  "e3dfd2bf1826f15e": "No se pudo cambiar el chat del proyecto",
   "d8110806b37e275e": "No se pudo crear el hilo",
   "d83ad0e030e11756": "Proyecto creado",
   "34a59f5a86403a52": "No se pudo convertir el hilo en un proyecto",

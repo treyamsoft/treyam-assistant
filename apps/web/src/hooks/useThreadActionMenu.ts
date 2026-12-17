@@ -66,7 +66,7 @@ import { threadRuntimeCanArchive } from "@treyam/client-runtime/state/models";
 import { useCopyToClipboard } from "./useCopyToClipboard";
 import { useNewThreadHandler } from "./useHandleNewThread";
 import { useClientSettings } from "./useSettings";
-import { canTurnThreadIntoProject, useThreadActions } from "./useThreadActions";
+import { canTurnThreadIntoProject, projectChatState, useThreadActions } from "./useThreadActions";
 
 function failureToast(title: string, error: unknown, m: M) {
   toastManager.add(
@@ -104,6 +104,7 @@ export function useThreadActionMenu(input: {
     archiveThread,
     deleteThread,
     markThreadUnread,
+    setProjectChat,
     turnThreadIntoProject,
   } = useThreadActions();
   const setThreadGroups = useSetThreadGroups();
@@ -178,6 +179,7 @@ export function useThreadActionMenu(input: {
         canContinueElsewhere:
           threadCanStartHandoff(thread.handoff) && readCanMoveThreads(threadRef.environmentId),
         canTurnIntoProject: canTurnThreadIntoProject(threadRef),
+        isProjectChat: projectChatState(threadRef),
         ...(shortcutLabel ? { shortcutLabel } : {}),
       },
       m,
@@ -344,6 +346,12 @@ export function useThreadActionMenu(input: {
           return;
         case "share-guest":
           openGuestShareDialog(threadRef);
+          return;
+        case "project-chat":
+        case "stop-project-chat":
+          await reportFailure(m(msg("Failed to change the project chat")), () =>
+            setProjectChat(threadRef, action === "project-chat"),
+          );
           return;
         case "turn-into-project": {
           const result = await turnThreadIntoProject(threadRef);

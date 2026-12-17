@@ -2714,6 +2714,7 @@ export function makeClaudeQueryOptions(input: {
   /** The thread's other folders: listed in the system prompt and granted as directories. */
   readonly workspace?: ProviderAdapter.ProviderAdapterRuntimePolicy["workspace"];
   readonly projectInstructions?: string | undefined;
+  readonly projectChat?: boolean | undefined;
   readonly attachmentsDir?: string;
   readonly settings?: ClaudeSettings;
   readonly promptSuggestions?: boolean;
@@ -2901,6 +2902,7 @@ export function makeClaudeQueryOptions(input: {
             cwd: input.cwd,
             workspace: input.workspace,
             projectInstructions: input.projectInstructions,
+            projectChat: input.projectChat,
           },
         }) +
           (input.mcpServers?.[CLAUDE_T3_MCP_SERVER] === undefined
@@ -15522,6 +15524,7 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
             ...(turnInput.runtimePolicy.projectInstructions === undefined
               ? {}
               : { projectInstructions: turnInput.runtimePolicy.projectInstructions }),
+            ...(turnInput.runtimePolicy.projectChat === true ? { projectChat: true } : {}),
             attachmentsDir,
             settings: adapterOptions.settings,
             // Delegated threads have no one typing, so they never ask for suggestions.

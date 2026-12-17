@@ -8056,6 +8056,8 @@
   "a775ec2c21165f4b": "Threads konnten nicht zurückgestellt werden",
   "f6781685f0d26730": "Zur Gruppe hinzufügen…",
   "78b96e6088c4cb45": "Aus Gruppe entfernen",
+  "a4919aa0510aa87e": "Nicht mehr als Projekt-Chat verwenden",
+  "5509f22c9205a7a3": "Als Projekt-Chat verwenden",
   "67b15904fced4288": [
     [
       "count",
@@ -8068,6 +8070,7 @@
   ],
   "fda0450ccea561e4": "Dadurch wird der Gesprächsverlauf dieser Threads dauerhaft gelöscht.",
   "2f1902bea5d4da3c": "Threads konnten nicht gelöscht werden",
+  "e3dfd2bf1826f15e": "Projekt-Chat konnte nicht geändert werden",
   "d8110806b37e275e": "Thread konnte nicht erstellt werden",
   "d83ad0e030e11756": "Projekt erstellt",
   "34a59f5a86403a52": "Thread konnte nicht in ein Projekt umgewandelt werden",

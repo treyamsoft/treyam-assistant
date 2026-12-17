@@ -41,6 +41,7 @@ describe("buildThreadActionMenuItems", () => {
         isPinned: reversed,
         isSettled: reversed,
         isSnoozed: reversed,
+        isProjectChat: reversed,
       });
       const expected = reversed
         ? [
@@ -49,6 +50,7 @@ describe("buildThreadActionMenuItems", () => {
             "unsnooze",
             "rename",
             "regenerate-title",
+            "stop-project-chat",
             "auto-settle",
             "archive",
             "delete",
@@ -59,6 +61,7 @@ describe("buildThreadActionMenuItems", () => {
             "snooze",
             "rename",
             "regenerate-title",
+            "project-chat",
             "auto-settle",
             "archive",
             "delete",
