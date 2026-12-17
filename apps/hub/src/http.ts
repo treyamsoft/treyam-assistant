@@ -15,10 +15,13 @@ import {
   HubAuthInvalidError,
   HubBadRequestError,
   HubDeviceKeyInUseError,
+  HubDeviceOfflineError,
   HubNotFoundError,
+  HubThreadRefusedError,
 } from "@treyam/contracts/hub";
 
 import { DeviceRegistry, type DeviceRegistryError, type DeviceRow } from "./DeviceRegistry.ts";
+import { Gateway } from "./Gateway.ts";
 
 export class AccountSessions extends Context.Service<
   AccountSessions,
@@ -130,6 +133,38 @@ const layerDevicesApi = HttpApiBuilder.group(
   }),
 );
 
+const layerThreadsApi = HttpApiBuilder.group(
+  HubApi,
+  "threads",
+  Effect.fnUntraced(function* (handlers) {
+    const registry = yield* DeviceRegistry;
+    const gateway = yield* Gateway;
+    return handlers.handle(
+      "startThread",
+      Effect.fn("hub.api.startThread")(function* ({ params, payload }) {
+        const accountId = yield* HubAccountPrincipal.useSync((principal) => principal.accountId);
+        const serving = yield* registry
+          .devicesForProject(accountId, params.projectId)
+          .pipe(Effect.catchTags({ DeviceRegistryError: ownerChange }));
+        if (!serving.some(({ device }) => device.id === payload.deviceId)) {
+          return yield* new HubNotFoundError();
+        }
+        const outcome = yield* gateway.startThread(payload.deviceId, {
+          projectId: params.projectId,
+          folder: payload.folder,
+          prompt: payload.prompt,
+          title: payload.title,
+        });
+        if (outcome.type === "offline") return yield* new HubDeviceOfflineError();
+        if (outcome.type === "refused") {
+          return yield* new HubThreadRefusedError({ reason: outcome.reason });
+        }
+        return { threadId: outcome.threadId };
+      }),
+    );
+  }),
+);
+
 const layerPairingApi = HttpApiBuilder.group(
   HubApi,
   "pairing",
@@ -147,8 +182,11 @@ const layerPairingApi = HttpApiBuilder.group(
   }),
 );
 
-/** The Hub's routes; needs `DeviceRegistry`, `AccountSessions` and the HTTP platform services. */
+/**
+ * The Hub's routes; needs `DeviceRegistry`, `Gateway`, `AccountSessions` and the HTTP platform
+ * services.
+ */
 export const layerRoutes = HttpApiBuilder.layer(HubApi).pipe(
-  Layer.provide([layerDevicesApi, layerPairingApi]),
+  Layer.provide([layerDevicesApi, layerThreadsApi, layerPairingApi]),
   Layer.provide(layerAccountAuth),
 );

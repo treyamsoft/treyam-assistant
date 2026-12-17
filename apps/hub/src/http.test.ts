@@ -8,6 +8,7 @@ import * as HttpPlatform from "effect/http/HttpPlatform";
 import * as HttpRouter from "effect/http/HttpRouter";
 
 import * as DeviceRegistry from "./DeviceRegistry.ts";
+import * as Gateway from "./Gateway.ts";
 import { AccountSessions, layerRoutes } from "./http.ts";
 
 const alice = "00000000-0000-4000-8000-00000000a11c";
@@ -17,20 +18,17 @@ const bobProject = "00000000-0000-4000-8000-0000000000b1";
 const publicKey = "A".repeat(43);
 
 const routes = layerRoutes.pipe(
-  Layer.provide(
-    DeviceRegistry.layer.pipe(
-      Layer.provide([
-        DeviceRegistry.layerMemoryStore(
-          new Map([
-            [aliceProject, alice],
-            [bobProject, bob],
-          ]),
-        ),
-        SecureRandom.layerWebCrypto,
-        DeviceRegistry.layerDeviceChanges,
+  Layer.provide([DeviceRegistry.layer, Gateway.layer]),
+  Layer.provide([
+    DeviceRegistry.layerMemoryStore(
+      new Map([
+        [aliceProject, alice],
+        [bobProject, bob],
       ]),
     ),
-  ),
+    SecureRandom.layerWebCrypto,
+    DeviceRegistry.layerDeviceChanges,
+  ]),
   Layer.provide(
     Layer.succeed(AccountSessions, {
       accountFor: (token) =>
@@ -104,6 +102,16 @@ it.effect("pairs, binds and revokes devices over HTTP, only for their own accoun
       const foreignProject = { ...projectBinding, projectId: bobProject };
       assert.strictEqual((yield* call("PUT", bindings, "alice-token", foreignProject)).status, 404);
       assert.strictEqual((yield* call("PUT", bindings, "bob-token", projectBinding)).status, 404);
+
+      const startThread = (projectId: string, token: string) =>
+        call("POST", `/v1/projects/${projectId}/threads`, token, {
+          deviceId,
+          folder: "/srv/app",
+          prompt: "Fix the build",
+        });
+      assert.strictEqual((yield* startThread(aliceProject, "alice-token")).status, 409);
+      assert.strictEqual((yield* startThread(aliceProject, "bob-token")).status, 404);
+      assert.strictEqual((yield* startThread(bobProject, "alice-token")).status, 404);
 
       const listed = yield* call("GET", "/v1/devices", "alice-token");
       assert.deepStrictEqual(

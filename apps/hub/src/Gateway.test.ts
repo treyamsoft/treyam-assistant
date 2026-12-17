@@ -20,7 +20,7 @@ const layer = HttpRouter.serve(Gateway.layerRoute, {
   disableListenLog: true,
   disableLogger: true,
 }).pipe(
-  Layer.provideMerge(DeviceRegistry.layer),
+  Layer.provideMerge(Layer.merge(DeviceRegistry.layer, Gateway.layer)),
   Layer.provideMerge(DeviceRegistry.layerMemoryStore(new Map())),
   Layer.provideMerge(DeviceRegistry.layerDeviceChanges),
   Layer.provideMerge(SecureRandom.layerWebCrypto),
@@ -68,6 +68,7 @@ it.layer(layer)("Hub gateway", (it) => {
         deviceId: device.id,
         sign: impostor.sign,
         onBindings: () => Effect.die("an impostor got bindings"),
+        onStartThread: () => Effect.die("an impostor got a thread"),
       }).pipe(Effect.scoped, Effect.exit);
       assert.isTrue(refused._tag === "Failure");
 
@@ -77,6 +78,12 @@ it.layer(layer)("Hub gateway", (it) => {
         deviceId: device.id,
         sign: key.sign,
         onBindings: (bindings) => Queue.offer(updates, bindings).pipe(Effect.asVoid),
+        onStartThread: (request) =>
+          Effect.succeed(
+            request.folder === "/srv/app"
+              ? { type: "started", threadId: `thread-for-${request.prompt}` }
+              : { type: "refused", reason: "not_bound" },
+          ),
       }).pipe(Effect.scoped, Effect.forkChild);
 
       assert.deepStrictEqual(yield* Queue.take(updates), []);
@@ -88,6 +95,20 @@ it.layer(layer)("Hub gateway", (it) => {
       } as const;
       yield* registry.bind(alice, device.id, binding);
       assert.deepStrictEqual(yield* Queue.take(updates), [binding]);
+
+      const gateway = yield* Gateway.Gateway;
+      const request = { projectId: "p", folder: "/srv/app", prompt: "fix" };
+      assert.deepStrictEqual(yield* gateway.startThread(device.id, request), {
+        type: "started",
+        threadId: "thread-for-fix",
+      });
+      assert.deepStrictEqual(
+        yield* gateway.startThread(device.id, { ...request, folder: "/etc" }),
+        { type: "refused", reason: "not_bound" },
+      );
+      assert.deepStrictEqual(yield* gateway.startThread("someone-else", request), {
+        type: "offline",
+      });
 
       yield* registry.revoke(alice, device.id);
       assert.strictEqual(yield* Fiber.join(session), "revoked");

@@ -9,6 +9,11 @@ import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Socket from "effect/socket/Socket";
 
+export type HubStartThread = Extract<HubGatewayHubMessage, { readonly type: "startThread" }>;
+export type HubStartThreadAnswer =
+  | { readonly type: "started"; readonly threadId: string }
+  | { readonly type: "refused"; readonly reason: string };
+
 const decodeHubMessage = Schema.decodeUnknownOption(Schema.fromJsonString(HubGatewayHubMessage));
 const encodeNodeMessage = Schema.encodeSync(Schema.fromJsonString(HubGatewayNodeMessage));
 
@@ -30,6 +35,8 @@ export const runHubGatewaySession = Effect.fn("HubGateway.client")(function* (op
   /** Ed25519 signature with the device key. */
   readonly sign: (message: Uint8Array<ArrayBuffer>) => Effect.Effect<Uint8Array>;
   readonly onBindings: (bindings: ReadonlyArray<HubDeviceBinding>) => Effect.Effect<void>;
+  /** Decides and starts a thread the Hub asked for; runs alongside the session. */
+  readonly onStartThread: (request: HubStartThread) => Effect.Effect<HubStartThreadAnswer>;
 }) {
   const socket = yield* Socket.makeWebSocket(options.url, { openTimeout: "10 seconds" });
   const writer = yield* socket.writer;
@@ -59,6 +66,31 @@ export const runHubGatewaySession = Effect.fn("HubGateway.client")(function* (op
           break;
         case "revoked":
           return "revoked" as const;
+        case "startThread": {
+          const request = message.value;
+          yield* options.onStartThread(request).pipe(
+            Effect.flatMap((answer) =>
+              writer.write(
+                encodeNodeMessage(
+                  answer.type === "started"
+                    ? {
+                        type: "threadStarted",
+                        requestId: request.requestId,
+                        threadId: answer.threadId,
+                      }
+                    : {
+                        type: "threadRefused",
+                        requestId: request.requestId,
+                        reason: answer.reason,
+                      },
+                ),
+              ),
+            ),
+            Effect.ignore,
+            Effect.forkScoped,
+          );
+          break;
+        }
       }
     }
   }
