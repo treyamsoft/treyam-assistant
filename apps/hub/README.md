@@ -47,7 +47,9 @@ with that key ([`pairing.ts`](./src/pairing.ts)). A device serves nothing until 
 - Permission levels nest: read < write < run < full. An empty folder list allows any folder.
 
 The rules live in [`bindings.ts`](./src/bindings.ts) so the Node can apply the same ones, and
-[`DeviceRegistry.ts`](./src/DeviceRegistry.ts) holds pairing, binding and revoking.
+[`DeviceRegistry.ts`](./src/DeviceRegistry.ts) holds pairing, binding and revoking. The HTTP API
+for them is `HubApi` in [`@treyam/contracts/hub`](../../packages/contracts/src/hub.ts). Another
+account's device or project answers 404, the same as a missing one, so ids do not leak.
 
 ## Security rules
 

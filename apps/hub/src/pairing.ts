@@ -5,28 +5,16 @@
  */
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
+import type { HubDeviceOs, HubPairingRequest } from "@treyam/contracts/hub";
+
+export type DeviceOs = HubDeviceOs;
+export type PairingRequest = HubPairingRequest;
 
 export const PAIRING_CODE_TTL_MS = 10 * 60 * 1000;
 
 /** Crockford base32 without I, L, O and U, so a code read aloud or retyped stays unambiguous. */
 const CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 const CODE_LENGTH = 8;
-
-export const DeviceOs = Schema.Literals(["macos", "windows", "linux", "android", "ios"]);
-export type DeviceOs = typeof DeviceOs.Type;
-
-export const PairingRequest = Schema.Struct({
-  code: Schema.String,
-  name: Schema.String.check(Schema.isMinLength(1), Schema.isMaxLength(100)),
-  os: DeviceOs,
-  /** The raw 32-byte Ed25519 public key, base64url without padding. */
-  publicKey: Schema.String.check(Schema.isPattern(/^[A-Za-z0-9_-]{43}$/)),
-  /** Harness ids the Node can run, such as `claude-code`, `codex` or `agy`. */
-  harnesses: Schema.Array(Schema.String.check(Schema.isMaxLength(64))).check(
-    Schema.isMaxLength(64),
-  ),
-});
-export type PairingRequest = typeof PairingRequest.Type;
 
 export class PairingCryptoError extends Schema.TaggedError<PairingCryptoError>()(
   "PairingCryptoError",

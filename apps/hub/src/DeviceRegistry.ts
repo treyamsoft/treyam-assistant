@@ -71,6 +71,11 @@ export class DeviceStore extends Context.Service<DeviceStore, DeviceStoreShape>(
   "@treyam/hub/DeviceRegistry/DeviceStore",
 ) {}
 
+export interface DeviceWithBindings {
+  readonly device: DeviceRow;
+  readonly bindings: ReadonlyArray<DeviceBinding>;
+}
+
 export interface DeviceWithAccess {
   readonly device: DeviceRow;
   readonly access: ProjectAccess;
@@ -97,6 +102,8 @@ export class DeviceRegistry extends Context.Service<
       accountId: string,
       deviceId: string,
     ) => Effect.Effect<void, DeviceRegistryError>;
+    /** The account's live devices, each with its bindings. */
+    readonly listDevices: (accountId: string) => Effect.Effect<ReadonlyArray<DeviceWithBindings>>;
     /** What the device may do in the project; null once revoked or when it does not serve it. */
     readonly accessFor: (
       deviceId: string,
@@ -183,6 +190,14 @@ export const layer = Layer.effect(
       revoke: Effect.fn("DeviceRegistry.revoke")(function* (accountId, deviceId) {
         yield* ownedDevice(accountId, deviceId);
         yield* store.revokeDevice(deviceId, yield* Clock.currentTimeMillis);
+      }),
+      listDevices: Effect.fn("DeviceRegistry.listDevices")(function* (accountId) {
+        const result: Array<DeviceWithBindings> = [];
+        for (const device of yield* store.listDevices(accountId)) {
+          if (device.revokedAt !== null) continue;
+          result.push({ device, bindings: yield* store.listBindings(device.id) });
+        }
+        return result;
       }),
       accessFor: Effect.fn("DeviceRegistry.accessFor")(function* (deviceId, projectId) {
         const device = yield* store.getDevice(deviceId);

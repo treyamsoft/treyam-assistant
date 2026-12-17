@@ -3,17 +3,14 @@
  * rules itself, so a Hub that asks for more than a binding allows is refused.
  */
 
-export const PERMISSION_LEVELS = ["read", "write", "run", "full"] as const;
-export type Permission = (typeof PERMISSION_LEVELS)[number];
+import {
+  HUB_PERMISSION_LEVELS as PERMISSION_LEVELS,
+  type HubDeviceBinding,
+  type HubPermission as Permission,
+} from "@treyam/contracts/hub";
 
-export interface DeviceBinding {
-  readonly scope: "account" | "project";
-  /** Null for an account binding. */
-  readonly projectId: string | null;
-  readonly permission: Permission;
-  /** Absolute folders the device may work in. Empty means any folder. */
-  readonly allowedFolders: ReadonlyArray<string>;
-}
+export type { Permission };
+export type DeviceBinding = HubDeviceBinding;
 
 export interface ProjectAccess {
   readonly permission: Permission;
