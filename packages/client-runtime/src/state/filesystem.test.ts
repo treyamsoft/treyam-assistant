@@ -105,7 +105,7 @@ describe("filesystem browse model", () => {
     expect(getFilesystemBrowseTabCompletion([], "x")).toBeNull();
     // The list also shows substring and fuzzy matches; Tab completes only the typed name.
     expect(
-      getFilesystemBrowseTabCompletion([entry("treyamcode"), entry("my-treyamcode")], "t3"),
+      getFilesystemBrowseTabCompletion([entry("treyamcode"), entry("my-treyamcode")], "trey"),
     ).toEqual({
       name: "treyamcode",
       isComplete: true,
@@ -199,7 +199,7 @@ describe("browse entry filtering", () => {
 
   it("matches substrings and subsequences, best match first", () => {
     expect(names("code")).toEqual(["treyamcode", "TreyamCode-old", "my-treyamcode"]);
-    expect(names("t3c")).toEqual(["treyamcode", "TreyamCode-old", "my-treyamcode"]);
+    expect(names("trc")).toEqual(["treyamcode", "TreyamCode-old", "my-treyamcode"]);
     expect(names("tcd")).toEqual(["treyamcode", "TreyamCode-old", "my-treyamcode"]);
     expect(names("xyz")).toEqual([]);
   });

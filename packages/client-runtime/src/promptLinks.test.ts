@@ -223,7 +223,7 @@ describe("findPromptLinkProjects", () => {
         archivedAt: "2026-12-01T00:00:00.000Z",
         repositoryIdentity: identity("github.com/treyamsoft/treyamcode"),
       },
-      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/TreyamCode") },
+      { id: "recent", repositoryIdentity: identity("github.com/TreyamSoft/TreyamCode") },
       { id: "older", repositoryIdentity: identity("github.com/treyamsoft/treyamcode") },
     ];
     const ids = (path: string) =>

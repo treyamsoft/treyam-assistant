@@ -25,7 +25,8 @@ jobs:
   plan_prod:
     name: Plan production relay
     # A manual run from another branch would deploy that branch to production.
-    if: github.repository == 'treyamsoft/treyam-assistant' && github.ref == 'refs/heads/main'
+    # Skipped until the production environment has its AWS role for Alchemy state.
+    if: github.repository == 'treyamsoft/treyam-assistant' && github.ref == 'refs/heads/main' && vars.ALCHEMY_STATE_ROLE_ARN != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

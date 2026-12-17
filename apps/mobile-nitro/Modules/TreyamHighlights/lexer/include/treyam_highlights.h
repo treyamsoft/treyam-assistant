@@ -1,1 +1,1 @@
-../../../../../mobile/modules/t3-highlights/cpp/t3_highlights.h
+../../../../../mobile/modules/treyam-highlights/cpp/treyam_highlights.h

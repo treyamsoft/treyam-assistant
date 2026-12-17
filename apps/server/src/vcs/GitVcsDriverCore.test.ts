@@ -7445,7 +7445,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           newBranch: "treyam/run-nightly-sync",
         });
 
-        assert.match(renamed.branch, /^t3\/run-nightly-sync/);
+        assert.match(renamed.branch, /^treyam\/run-nightly-sync/);
         assert.equal(yield* git(cwd, ["branch", "--show-current"]), renamed.branch);
       }),
     );

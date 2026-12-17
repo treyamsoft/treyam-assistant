@@ -19,12 +19,12 @@ describe("prompt-link-model", () => {
         repo: "treyamsoft/treyam-assistant",
         extra: "ignored",
       }),
-    ).toBe("prompt=Review+this&repo=treyamsoft%2Ftreyam");
+    ).toBe("prompt=Review+this&repo=treyamsoft%2Ftreyam-assistant");
     expect(
       promptLinkSearchFromQuery(
         new URLSearchParams("prompt=Hi&pr=treyamsoft/treyam-assistant/12&foo=bar"),
       ),
-    ).toBe("prompt=Hi&pr=treyamsoft%2Ftreyam%2F12");
+    ).toBe("prompt=Hi&pr=treyamsoft%2Ftreyam-assistant%2F12");
     expect(withoutPromptLinkParams({ prompt: "Hi", repo: "a/b", keep: 1 })).toEqual({ keep: 1 });
   });
 
