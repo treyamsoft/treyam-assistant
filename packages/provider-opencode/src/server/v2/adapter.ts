@@ -316,7 +316,7 @@ interface ThreadState {
   >;
   readonly stoppedChildren: Set<string>;
   readonly strandedSteers: Set<string>;
-  /** Prompts other clients queued while no T3 turn ran, shown once delivered; `leads` the next wake if no report preceded it. */
+  /** Prompts other clients queued while no TREYAM turn ran, shown once delivered; `leads` the next wake if no report preceded it. */
   readonly externalPrompts: Map<string, { readonly text: string; leads: boolean }>;
   mcp:
     | { readonly name: string; readonly directory: string; readonly credential: string }
@@ -359,7 +359,7 @@ interface PendingRequest {
 const rule = (action: string, effect: Rule["effect"]): Rule => ({ action, resource: "*", effect });
 
 /** OpenCode names tools `<server>_<tool>` and models reject names over 64 chars; a short hashed
- * server name leaves room for the longest T3 tool name. */
+ * server name leaves room for the longest TREYAM tool name. */
 export const t3McpServerName = Effect.fn("t3McpServerName")(function* (threadId: string) {
   const crypto = yield* Digest.Digest;
   const digest = yield* crypto
@@ -369,7 +369,7 @@ export const t3McpServerName = Effect.fn("t3McpServerName")(function* (threadId:
 });
 
 /**
- * The user's servers are registered per directory like T3's own, so each
+ * The user's servers are registered per directory like TREYAM's own, so each
  * thread registers its own copies under `t3u-<thread digest>-<name>` (at most
  * 61 characters, under OpenCode's 64) and its rules allow only those.
  */
@@ -382,8 +382,8 @@ const userMcpServerPrefix = Effect.fn("userMcpServerPrefix")(function* (threadId
 });
 
 /**
- * The rules that keep T3's MCP servers to their own thread, after the mode's:
- * the last matching rule wins, so every thread's T3 server is denied and then
+ * The rules that keep TREYAM's MCP servers to their own thread, after the mode's:
+ * the last matching rule wins, so every thread's TREYAM server is denied and then
  * this thread's own is allowed again, in every mode. A subagent's session
  * inherits the thread's.
  */
@@ -403,7 +403,7 @@ const mcpRules = (
   ...(mcpServerName === null && userMcpServers.length === 0 && staleUserMcpServers.length === 0
     ? []
     : [rule("t3u-*", "deny")]),
-  // Only the servers settings give the thread, so one T3 failed to remove stays denied. Names may
+  // Only the servers settings give the thread, so one TREYAM failed to remove stays denied. Names may
   // hold "_", so `docs_*` also matches `docs_wiki`'s tools: the longer pattern goes last and wins.
   ...[
     ...userMcpServers.map((name) => rule(`${name}_*`, "allow")),
@@ -712,7 +712,7 @@ const deliver = <E>(answer: Effect.Effect<void, E>) =>
 
 type ModelRef = ReturnType<typeof Model.Ref.make>;
 
-// msg_ IDs cannot cross sessions; include session identity because T3 IDs repeat across environments.
+// msg_ IDs cannot cross sessions; include session identity because TREYAM IDs repeat across environments.
 // Pre-acknowledgement IDs also establish fork/rollback boundaries.
 const turnPromptId = (sessionId: string, attemptId: string) =>
   SessionMessage.ID.make(`msg_t3_turn_${sessionId}:${attemptId}`);
@@ -1107,7 +1107,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }
     >();
 
-    // A held wake routes its shell launches only when T3 starts its run, so marks wait on the wake.
+    // A held wake routes its shell launches only when TREYAM starts its run, so marks wait on the wake.
     const heldLaunch = (state: ThreadState, taskId: string) =>
       sessionsOf(state)
         .flatMap((session) => session.wakes)
@@ -1393,7 +1393,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       });
     });
 
-    // T3's own prompts are sent while their turn is active, so only other clients reach here.
+    // TREYAM's own prompts are sent while their turn is active, so only other clients reach here.
     const emitExternalPrompt = Effect.fnUntraced(function* (
       state: ThreadState,
       turn: ActiveTurn,
@@ -2817,7 +2817,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
               Effect.ignore({ log: true }),
             );
 
-    // T3 expired pre-load requests and no longer shows them; stop them so OpenCode cannot wait forever.
+    // TREYAM expired pre-load requests and no longer shows them; stop them so OpenCode cannot wait forever.
     const stopLeftoverRequests = Effect.fnUntraced(function* (state: ThreadState) {
       const sessionID = Session.ID.make(state.sessionId);
       const listed = yield* Effect.all([
@@ -3859,7 +3859,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         }
         return;
       }
-      // No T3 turn existed while a wake held these, so its user items came from another client.
+      // No TREYAM turn existed while a wake held these, so its user items came from another client.
       if (
         event.type === "session.inbox.enqueued" &&
         event.data.item.type === "user" &&
@@ -3867,7 +3867,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       ) {
         const text = event.data.item.payload.text;
         if (state.subagent !== undefined) state.subagent.prompt ??= text;
-        // T3's own prompts can be admitted after a failed submit ended their turn.
+        // TREYAM's own prompts can be admitted after a failed submit ended their turn.
         else if (!isOwnPrompt(event.data.inboxID)) {
           state.externalPrompts.set(event.data.inboxID, {
             text,
@@ -4262,7 +4262,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       };
       currentScope = scope;
       yield* Scope.close(previous, Exit.void);
-      // A restarted server forgot T3's MCP servers; the next turn adds them again.
+      // A restarted server forgot TREYAM's MCP servers; the next turn adds them again.
       // The user's stay tracked for removal: a server that only dropped its stream still holds them.
       // The gap may have started a pending prompt unseen, so none may set a later wake's boundary.
       for (const state of threads.values()) {
@@ -4401,7 +4401,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       );
     }).pipe(Effect.repeat(Schedule.spaced("2 seconds")), Effect.forkScoped);
 
-    // External servers outlive T3; stop their turns before losing observation.
+    // External servers outlive TREYAM; stop their turns before losing observation.
     if (connection.external) {
       yield* Effect.addFinalizer(() =>
         Effect.forEach(
@@ -4599,7 +4599,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       }
     });
 
-    // OpenCode 2.0.18 executes even unstaged revert clears; wait so that end cannot settle a T3 turn.
+    // OpenCode 2.0.18 executes even unstaged revert clears; wait so that end cannot settle a TREYAM turn.
     const clearRevert = Effect.fnUntraced(function* (sessionId: string) {
       const settled = yield* Deferred.make<void>();
       clearing.set(sessionId, settled);
@@ -4614,7 +4614,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
     });
 
     // Failed/interrupted rollbacks must clear staged reverts before the next prompt commits them.
-    // Leave files to T3 checkpoints; history-only rewinds must preserve them.
+    // Leave files to TREYAM checkpoints; history-only rewinds must preserve them.
     const rollBackTo = Effect.fnUntraced(function* (
       sessionId: string,
       boundary: SessionMessage.ID,
@@ -4794,7 +4794,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
 
     const promptFiles = Effect.fnUntraced(function* (attachments: ReadonlyArray<ChatAttachment>) {
       const files: Array<{ uri: string; name: string }> = [];
-      // An external server may not share T3's attachment directory.
+      // An external server may not share TREYAM's attachment directory.
       if (connection.external) return files;
       for (const attachment of attachments) {
         if (!isProviderNativeImageAttachment(attachment)) continue;
@@ -4852,8 +4852,8 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       directory: string,
       mcpSession: McpProviderSession.McpProviderSessionConfig | undefined,
     ) {
-      // Unlike T3's own endpoint, the user's servers do not depend on reaching
-      // T3, so an external OpenCode server gets them too.
+      // Unlike TREYAM's own endpoint, the user's servers do not depend on reaching
+      // TREYAM, so an external OpenCode server gets them too.
       const servers = mcpSession?.tools?.servers ?? [];
       if (servers.length === 0 && state.userMcp.length === 0) return;
       const prefix = yield* userMcpPrefixFor(threadId);
@@ -4910,7 +4910,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
             ),
         { concurrency: 8, discard: true },
       );
-      // As for T3's server: before 2.2.6 a new server's tools load 100 ms after it connects.
+      // As for TREYAM's server: before 2.2.6 a new server's tools load 100 ms after it connects.
       if (fresh && compareSemverVersions(connection.version, "2.2.6") < 0) {
         yield* Effect.sleep(MCP_TOOL_RELOAD_SETTLE);
       }
@@ -4924,7 +4924,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
       const mcpSession = yield* mcpSessions.read(turnInput.threadId);
       const directory = turnInput.runtimePolicy.cwd ?? host.paths.cwd;
       const name = yield* mcpServerNameFor(turnInput.threadId);
-      // An external server may not reach T3's MCP endpoint, as with 1.x.
+      // An external server may not reach TREYAM's MCP endpoint, as with 1.x.
       const wanted =
         mcpSession === undefined || connection.external
           ? undefined
@@ -4938,7 +4938,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
         yield* removeMcp(state.mcp);
         state.mcp = undefined;
       }
-      // Idle Location eviction drops runtime MCP servers without clearing T3's cache.
+      // Idle Location eviction drops runtime MCP servers without clearing TREYAM's cache.
       // Re-adding an unchanged config keeps its existing connection.
       let mcpAvailable = false;
       if (wanted !== undefined) {

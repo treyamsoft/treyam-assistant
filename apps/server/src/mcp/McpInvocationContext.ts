@@ -180,9 +180,9 @@ export interface McpInvocationScope {
    * see the URL they were configured with, so links they must fetch carry it. Unset in-process.
    */
   readonly origin?: string | undefined;
-  /** False when the calling thread's project is on no forge T3 reads; `/mcp` reads it per request. */
+  /** False when the calling thread's project is on no forge TREYAM reads; `/mcp` reads it per request. */
   readonly forge?: boolean;
-  /** Set from `t3-tool-exposure` when an ACP client defers optional T3 MCP tools. */
+  /** Set from `t3-tool-exposure` when an ACP client defers optional TREYAM MCP tools. */
   readonly toolExposure?: McpToolExposureMode | undefined;
 }
 
@@ -213,7 +213,7 @@ export const pendingUploadOwner = (scope: McpInvocationScope): string =>
 
 /**
  * `McpSchema.EnabledWhen` for tools a delegated child must not see or call.
- * EnabledWhen only receives the MCP client profile, so read the T3 caller from the request fiber.
+ * EnabledWhen only receives the MCP client profile, so read the TREYAM caller from the request fiber.
  */
 export const hiddenFromSubagents = (): boolean => {
   const fiber = Fiber.getCurrent();
@@ -342,7 +342,7 @@ export const requireThreadMcpCapability = <const C extends "preview" | "device">
 const threadCallerRequired = (operation: string) =>
   new OrchestratorMcpFailure({
     code: "thread_credential_required",
-    message: `${operation} acts as the calling T3 thread, so it needs an agent running inside TREYAM. This MCP client signed in from outside a thread.`,
+    message: `${operation} acts as the calling TREYAM thread, so it needs an agent running inside TREYAM. This MCP client signed in from outside a thread.`,
   });
 
 export type McpThreadInvocationScope = McpInvocationScope & { readonly thread: McpThreadCaller };

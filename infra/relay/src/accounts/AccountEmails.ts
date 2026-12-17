@@ -56,7 +56,7 @@ const deletionNoticeHtml = `<!doctype html>
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;">
             <tr>
               <td align="center" style="padding:56px 0 0;">
-                <img src="${BRAND_ICON_URL}" width="64" height="64" alt="T3" style="display:block;width:64px;height:64px;border:1px solid rgba(255,255,255,0.14);border-radius:14px;color:#f1f3f7;font-weight:700;font-size:20px;" />
+                <img src="${BRAND_ICON_URL}" width="64" height="64" alt="TREYAM" style="display:block;width:64px;height:64px;border:1px solid rgba(255,255,255,0.14);border-radius:14px;color:#f1f3f7;font-weight:700;font-size:20px;" />
               </td>
             </tr>
             <tr>

@@ -1,7 +1,7 @@
 import { msg, select, part, type Msg } from "gt-i18n";
 
 /**
- * Whole sentences for each T3 MCP tool row, keyed by the tool's labels from
+ * Whole sentences for each TREYAM MCP tool row, keyed by the tool's labels from
  * `@treyam/shared/t3McpToolPresentation`.
  */
 export interface T3ToolSentence {
@@ -604,29 +604,29 @@ const TREYAM_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<strin
         msg`${select(
           { status },
           {
-            inProgress: "Creating T3 threads",
-            completed: "Created T3 threads",
-            failed: "Failed to create T3 threads",
-            declined: "Declined to create T3 threads",
-            stopped: "Stopped creating T3 threads",
-            other: "Creating T3 threads",
+            inProgress: "Creating TREYAM threads",
+            completed: "Created TREYAM threads",
+            failed: "Failed to create TREYAM threads",
+            declined: "Declined to create TREYAM threads",
+            stopped: "Stopped creating TREYAM threads",
+            other: "Creating TREYAM threads",
           },
         )}`,
     },
   ],
   [
-    "Start\nStarting\nStarted\na T3 thread",
+    "Start\nStarting\nStarted\na TREYAM thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Starting a T3 thread",
-            completed: "Started a T3 thread",
-            failed: "Failed to start a T3 thread",
-            declined: "Declined to start a T3 thread",
-            stopped: "Stopped starting a T3 thread",
-            other: "Starting a T3 thread",
+            inProgress: "Starting a TREYAM thread",
+            completed: "Started a TREYAM thread",
+            failed: "Failed to start a TREYAM thread",
+            declined: "Declined to start a TREYAM thread",
+            stopped: "Stopped starting a TREYAM thread",
+            other: "Starting a TREYAM thread",
           },
         )}`,
     },
@@ -638,63 +638,63 @@ const TREYAM_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<strin
         msg`${select(
           { status },
           {
-            inProgress: "Listing T3 threads",
-            completed: "Listed T3 threads",
-            failed: "Failed to list T3 threads",
-            declined: "Declined to list T3 threads",
-            stopped: "Stopped listing T3 threads",
-            other: "Listing T3 threads",
+            inProgress: "Listing TREYAM threads",
+            completed: "Listed TREYAM threads",
+            failed: "Failed to list TREYAM threads",
+            declined: "Declined to list TREYAM threads",
+            stopped: "Stopped listing TREYAM threads",
+            other: "Listing TREYAM threads",
           },
         )}`,
     },
   ],
   [
-    "Read\nReading\nRead\na T3 thread",
+    "Read\nReading\nRead\na TREYAM thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Reading a T3 thread",
-            completed: "Read a T3 thread",
-            failed: "Failed to read a T3 thread",
-            declined: "Declined to read a T3 thread",
-            stopped: "Stopped reading a T3 thread",
-            other: "Reading a T3 thread",
+            inProgress: "Reading a TREYAM thread",
+            completed: "Read a TREYAM thread",
+            failed: "Failed to read a TREYAM thread",
+            declined: "Declined to read a TREYAM thread",
+            stopped: "Stopped reading a TREYAM thread",
+            other: "Reading a TREYAM thread",
           },
         )}`,
     },
   ],
   [
-    "Send\nSending\nSent\nto a T3 thread",
+    "Send\nSending\nSent\nto a TREYAM thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Sending to a T3 thread",
-            completed: "Sent to a T3 thread",
-            failed: "Failed to send to a T3 thread",
-            declined: "Declined to send to a T3 thread",
-            stopped: "Stopped sending to a T3 thread",
-            other: "Sending to a T3 thread",
+            inProgress: "Sending to a TREYAM thread",
+            completed: "Sent to a TREYAM thread",
+            failed: "Failed to send to a TREYAM thread",
+            declined: "Declined to send to a TREYAM thread",
+            stopped: "Stopped sending to a TREYAM thread",
+            other: "Sending to a TREYAM thread",
           },
         )}`,
     },
   ],
   [
-    "Wait\nWaiting\nWaited\nfor a T3 thread",
+    "Wait\nWaiting\nWaited\nfor a TREYAM thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Waiting for a T3 thread",
-            completed: "Waited for a T3 thread",
-            failed: "Failed to wait for a T3 thread",
-            declined: "Declined to wait for a T3 thread",
-            stopped: "Stopped waiting for a T3 thread",
-            other: "Waiting for a T3 thread",
+            inProgress: "Waiting for a TREYAM thread",
+            completed: "Waited for a TREYAM thread",
+            failed: "Failed to wait for a TREYAM thread",
+            declined: "Declined to wait for a TREYAM thread",
+            stopped: "Stopped waiting for a TREYAM thread",
+            other: "Waiting for a TREYAM thread",
           },
         )}`,
     },
@@ -734,18 +734,18 @@ const TREYAM_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<strin
     },
   ],
   [
-    "Interrupt\nInterrupting\nRequested an interrupt of\na T3 thread",
+    "Interrupt\nInterrupting\nRequested an interrupt of\na TREYAM thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Interrupting a T3 thread",
-            completed: "Requested an interrupt of a T3 thread",
-            failed: "Failed to interrupt a T3 thread",
-            declined: "Declined to interrupt a T3 thread",
-            stopped: "Stopped interrupting a T3 thread",
-            other: "Interrupting a T3 thread",
+            inProgress: "Interrupting a TREYAM thread",
+            completed: "Requested an interrupt of a TREYAM thread",
+            failed: "Failed to interrupt a TREYAM thread",
+            declined: "Declined to interrupt a TREYAM thread",
+            stopped: "Stopped interrupting a TREYAM thread",
+            other: "Interrupting a TREYAM thread",
           },
         )}`,
     },
@@ -1539,12 +1539,12 @@ const TREYAM_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<strin
         msg`${select(
           { status },
           {
-            inProgress: "Updating T3 thread metadata",
-            completed: "Updated T3 thread metadata",
-            failed: "Failed to update T3 thread metadata",
-            declined: "Declined to update T3 thread metadata",
-            stopped: "Stopped updating T3 thread metadata",
-            other: "Updating T3 thread metadata",
+            inProgress: "Updating TREYAM thread metadata",
+            completed: "Updated TREYAM thread metadata",
+            failed: "Failed to update TREYAM thread metadata",
+            declined: "Declined to update TREYAM thread metadata",
+            stopped: "Stopped updating TREYAM thread metadata",
+            other: "Updating TREYAM thread metadata",
           },
         )}`,
     },
@@ -1998,12 +1998,12 @@ const TREYAM_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<strin
         msg`${select(
           { status },
           {
-            inProgress: "Writing T3 feedback",
-            completed: "Wrote T3 feedback",
-            failed: "Failed to write T3 feedback",
-            declined: "Declined to write T3 feedback",
-            stopped: "Stopped writing T3 feedback",
-            other: "Writing T3 feedback",
+            inProgress: "Writing TREYAM feedback",
+            completed: "Wrote TREYAM feedback",
+            failed: "Failed to write TREYAM feedback",
+            declined: "Declined to write TREYAM feedback",
+            stopped: "Stopped writing TREYAM feedback",
+            other: "Writing TREYAM feedback",
           },
         )}`,
     },
@@ -2015,12 +2015,12 @@ const TREYAM_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<strin
         msg`${select(
           { status },
           {
-            inProgress: "Searching T3 tools",
-            completed: "Searched T3 tools",
-            failed: "Failed to search T3 tools",
-            declined: "Declined to search T3 tools",
-            stopped: "Stopped searching T3 tools",
-            other: "Searching T3 tools",
+            inProgress: "Searching TREYAM tools",
+            completed: "Searched TREYAM tools",
+            failed: "Failed to search TREYAM tools",
+            declined: "Declined to search TREYAM tools",
+            stopped: "Stopped searching TREYAM tools",
+            other: "Searching TREYAM tools",
           },
         )}`,
     },

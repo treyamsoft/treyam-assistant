@@ -457,7 +457,7 @@ describe("Pi MCP tool schemas", () => {
     },
   );
 
-  it("records each T3 schema once on Pi, which keeps hidden alias declarations in the transcript", async () => {
+  it("records each TREYAM schema once on Pi, which keeps hidden alias declarations in the transcript", async () => {
     const inputSchema = {
       type: "object",
       properties: { depth: { type: "number", description: "Snapshot depth" } },
@@ -548,7 +548,7 @@ describe("Pi tool discovery permissions", () => {
   });
 
   it.each(["approval-required", "auto-accept-edits"])(
-    "allows annotated T3 reads in %s while gating mutations and replacements",
+    "allows annotated TREYAM reads in %s while gating mutations and replacements",
     async (runtimeMode) => {
       const bridge = await loadMcpBridge({ modern: true, runtimeMode });
       const hook = bridge.handlers.get("tool_call") as unknown as (
@@ -775,7 +775,7 @@ describe("Pi background compaction", () => {
         model: big,
         ui: { setStatus: (key: string, text?: string) => statuses.push([key, text]) },
       };
-      // Silent until T3 asks, so a session with background compaction off sees nothing new.
+      // Silent until TREYAM asks, so a session with background compaction off sees nothing new.
       handlers.get("agent_start")!({}, ctx);
       assert.deepEqual(statuses, []);
       await (

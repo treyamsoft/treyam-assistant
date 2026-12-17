@@ -1,6 +1,6 @@
 // /mcp/up/<name>: a verbatim relay to the upstream a session was routed to (McpGateway).
-// Only the bytes pass through, never T3's schemas, so foreign payloads and SSE reach the agent
-// as the upstream sent them. The session's T3 bearer stops here; the upstream's own token is
+// Only the bytes pass through, never TREYAM's schemas, so foreign payloads and SSE reach the agent
+// as the upstream sent them. The session's TREYAM bearer stops here; the upstream's own token is
 // added here and goes nowhere else.
 import { mcpServerVariableRecord, type ThreadId } from "@treyam/contracts";
 import * as Schema from "effect/Schema";

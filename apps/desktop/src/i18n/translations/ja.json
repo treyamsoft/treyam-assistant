@@ -1,6 +1,6 @@
 {
   "fa0211ae352e08e5": "TREYAM failed to start",
-  "eb7a98801da6a8d7": "この T3 ホームは利用できません",
+  "d7c61b977fb266ee": "This TREYAM home is unavailable",
   "a296e790f9a214aa": [["requestedApp"], " に切り替えますか？"],
   "0ce4afa127b42905": [
     "切り替えると ",
@@ -49,14 +49,14 @@
   "10a24a07345fcfed": "TREYAM will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL バックエンドを起動できませんでした",
   "481e20b399a2997c": "Falling back to the Windows backend so TREYAM can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "a1fbedc1efb0f7f7": "Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `treyam update`. If the older launcher cannot update, run `treyam service uninstall` and optionally reinstall with `treyam service install` from a current CLI. Use `npx treyam@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server.",
+  "5cd4f1bf5a8f907d": "Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `treyam update`. If the older launcher cannot update, run `treyam service uninstall` and optionally reinstall with `treyam service install` from a current CLI. Use `npx treyam@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's TREYAM home to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server.",
   "1e283910b1cad788": [
     "Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `treyam update`. If the older launcher cannot update, run `treyam service uninstall` and optionally reinstall with `treyam service install` from a current CLI. Use `npx treyam@latest` if `t3` is missing or outdated, and pass `",
     ["flag"],
     "` to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server."
   ],
-  "c5cdaec88714a883": [
-    "The TREYAM background service is using this T3 home (PID ",
+  "3ebac803491fa52c": [
+    "The TREYAM background service is using this TREYAM home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -66,8 +66,8 @@
     ["command"],
     "` and reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server."
   ],
-  "f63c2390df51cd52": [
-    "The TREYAM background service is using this T3 home (PID ",
+  "9f8d68bf14050af1": [
+    "The TREYAM background service is using this TREYAM home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -75,8 +75,8 @@
     ["command"],
     "` and reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server."
   ],
-  "b6b8a8a5e84dade5": [
-    "Another TREYAM server (for example `treyam serve`, or one started over SSH) is using this T3 home (PID ",
+  "97d562724bd04b8f": [
+    "Another TREYAM server (for example `treyam serve`, or one started over SSH) is using this TREYAM home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -84,8 +84,8 @@
     ["version"],
     "). If a TREYAM app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server."
   ],
-  "adc71dbd3d647679": [
-    "Another TREYAM server (for example `treyam serve`, or one started over SSH) is using this T3 home (PID ",
+  "5eba9f4cfe2bdfec": [
+    "Another TREYAM server (for example `treyam serve`, or one started over SSH) is using this TREYAM home (PID ",
     ["pid"],
     ", port ",
     ["port"],

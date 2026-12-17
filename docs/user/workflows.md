@@ -18,7 +18,7 @@ Place `.ts` files in `~/.treyam/workflows/` (or the path in `TREYAM_WORKFLOWS`).
 Example (`~/.treyam/workflows/release.ts`):
 
 ```ts
-const { workflow, step, ask, stop, title } = T3;
+const { workflow, step, ask, stop, title } = TREYAM;
 
 export default workflow(
   "release",
@@ -36,13 +36,13 @@ export default workflow(
 );
 ```
 
-- `T3`, `Effect`, `Schema`, and `Option` are globals—no imports needed.
+- `TREYAM`, `Effect`, `Schema`, and `Option` are globals—no imports needed.
 - Filenames may use letters, digits, `-`, `_`, and `.`. Dot-files and subfolders are ignored (put shared helpers in a subfolder; edits to them reload the workflows that import them).
 - **Versioning**: Keep older workflow versions defined while they have unfinished runs; bump `version` to deploy new steps alongside active runs.
 
 ## Wait for delegated work
 
-If a later step needs the result of delegated work, give `T3.agent` a `returns` schema. In the `brief`, tell the agent to end its turn while it waits and call `t3_submit_output` when the result arrives.
+If a later step needs the result of delegated work, give `TREYAM.agent` a `returns` schema. In the `brief`, tell the agent to end its turn while it waits and call `t3_submit_output` when the result arrives.
 
 Choose a `quiet` period longer than the expected wait. With `quiet: "20 minutes"`, the workflow can prompt the agent for a missing result after its thread has been idle for 20 minutes, even if a delegated task is still running. The `timeout: "45 minutes"` timer starts after the first turn launches and includes the wait for the result and any corrections.
 

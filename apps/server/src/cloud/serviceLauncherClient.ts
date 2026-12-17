@@ -201,7 +201,7 @@ const repointWindowsShims = Effect.fn("cloud.service_launcher_client.repoint_win
         if (Option.isNone(contents)) return;
         const current = generatedWindowsShimTarget(contents.value);
         if (current === undefined) return;
-        // The installer may have reached the same T3 home through a junction.
+        // The installer may have reached the same TREYAM home through a junction.
         if (
           !isVersionExecutable(path, versionsDir, current) &&
           !isVersionExecutable(
@@ -299,7 +299,7 @@ export const repointLaunchers = Effect.fn("cloud.service_launcher_client.repoint
             ? path.resolve(path.dirname(launchedAs), linkTarget.value)
             : yield* readPosixLauncherTarget(launchedAs);
           if (current === undefined) return;
-          // The installer may have reached the same T3 home through a symlink.
+          // The installer may have reached the same TREYAM home through a symlink.
           if (
             !launcherOwnsVersionsDir(path, versionsDir, current) &&
             !launcherOwnsVersionsDir(

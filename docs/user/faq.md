@@ -61,9 +61,9 @@ Yes. Add another provider instance in **Settings → Providers** with its own en
 
 No. TREYAM focuses on frontier coding agents.
 
-## Does my code go to T3 servers?
+## Does my code go to TREYAM servers?
 
-No. Code and prompts go directly from your machine to your chosen provider. With TREYAM Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); T3's relay coordinates the link without proxying your HTTP/WebSocket sessions.
+No. Code and prompts go directly from your machine to your chosen provider. With TREYAM Connect, traffic travels over a Cloudflare tunnel (`cloudflared` on your machine); TREYAM's relay coordinates the link without proxying your HTTP/WebSocket sessions.
 
 TREYAM sends basic product usage events (provider, model, token totals—no prompts or file contents). Disable with `TREYAM_TELEMETRY_ENABLED=false` or `DO_NOT_TRACK=1`. See [Product usage data](./telemetry.md).
 

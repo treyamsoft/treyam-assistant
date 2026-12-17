@@ -49,13 +49,13 @@ export const HostPressure = Schema.Struct({
   cpu: HostPressureLevel,
   /** Work waiting on storage reads and writes. */
   io: HostPressureLevel,
-  /** Free space where T3 keeps its data and worktrees. */
+  /** Free space where TREYAM keeps its data and worktrees. */
   disk: HostPressureLevel,
   /** Free bytes on the fullest of those volumes, coarsely rounded; null when unreadable. */
   diskFreeBytes: Schema.NullOr(NonNegativeInt),
   /** The largest agents by the resource under pressure; empty while memory and CPU are calm. */
   heaviestAgents: Schema.Array(HostPressureAgent),
-  /** Null when macOS reports pressure but T3 is below the alert threshold or cannot be measured. */
+  /** Null when macOS reports pressure but TREYAM is below the alert threshold or cannot be measured. */
   macOSMemory: Schema.optionalKey(
     Schema.NullOr(
       Schema.Struct({

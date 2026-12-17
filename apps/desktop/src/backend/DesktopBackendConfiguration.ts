@@ -101,7 +101,7 @@ const WSL_FORWARDED_ENV_NAMES = [
   "OTEL_SDK_DISABLED",
   "TREYAM_OTLP_HEADERS",
   "TREYAM_OTLP_PROTOCOL",
-  // Untranslated T3 URLs must override bootstrap endpoints inside WSL, as they do on Windows.
+  // Untranslated TREYAM URLs must override bootstrap endpoints inside WSL, as they do on Windows.
   "TREYAM_OTLP_TRACES_URL",
   "TREYAM_OTLP_METRICS_URL",
   "TREYAM_OTLP_LOGS_URL",

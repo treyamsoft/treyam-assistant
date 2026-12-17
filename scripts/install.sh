@@ -8,7 +8,7 @@
 #   TREYAM_CHANNEL           release train to follow: stable, nightly, or preview
 #                            (default: stable; preview is a maintainers' test train)
 #   TREYAM_VERSION           exact version to install (overrides TREYAM_CHANNEL)
-#   TREYAM_HOME              T3 home directory (default: ~/.treyam)
+#   TREYAM_HOME              TREYAM home directory (default: ~/.treyam)
 #   TREYAM_INSTALL_BIN_DIR   where the `t3` command goes (default: ~/.local/bin)
 #   TREYAM_RELEASE_BASE_URL  mirror for releases/download (default: GitHub)
 #
@@ -311,7 +311,7 @@ if [ -e "${bin_dir}/t3" ] || [ -L "${bin_dir}/t3" ]; then
     existing="$(script_t3 "${bin_dir}/t3")"
   fi
   if [ -n "$existing" ]; then
-    # Through a symlinked T3 home the path names the alias; resolve its folder to compare.
+    # Through a symlinked TREYAM home the path names the alias; resolve its folder to compare.
     existing_dir="$(CDPATH='' cd -P -- "$(dirname -- "$existing")" 2>/dev/null && pwd || true)"
     # The text alone counts only without . or .. segments (a pruned version leaves a dangling path).
     case "$existing" in

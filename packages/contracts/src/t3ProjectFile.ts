@@ -50,7 +50,7 @@ export const T3ProjectFileScript = Schema.Struct({
   stopOnSettle: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
-        "When true, T3 stops this action's terminal and child processes when its thread settles.",
+        "When true, TREYAM stops this action's terminal and child processes when its thread settles.",
     }),
   ),
   async: Schema.optionalKey(
@@ -149,7 +149,7 @@ export const T3ProjectFile = Schema.Struct({
       .check(Schema.isMaxLength(TREYAM_PROJECT_FILE_MAX_SCRIPTS)),
   ),
 }).annotate({
-  title: "T3 project file",
+  title: "TREYAM project file",
   description:
     "Checked-in project configuration for TREYAM (treyam.json at the repository root). See https://treyam.in for documentation.",
 });

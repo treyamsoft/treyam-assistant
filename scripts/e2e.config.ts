@@ -47,7 +47,7 @@ const resolved = await Effect.gen(function* () {
 }).pipe(Effect.provide(NodeServices.layer), Effect.runPromise);
 
 export const APP_DIR = resolved.appDir;
-/** T3 homes only scenarios use, recreated on every run. `.treyam` is gitignored. */
+/** TREYAM homes only scenarios use, recreated on every run. `.treyam` is gitignored. */
 export const TREYAM_HOME = resolved.home;
 export const MOBILE_T3_HOME = `${TREYAM_HOME}-mobile`;
 export const MOBILE = resolved.mobile;

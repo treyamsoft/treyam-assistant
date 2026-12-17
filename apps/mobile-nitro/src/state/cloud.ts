@@ -189,7 +189,7 @@ export function startCloudAccount(): Promise<void> {
 }
 
 /**
- * Presents the T3 Account sheet (Clerk's sign-in, then its profile with `connectPage` as the
+ * Presents the TREYAM Account sheet (Clerk's sign-in, then its profile with `connectPage` as the
  * "TREYAM Connect" page). Signing out from the profile drops this device's relay state too.
  * `onAccountSignedIn` runs once the sheet closes on an account that signed in while it was open.
  */

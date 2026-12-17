@@ -2263,7 +2263,7 @@
   "4453bd64f3953ed4": ["구성 폴더, 예: ", ["path"]],
   "200b118f02777c45": "추가",
   "a7ddc2e3231f2462": "환경 새로 고침",
-  "b7a9f45c51f95881": [["product"], "을(를) 설정하려면 T3 계정에 로그인하세요."],
+  "02b51cbbfe810745": ["Sign in to your TREYAM account to set up ", ["product"], "."],
   "ec88a8212d95fe67": "다시 표시하지 않음",
   "f340e3b7ed882d90": [
     ["connect"],
@@ -2356,16 +2356,16 @@
   "20fb17df3ae85930": "+를 탭하여 추가하세요.",
   "3ea4c21bbab393d9": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the TREYAM widget to your Home Screen and pick it.",
   "30744965b7824336": "끔",
-  "a0027242afc82925": "에이전트가 T3 팀에 피드백을 보내지 않습니다.",
+  "e8323d796e3bc83e": "Agents send no feedback to the TREYAM team.",
   "67b629d0f2dcabdb": "내가 요청할 때",
   "0c642bfe7530bfda": "요청하면 짧은 보고서가 표시되며, 승인하면 보냅니다.",
   "7649181bd2173f19": "자동",
   "5d0354f9c6ceb4fe": "Agents also report TREYAM problems they hit on their own.",
   "7f4410b72f4ab572": ["베타: ", ["feature"]],
   "eaa192350a5a77de": "빠른 워크트리 체크아웃",
-  "852caba091be79ab": "Mac에서 모든 파일을 쓰는 대신 T3 홈 폴더에 캐시된 체크아웃에서 새 워크트리를 복제합니다. 불가능하면 Git의 일반 체크아웃을 사용합니다. 끄면 캐시가 삭제됩니다.",
+  "781f547546d5cbcb": "On a Mac, clone new worktrees from a checkout cached in the TREYAM home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "bfe8496c33b2169d": "백그라운드 압축",
-  "6bcab932555ed08c": "보고서는 T3 팀에 전송됩니다. 요청한 보고서는 최근 턴의 개요와 함께 먼저 카드로 표시됩니다. 보고서와 관련된 턴의 메시지 본문을 추가하려면 카드에서 '대화 포함'을 켜세요.",
+  "e7db8b44cfb704a8": "Reports go to the TREYAM team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "e16a9dad2a2b646f": "베타 기능을 사용해 보려면 환경을 연결하세요.",
   "115808deb6cce3ae": "베타: 에이전트 피드백",
   "0679c5c182b11ff5": ["베타: 에이전트 피드백 · ", ["label"]],
@@ -2782,7 +2782,7 @@
   "ed2b58aa84b4ca1c": "에이전트 작업 중 절전 방지",
   "6422aaf10e826a7a": "에이전트가 작업하는 동안 컴퓨터가 절전 모드로 전환되지 않게 합니다. 노트북 덮개를 닫으면 여전히 절전 모드로 전환됩니다.",
   "b35682794f0edef1": "연결",
-  "e629567149ce1724": "T3 계정",
+  "a2599bdec5f30111": "TREYAM Account",
   "d29aa6295b2ed960": "로그인",
   "15368ca423bc9cd5": "로그아웃",
   "d84e696bb1658803": "로그인",
@@ -3390,8 +3390,8 @@
   "334d39ccc4da3883": "값을 안전하게 입력",
   "60bdf5a1798475b3": "안전하게 입력",
   "11635de46626cc0f": "거절",
-  "40a7e6fe2f6fce24": "T3 팀에 보내는 피드백",
-  "04c01f2b2fd9f85e": "이 보고서를 T3 팀에 보낼까요?",
+  "7b88f050b62a7f1f": "Feedback for the TREYAM team",
+  "23b9267306a5d7f3": "Send this report to the TREYAM team?",
   "b8cf226928423636": "이 내용만 이 컴퓨터에서 전송됩니다. 보내기를 탭하기 전에는 아무것도 전송되지 않습니다.",
   "840a2c62208b6191": "대화 포함",
   "3edaf4f782a485b3": "이 컴퓨터에서 에이전트를 실행할 수 있는 사람만 보고서를 보내거나 거절할 수 있습니다.",
@@ -5582,6 +5582,46 @@
       }
     ]
   ],
+  "2a3d38c51018434a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " TREYAM feedback report"],
+        "other": ["Wrote ", ["count"], " TREYAM feedback reports"]
+      }
+    ]
+  ],
+  "895109ed829bbddc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " TREYAM feedback report"],
+        "other": ["Tried to write ", ["count"], " TREYAM feedback reports"]
+      }
+    ]
+  ],
+  "9c9f7993f73b38c3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched TREYAM tools ", ["count"], " time"],
+        "other": ["Searched TREYAM tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2658d05b39876d93": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search TREYAM tools ", ["count"], " time"],
+        "other": ["Tried to search TREYAM tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -7131,7 +7171,7 @@
   "805d4132c9755233": "버전을 아직 확인하지 않았습니다. 호스트를 다시 연결하고 버전을 확인하세요.",
   "ee8f10f9673d9aa2": "업데이트 대기 중입니다. 필요한 도구는 다음에 사용할 때 자동으로 설치됩니다. 호스트에 네트워크 액세스가 필요하며, 이전 설치는 대체용으로 사용되지 않습니다.",
   "97ecf466ac79272d": "필요한 도구는 필요할 때 자동으로 설치됩니다. 버전 확인은 아무것도 설치하거나 시작하지 않습니다.",
-  "6f99299bcc321604": "이 환경의 T3 서버가 자신과 SSH 호스트에 사용할 기기 도구 버전을 결정합니다. 최신 도구 버전을 받으려면 해당 서버를 업데이트하세요. 브라우저나 모바일 앱만 업데이트해서는 원격 서버가 업데이트되지 않습니다.",
+  "0a9347dbbea2797e": "This environment's TREYAM server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "환경 요청을 인증할 DPoP 서명자가 없습니다.",
   "1cc3606699b32265": "환경 요청 인증 증명을 만들 수 없습니다.",
   "b99d23b1147d1483": "환경 요청에 사용할 릴레이 인증 서비스가 없습니다.",
@@ -8385,87 +8425,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "f0d5125febae941e": [
     [
       "status",
       "select",
       {
-        "completed": "T3 스레드 생성 완료",
-        "declined": "T3 스레드 생성 거부됨",
-        "failed": "T3 스레드 생성 실패",
-        "inProgress": "T3 스레드 생성 중",
-        "other": "T3 스레드 생성 중",
-        "stopped": "T3 스레드 생성 중지됨"
+        "completed": "Created TREYAM threads",
+        "declined": "Declined to create TREYAM threads",
+        "failed": "Failed to create TREYAM threads",
+        "inProgress": "Creating TREYAM threads",
+        "other": "Creating TREYAM threads",
+        "stopped": "Stopped creating TREYAM threads"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "764fe10dab2a9a27": [
     [
       "status",
       "select",
       {
-        "completed": "T3 스레드 시작 완료",
-        "declined": "T3 스레드 시작 거부됨",
-        "failed": "T3 스레드 시작 실패",
-        "inProgress": "T3 스레드 시작 중",
-        "other": "T3 스레드 시작 중",
-        "stopped": "T3 스레드 시작 중지됨"
+        "completed": "Started a TREYAM thread",
+        "declined": "Declined to start a TREYAM thread",
+        "failed": "Failed to start a TREYAM thread",
+        "inProgress": "Starting a TREYAM thread",
+        "other": "Starting a TREYAM thread",
+        "stopped": "Stopped starting a TREYAM thread"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "cbb48b688c68cf5f": [
     [
       "status",
       "select",
       {
-        "completed": "T3 스레드 목록 조회 완료",
-        "declined": "T3 스레드 목록 조회 거부됨",
-        "failed": "T3 스레드 목록 조회 실패",
-        "inProgress": "T3 스레드 목록 조회 중",
-        "other": "T3 스레드 목록 조회 중",
-        "stopped": "T3 스레드 목록 조회 중지됨"
+        "completed": "Listed TREYAM threads",
+        "declined": "Declined to list TREYAM threads",
+        "failed": "Failed to list TREYAM threads",
+        "inProgress": "Listing TREYAM threads",
+        "other": "Listing TREYAM threads",
+        "stopped": "Stopped listing TREYAM threads"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "a18abc61d59408b2": [
     [
       "status",
       "select",
       {
-        "completed": "T3 스레드 읽기 완료",
-        "declined": "T3 스레드 읽기 거부됨",
-        "failed": "T3 스레드 읽기 실패",
-        "inProgress": "T3 스레드 읽기 중",
-        "other": "T3 스레드 읽기 중",
-        "stopped": "T3 스레드 읽기 중지됨"
+        "completed": "Read a TREYAM thread",
+        "declined": "Declined to read a TREYAM thread",
+        "failed": "Failed to read a TREYAM thread",
+        "inProgress": "Reading a TREYAM thread",
+        "other": "Reading a TREYAM thread",
+        "stopped": "Stopped reading a TREYAM thread"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "a909b39e7a053443": [
     [
       "status",
       "select",
       {
-        "completed": "T3 스레드로 보내기 완료",
-        "declined": "T3 스레드로 보내기 거부됨",
-        "failed": "T3 스레드로 보내기 실패",
-        "inProgress": "T3 스레드로 보내기 중",
-        "other": "T3 스레드로 보내기 중",
-        "stopped": "T3 스레드로 보내기 중지됨"
+        "completed": "Sent to a TREYAM thread",
+        "declined": "Declined to send to a TREYAM thread",
+        "failed": "Failed to send to a TREYAM thread",
+        "inProgress": "Sending to a TREYAM thread",
+        "other": "Sending to a TREYAM thread",
+        "stopped": "Stopped sending to a TREYAM thread"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "d53d18d0abe9c208": [
     [
       "status",
       "select",
       {
-        "completed": "T3 스레드 대기 완료",
-        "declined": "T3 스레드 대기 거부됨",
-        "failed": "T3 스레드 대기 실패",
-        "inProgress": "T3 스레드 기다리는 중",
-        "other": "T3 스레드 기다리는 중",
-        "stopped": "T3 스레드 대기 중지됨"
+        "completed": "Waited for a TREYAM thread",
+        "declined": "Declined to wait for a TREYAM thread",
+        "failed": "Failed to wait for a TREYAM thread",
+        "inProgress": "Waiting for a TREYAM thread",
+        "other": "Waiting for a TREYAM thread",
+        "stopped": "Stopped waiting for a TREYAM thread"
       }
     ]
   ],
@@ -8497,17 +8537,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "f0b0b5a08cbdfb00": [
     [
       "status",
       "select",
       {
-        "completed": "T3 스레드 중단 요청함",
-        "declined": "T3 스레드 중단 거부됨",
-        "failed": "T3 스레드 중단 실패",
-        "inProgress": "T3 스레드 중단 중",
-        "other": "T3 스레드 중단 중",
-        "stopped": "T3 스레드 중단 중지됨"
+        "completed": "Requested an interrupt of a TREYAM thread",
+        "declined": "Declined to interrupt a TREYAM thread",
+        "failed": "Failed to interrupt a TREYAM thread",
+        "inProgress": "Interrupting a TREYAM thread",
+        "other": "Interrupting a TREYAM thread",
+        "stopped": "Stopped interrupting a TREYAM thread"
       }
     ]
   ],
@@ -9155,17 +9195,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "ac8105e23f27bcad": [
     [
       "status",
       "select",
       {
-        "completed": "T3 스레드 메타데이터 업데이트 완료",
-        "declined": "T3 스레드 메타데이터 업데이트 거부됨",
-        "failed": "T3 스레드 메타데이터 업데이트 실패",
-        "inProgress": "T3 스레드 메타데이터 업데이트 중",
-        "other": "T3 스레드 메타데이터 업데이트 중",
-        "stopped": "T3 스레드 메타데이터 업데이트 중지됨"
+        "completed": "Updated TREYAM thread metadata",
+        "declined": "Declined to update TREYAM thread metadata",
+        "failed": "Failed to update TREYAM thread metadata",
+        "inProgress": "Updating TREYAM thread metadata",
+        "other": "Updating TREYAM thread metadata",
+        "stopped": "Stopped updating TREYAM thread metadata"
       }
     ]
   ],
@@ -9533,6 +9573,34 @@
       }
     ]
   ],
+  "12f8ee77cf4007ff": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote TREYAM feedback",
+        "declined": "Declined to write TREYAM feedback",
+        "failed": "Failed to write TREYAM feedback",
+        "inProgress": "Writing TREYAM feedback",
+        "other": "Writing TREYAM feedback",
+        "stopped": "Stopped writing TREYAM feedback"
+      }
+    ]
+  ],
+  "868d8a4837d1969b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched TREYAM tools",
+        "declined": "Declined to search TREYAM tools",
+        "failed": "Failed to search TREYAM tools",
+        "inProgress": "Searching TREYAM tools",
+        "other": "Searching TREYAM tools",
+        "stopped": "Stopped searching TREYAM tools"
+      }
+    ]
+  ],
   "e9425ec49c42b470": "생각",
   "547f96861c267f10": "파일 읽음",
   "7e2c9d593ebbeb07": [["path"], " 외 ", ["count"], "개"],
@@ -9648,10 +9716,10 @@
   "b4bf56e79adbf2ff": "This link names a pull request TREYAM cannot read.",
   "7e2a2a42f64ae9aa": "이 링크에는 프롬프트가 없습니다.",
   "28b171c9ad591f89": "This link names a repository TREYAM cannot read.",
-  "f6dd82054d2c8b75": [
-    "녹음을 멈추면 ",
+  "628adf561b79b694": [
+    "After you stop, ",
     ["environment"],
-    "이(가) 녹음을 OpenRouter로 보냅니다. 모델을 실행할 곳은 OpenRouter가 정합니다. T3는 데이터 보존 안 함을 요청하지만, OpenRouter 계정 설정에 따라 안전 목적 보존이 허용될 수 있습니다."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. TREYAM requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "녹음을 멈추면 ",
@@ -9696,15 +9764,15 @@
   "40c8e225eed10ca7": "예약된 작업 업데이트",
   "0e50139ae52e8574": "예약된 작업 삭제",
   "426e688beafeafb5": "시크릿 요청",
-  "65c6ae1b8c479bd9": "T3 스레드 생성",
-  "0bf893cf81f4d690": "T3 스레드 시작",
-  "991645bf3b64de7e": "T3 스레드 목록 조회",
-  "fd3ad10da61be23e": "T3 스레드 읽기",
-  "a4ec28193a956093": "T3 스레드로 보내기",
-  "aff5dac41c1f2c66": "T3 스레드 기다리기",
+  "0c722a896dca2c43": "Create TREYAM threads",
+  "56e52e2bdc497247": "Start a TREYAM thread",
+  "8a0c6f160025dd8a": "List TREYAM threads",
+  "a8f08f9de37ed752": "Read a TREYAM thread",
+  "79f2558393e107c7": "Send to a TREYAM thread",
+  "97f6e0593c4916f8": "Wait for a TREYAM thread",
   "6c0f36e93d8e8707": "워크플로 중지",
   "ad9eee7524568002": "백그라운드 대기 업데이트",
-  "19b48fcc52328f1a": "T3 스레드 중단",
+  "ad2779530ed38f82": "Interrupt a TREYAM thread",
   "c2df5bdda884d8bc": "git 워크트리로 스레드 넘기기",
   "d27ed5407327d529": "스레드 워크트리 상태 가져오기",
   "fc504215ae399b8d": "미리 보기 브라우저 상태 가져오기",
@@ -9751,7 +9819,7 @@
   "b8f026420851a65e": "스레드 내용 검색",
   "5f92fd5ae0997594": "스레드 이전 읽기",
   "51dba0dc3fafe4af": "스레드 분류",
-  "aabc7679b1936396": "T3 스레드 메타데이터 업데이트",
+  "48f91425f06c3bd4": "Update TREYAM thread metadata",
   "bfe15d7f26aa7012": "작업 영역 브랜치 목록 조회",
   "509b376752a0aaac": "미리 보기 탭 목록 조회",
   "289a225a6b746ff3": "미리 보기 탭 닫기",
@@ -11528,7 +11596,7 @@
   "c8c52fccfab3ed12": "비활성 일수",
   "bd1801b4c1402c9f": "자동 정리 기본값이 서로 다릅니다",
   "a39859173ceced06": "작업 중이거나 모니터링 중인 스레드를 작업 중 섹션으로 접어 둡니다. 응답이 필요해지면 목록 맨 위로 다시 올라옵니다. 켜져 있는 동안 활성 스레드는 시간순으로 정렬되며 이동할 수 없습니다.",
-  "3a260203f2c67208": "보고서는 T3 팀에 전송됩니다. 요청한 보고서는 최근 턴의 개요와 함께 먼저 카드로 표시됩니다. 보고서와 관련된 턴의 메시지 본문을 추가하려면 카드에서 '대화 포함'을 켜세요.",
+  "88f8011443fe17c9": "Reports go to the TREYAM team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "dd96626316161779": [["model"], "을(를) 다운로드할까요?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -11692,7 +11760,7 @@
   ],
   "cd33167e7c49cac0": "이 작업에는 저장된 스레드가 필요합니다.",
   "bd011a70a5d3a000": "풀할 수 없습니다",
-  "4e0710d19dfc2e7e": "이 보고서를 T3 팀에 보낼까요?",
+  "fa5474c4dbbaaca4": "Send this report to the TREYAM team?",
   "bddfc683c21e1362": "이 내용만 이 컴퓨터에서 전송됩니다. 보내기를 탭하기 전에는 아무것도 전송되지 않습니다.",
   "bf19826f81484328": "대화 포함",
   "ddb7e6f8ce99e657": "이 컴퓨터에서 에이전트를 실행할 수 있는 사람만 보고서를 보내거나 거절할 수 있습니다.",
@@ -13435,70 +13503,6 @@
   "025dcc42eb22e58a": "마지막 메시지에서 스레드 열기",
   "3b2d9ef9d4799c03": "스레드 열기",
   "a4b4399b75cd2179": "끝으로 이동하는 대신 마지막으로 보낸 메시지를 맨 위에, 답변을 그 아래에 표시합니다.",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 피드백 ", ["count"], "건을 작성함"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 피드백 ", ["count"], "건 작성 시도"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "T3 피드백 작성 완료",
-        "declined": "T3 피드백 작성 거부됨",
-        "failed": "T3 피드백 작성 실패",
-        "inProgress": "T3 피드백 작성 중",
-        "other": "T3 피드백 작성 중",
-        "stopped": "T3 피드백 작성 중지됨"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 도구 ", ["count"], "회 검색함"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 도구 검색 ", ["count"], "회 시도"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "T3 도구 검색 완료",
-        "declined": "T3 도구 검색 거부됨",
-        "failed": "T3 도구 검색 실패",
-        "inProgress": "T3 도구 검색 중",
-        "other": "T3 도구 검색 중",
-        "stopped": "T3 도구 검색 중지됨"
-      }
-    ]
-  ],
   "16c8e9fab922a117": "이 위젯은 삭제되었습니다",
   "78ec8705c8d14b46": "업데이트: {time}",
   "90edb9eecfedfd91": "홈 화면 위젯",

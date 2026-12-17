@@ -2344,7 +2344,7 @@
   "4453bd64f3953ed4": ["Dossier de configuration, ex. ", ["path"]],
   "200b118f02777c45": "Ajouter",
   "a7ddc2e3231f2462": "Actualiser les environnements",
-  "b7a9f45c51f95881": ["Connectez-vous à votre compte T3 pour configurer ", ["product"], "."],
+  "02b51cbbfe810745": ["Sign in to your TREYAM account to set up ", ["product"], "."],
   "ec88a8212d95fe67": "Ne plus afficher",
   "f340e3b7ed882d90": [
     "Il reste sur votre compte ",
@@ -2443,16 +2443,16 @@
   "20fb17df3ae85930": "Touchez + pour en ajouter une.",
   "3ea4c21bbab393d9": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the TREYAM widget to your Home Screen and pick it.",
   "30744965b7824336": "Désactivé",
-  "a0027242afc82925": "Les agents n'envoient aucun retour à l'équipe T3.",
+  "e8323d796e3bc83e": "Agents send no feedback to the TREYAM team.",
   "67b629d0f2dcabdb": "À ma demande",
   "0c642bfe7530bfda": "À votre demande, un court rapport vous est présenté et vous l'envoyez si vous l'approuvez.",
   "7649181bd2173f19": "Automatique",
   "5d0354f9c6ceb4fe": "Agents also report TREYAM problems they hit on their own.",
   "7f4410b72f4ab572": ["Bêta : ", ["feature"]],
   "eaa192350a5a77de": "Checkout rapide des worktrees",
-  "852caba091be79ab": "Sur Mac, clone les nouveaux worktrees depuis une copie en cache dans le dossier T3 home au lieu d’écrire chaque fichier. Utilise le checkout Git normal quand ce n’est pas possible. La désactivation supprime le cache.",
+  "781f547546d5cbcb": "On a Mac, clone new worktrees from a checkout cached in the TREYAM home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "bfe8496c33b2169d": "Compactage en arrière-plan",
-  "6bcab932555ed08c": "Les rapports sont envoyés à l'équipe T3. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
+  "e7db8b44cfb704a8": "Reports go to the TREYAM team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "e16a9dad2a2b646f": "Connectez un environnement pour essayer ses bêtas.",
   "115808deb6cce3ae": "Bêta : Retours des agents",
   "0679c5c182b11ff5": ["Bêta : Retours des agents · ", ["label"]],
@@ -2902,7 +2902,7 @@
   "ed2b58aa84b4ca1c": "Empêcher la mise en veille pendant que les agents travaillent",
   "6422aaf10e826a7a": "Empêche l’ordinateur de se mettre en veille pendant que les agents travaillent. Fermer le capot d’un portable le met quand même en veille.",
   "b35682794f0edef1": "Connexions",
-  "e629567149ce1724": "Compte T3",
+  "a2599bdec5f30111": "TREYAM Account",
   "d29aa6295b2ed960": "se connecter",
   "15368ca423bc9cd5": "se déconnecter",
   "d84e696bb1658803": "identifiant",
@@ -3518,8 +3518,8 @@
   "334d39ccc4da3883": "Saisir les valeurs de façon sécurisée",
   "60bdf5a1798475b3": "Saisir de façon sécurisée",
   "11635de46626cc0f": "Refuser",
-  "40a7e6fe2f6fce24": "Retour pour l'équipe T3",
-  "04c01f2b2fd9f85e": "Envoyer ce rapport à l'équipe T3 ?",
+  "7b88f050b62a7f1f": "Feedback for the TREYAM team",
+  "23b9267306a5d7f3": "Send this report to the TREYAM team?",
   "b8cf226928423636": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
   "840a2c62208b6191": "Inclure la conversation",
   "3edaf4f782a485b3": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
@@ -5873,6 +5873,46 @@
       }
     ]
   ],
+  "2a3d38c51018434a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " TREYAM feedback report"],
+        "other": ["Wrote ", ["count"], " TREYAM feedback reports"]
+      }
+    ]
+  ],
+  "895109ed829bbddc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " TREYAM feedback report"],
+        "other": ["Tried to write ", ["count"], " TREYAM feedback reports"]
+      }
+    ]
+  ],
+  "9c9f7993f73b38c3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched TREYAM tools ", ["count"], " time"],
+        "other": ["Searched TREYAM tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2658d05b39876d93": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search TREYAM tools ", ["count"], " time"],
+        "other": ["Tried to search TREYAM tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -7679,7 +7719,7 @@
   "805d4132c9755233": "Les versions n’ont pas été vérifiées. Reconnectez l’hôte et vérifiez les versions.",
   "ee8f10f9673d9aa2": "Mise à jour en attente. Les outils requis s’installeront automatiquement à leur prochaine utilisation. L’hôte doit avoir accès au réseau ; une installation plus ancienne n’est pas utilisée en secours.",
   "97ecf466ac79272d": "Les outils requis s’installent automatiquement quand ils sont nécessaires. Vérifier les versions n’installe ni ne lance rien.",
-  "6f99299bcc321604": "Le serveur T3 de cet environnement choisit les versions des outils d’appareil pour lui-même et ses hôtes SSH. Mettez à jour ce serveur pour recevoir des versions plus récentes ; mettre à jour uniquement votre navigateur ou l’app mobile ne met pas à jour un serveur distant.",
+  "0a9347dbbea2797e": "This environment's TREYAM server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "Aucun signataire DPoP n’est disponible pour autoriser la requête vers l’environnement.",
   "1cc3606699b32265": "Impossible de créer la preuve d’autorisation de la requête vers l’environnement.",
   "b99d23b1147d1483": "Aucun service d’autorisation du relais n’est disponible pour la requête vers l’environnement.",
@@ -8972,87 +9012,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "f0d5125febae941e": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 créés",
-        "declined": "Refus de créer des fils T3",
-        "failed": "Impossible de créer des fils T3",
-        "inProgress": "Création de fils T3",
-        "other": "Création de fils T3",
-        "stopped": "Arrêt de la création de fils T3"
+        "completed": "Created TREYAM threads",
+        "declined": "Declined to create TREYAM threads",
+        "failed": "Failed to create TREYAM threads",
+        "inProgress": "Creating TREYAM threads",
+        "other": "Creating TREYAM threads",
+        "stopped": "Stopped creating TREYAM threads"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "764fe10dab2a9a27": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 démarré",
-        "declined": "Refus de démarrer un fil T3",
-        "failed": "Impossible de démarrer un fil T3",
-        "inProgress": "Démarrage d’un fil T3",
-        "other": "Démarrage d’un fil T3",
-        "stopped": "Arrêt du démarrage d’un fil T3"
+        "completed": "Started a TREYAM thread",
+        "declined": "Declined to start a TREYAM thread",
+        "failed": "Failed to start a TREYAM thread",
+        "inProgress": "Starting a TREYAM thread",
+        "other": "Starting a TREYAM thread",
+        "stopped": "Stopped starting a TREYAM thread"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "cbb48b688c68cf5f": [
     [
       "status",
       "select",
       {
-        "completed": "Fils T3 listés",
-        "declined": "Refus de lister les fils T3",
-        "failed": "Impossible de lister les fils T3",
-        "inProgress": "Liste des fils T3",
-        "other": "Liste des fils T3",
-        "stopped": "Arrêt de la liste des fils T3"
+        "completed": "Listed TREYAM threads",
+        "declined": "Declined to list TREYAM threads",
+        "failed": "Failed to list TREYAM threads",
+        "inProgress": "Listing TREYAM threads",
+        "other": "Listing TREYAM threads",
+        "stopped": "Stopped listing TREYAM threads"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "a18abc61d59408b2": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 lu",
-        "declined": "Refus de lire un fil T3",
-        "failed": "Impossible de lire un fil T3",
-        "inProgress": "Lecture d’un fil T3",
-        "other": "Lecture d’un fil T3",
-        "stopped": "Arrêt de la lecture d’un fil T3"
+        "completed": "Read a TREYAM thread",
+        "declined": "Declined to read a TREYAM thread",
+        "failed": "Failed to read a TREYAM thread",
+        "inProgress": "Reading a TREYAM thread",
+        "other": "Reading a TREYAM thread",
+        "stopped": "Stopped reading a TREYAM thread"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "a909b39e7a053443": [
     [
       "status",
       "select",
       {
-        "completed": "Envoyé vers un fil T3",
-        "declined": "Refus d’envoyer vers un fil T3",
-        "failed": "Impossible d’envoyer vers un fil T3",
-        "inProgress": "Envoi vers un fil T3",
-        "other": "Envoi vers un fil T3",
-        "stopped": "Arrêt de l’envoi vers un fil T3"
+        "completed": "Sent to a TREYAM thread",
+        "declined": "Declined to send to a TREYAM thread",
+        "failed": "Failed to send to a TREYAM thread",
+        "inProgress": "Sending to a TREYAM thread",
+        "other": "Sending to a TREYAM thread",
+        "stopped": "Stopped sending to a TREYAM thread"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "d53d18d0abe9c208": [
     [
       "status",
       "select",
       {
-        "completed": "Fil T3 attendu",
-        "declined": "Refus d’attendre un fil T3",
-        "failed": "Impossible d’attendre un fil T3",
-        "inProgress": "Attente d’un fil T3",
-        "other": "Attente d’un fil T3",
-        "stopped": "Arrêt de l’attente d’un fil T3"
+        "completed": "Waited for a TREYAM thread",
+        "declined": "Declined to wait for a TREYAM thread",
+        "failed": "Failed to wait for a TREYAM thread",
+        "inProgress": "Waiting for a TREYAM thread",
+        "other": "Waiting for a TREYAM thread",
+        "stopped": "Stopped waiting for a TREYAM thread"
       }
     ]
   ],
@@ -9084,17 +9124,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "f0b0b5a08cbdfb00": [
     [
       "status",
       "select",
       {
-        "completed": "Interruption d’un fil T3 demandée",
-        "declined": "Refus d’interrompre un fil T3",
-        "failed": "Impossible d’interrompre un fil T3",
-        "inProgress": "Interruption d’un fil T3",
-        "other": "Interruption d’un fil T3",
-        "stopped": "Arrêt de l’interruption d’un fil T3"
+        "completed": "Requested an interrupt of a TREYAM thread",
+        "declined": "Declined to interrupt a TREYAM thread",
+        "failed": "Failed to interrupt a TREYAM thread",
+        "inProgress": "Interrupting a TREYAM thread",
+        "other": "Interrupting a TREYAM thread",
+        "stopped": "Stopped interrupting a TREYAM thread"
       }
     ]
   ],
@@ -9742,17 +9782,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "ac8105e23f27bcad": [
     [
       "status",
       "select",
       {
-        "completed": "Métadonnées du fil T3 mises à jour",
-        "declined": "Refus de mettre à jour les métadonnées d’un fil T3",
-        "failed": "Impossible de mettre à jour les métadonnées d’un fil T3",
-        "inProgress": "Mise à jour des métadonnées d’un fil T3",
-        "other": "Mise à jour des métadonnées d’un fil T3",
-        "stopped": "Arrêt de la mise à jour des métadonnées d’un fil T3"
+        "completed": "Updated TREYAM thread metadata",
+        "declined": "Declined to update TREYAM thread metadata",
+        "failed": "Failed to update TREYAM thread metadata",
+        "inProgress": "Updating TREYAM thread metadata",
+        "other": "Updating TREYAM thread metadata",
+        "stopped": "Stopped updating TREYAM thread metadata"
       }
     ]
   ],
@@ -10120,6 +10160,34 @@
       }
     ]
   ],
+  "12f8ee77cf4007ff": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote TREYAM feedback",
+        "declined": "Declined to write TREYAM feedback",
+        "failed": "Failed to write TREYAM feedback",
+        "inProgress": "Writing TREYAM feedback",
+        "other": "Writing TREYAM feedback",
+        "stopped": "Stopped writing TREYAM feedback"
+      }
+    ]
+  ],
+  "868d8a4837d1969b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched TREYAM tools",
+        "declined": "Declined to search TREYAM tools",
+        "failed": "Failed to search TREYAM tools",
+        "inProgress": "Searching TREYAM tools",
+        "other": "Searching TREYAM tools",
+        "stopped": "Stopped searching TREYAM tools"
+      }
+    ]
+  ],
   "e9425ec49c42b470": "Réflexion",
   "547f96861c267f10": "Fichier lu",
   "7e2c9d593ebbeb07": [["path"], " et ", ["count"], " de plus"],
@@ -10235,10 +10303,10 @@
   "b4bf56e79adbf2ff": "This link names a pull request TREYAM cannot read.",
   "7e2a2a42f64ae9aa": "Ce lien ne contient aucun prompt.",
   "28b171c9ad591f89": "This link names a repository TREYAM cannot read.",
-  "f6dd82054d2c8b75": [
-    "Une fois l’enregistrement arrêté, ",
+  "628adf561b79b694": [
+    "After you stop, ",
     ["environment"],
-    " l’envoie à OpenRouter. OpenRouter choisit qui exécute votre modèle. T3 demande une conservation nulle des données ; votre compte OpenRouter peut autoriser une conservation à des fins de sécurité."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. TREYAM requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "Une fois l’enregistrement arrêté, ",
@@ -10283,15 +10351,15 @@
   "40c8e225eed10ca7": "Mettre à jour une tâche planifiée",
   "0e50139ae52e8574": "Supprimer une tâche planifiée",
   "426e688beafeafb5": "Demander un secret",
-  "65c6ae1b8c479bd9": "Créer des fils T3",
-  "0bf893cf81f4d690": "Démarrer un fil T3",
-  "991645bf3b64de7e": "Lister les fils T3",
-  "fd3ad10da61be23e": "Lire un fil T3",
-  "a4ec28193a956093": "Envoyer vers un fil T3",
-  "aff5dac41c1f2c66": "Attendre un fil T3",
+  "0c722a896dca2c43": "Create TREYAM threads",
+  "56e52e2bdc497247": "Start a TREYAM thread",
+  "8a0c6f160025dd8a": "List TREYAM threads",
+  "a8f08f9de37ed752": "Read a TREYAM thread",
+  "79f2558393e107c7": "Send to a TREYAM thread",
+  "97f6e0593c4916f8": "Wait for a TREYAM thread",
   "6c0f36e93d8e8707": "Arrêter un workflow",
   "ad9eee7524568002": "Mettre à jour les attentes en arrière-plan",
-  "19b48fcc52328f1a": "Interrompre un fil T3",
+  "ad2779530ed38f82": "Interrupt a TREYAM thread",
   "c2df5bdda884d8bc": "Transférer le fil vers un worktree git",
   "d27ed5407327d529": "Récupérer le statut du worktree du fil",
   "fc504215ae399b8d": "Récupérer le statut du navigateur d’aperçu",
@@ -10338,7 +10406,7 @@
   "b8f026420851a65e": "Rechercher dans le contenu des fils",
   "5f92fd5ae0997594": "Lire les transferts de fil",
   "51dba0dc3fafe4af": "Organiser un fil",
-  "aabc7679b1936396": "Mettre à jour les métadonnées d’un fil T3",
+  "48f91425f06c3bd4": "Update TREYAM thread metadata",
   "bfe15d7f26aa7012": "Lister les branches de l’espace de travail",
   "509b376752a0aaac": "Lister les onglets d’aperçu",
   "289a225a6b746ff3": "Fermer un onglet d’aperçu",
@@ -12311,7 +12379,7 @@
   "c8c52fccfab3ed12": "Jours d’inactivité",
   "bd1801b4c1402c9f": "Les valeurs par défaut de clôture automatique diffèrent",
   "a39859173ceced06": "Regroupe les fils en cours et en surveillance dans une section En cours. Ils reviennent en haut de la liste quand ils ont besoin de vous. Tant que l’option est activée, les fils actifs sont triés par date et ne peuvent pas être déplacés.",
-  "3a260203f2c67208": "Les rapports sont envoyés à l'équipe T3. Un rapport demandé vous est d'abord présenté dans une carte, avec un résumé des derniers tours. Activez « Inclure la conversation » dans cette carte pour ajouter les messages des tours concernés par le rapport.",
+  "88f8011443fe17c9": "Reports go to the TREYAM team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "dd96626316161779": ["Télécharger ", ["model"], " ?"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -12477,7 +12545,7 @@
   ],
   "cd33167e7c49cac0": "Cette action nécessite un fil enregistré.",
   "bd011a70a5d3a000": "Pull impossible",
-  "4e0710d19dfc2e7e": "Envoyer ce rapport à l'équipe T3 ?",
+  "fa5474c4dbbaaca4": "Send this report to the TREYAM team?",
   "bddfc683c21e1362": "Voici tout ce qui quitte votre machine. Rien n'est envoyé tant que vous n'appuyez pas sur Envoyer.",
   "bf19826f81484328": "Inclure la conversation",
   "ddb7e6f8ce99e657": "Seule une personne autorisée à exécuter des agents sur cette machine peut l'envoyer ou le refuser.",
@@ -14299,74 +14367,6 @@
   "025dcc42eb22e58a": "Ouvrir les fils à votre dernier message",
   "3b2d9ef9d4799c03": "Ouverture des fils",
   "a4b4399b75cd2179": "Affiche votre dernier message en haut avec la réponse en dessous, au lieu d’aller directement à la fin.",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": [["count"], " rapport de retour T3 rédigé"],
-        "other": [["count"], " rapports de retour T3 rédigés"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentative de rédaction de ", ["count"], " rapport de retour T3"],
-        "other": ["Tentative de rédaction de ", ["count"], " rapports de retour T3"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Retour T3 rédigé",
-        "declined": "Refus de rédiger un retour T3",
-        "failed": "Impossible de rédiger un retour T3",
-        "inProgress": "Rédaction d’un retour T3",
-        "other": "Rédaction d’un retour T3",
-        "stopped": "Arrêt de la rédaction d’un retour T3"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Outils T3 recherchés ", ["count"], " fois"],
-        "other": ["Outils T3 recherchés ", ["count"], " fois"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tentative de recherche d’outils T3 ", ["count"], " fois"],
-        "other": ["Tentative de recherche d’outils T3 ", ["count"], " fois"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Outils T3 recherchés",
-        "declined": "Refus de rechercher des outils T3",
-        "failed": "Impossible de rechercher des outils T3",
-        "inProgress": "Recherche d’outils T3",
-        "other": "Recherche d’outils T3",
-        "stopped": "Arrêt de la recherche d’outils T3"
-      }
-    ]
-  ],
   "16c8e9fab922a117": "Ce widget a été supprimé",
   "78ec8705c8d14b46": "Mis à jour {time}",
   "90edb9eecfedfd91": "Widgets de l’écran d’accueil",

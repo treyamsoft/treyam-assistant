@@ -32,8 +32,8 @@ test(
         yield* fs.makeDirectory(directory, { recursive: true });
         yield* fs.writeFileString(
           path.join(directory, "closed-tab-report.ts"),
-          `export default T3.workflow("closed-tab-report", { version: 1, payload: Schema.Struct({}) },
-          Effect.fn(function* () { yield* T3.title("Quarterly report"); }));`,
+          `export default TREYAM.workflow("closed-tab-report", { version: 1, payload: Schema.Struct({}) },
+          Effect.fn(function* () { yield* TREYAM.title("Quarterly report"); }));`,
         );
         const client = yield* rpcClient(TREYAM_HOME, app.baseUrl ?? "");
         previous = (yield* client["server.getSettings"]({})).workflowsEnabled;

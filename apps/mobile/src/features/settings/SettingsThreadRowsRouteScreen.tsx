@@ -90,7 +90,7 @@ function useSampleChipContent(): ThreadRowItemContent {
     titleClassName: "text-base font-t3-medium text-foreground",
     project: {
       title: "treyam",
-      projectIcon: { kind: "monogram", text: "T3", color: "blue" },
+      projectIcon: { kind: "monogram", text: "TREYAM", color: "blue" },
       workspaceRoot: null,
       faviconPath: null,
     },

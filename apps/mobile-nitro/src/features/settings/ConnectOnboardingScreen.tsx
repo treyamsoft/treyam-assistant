@@ -75,7 +75,7 @@ export function ConnectOnboardingScreen() {
             style={{ background: theme.groupedCard, cornerRadius: 24 }}
           >
             <Text fontSize={14} color={theme.muted} numberOfLines={0}>
-              {m(msg`Sign in to your T3 account to set up ${{ product: "TREYAM Connect" }}.`)}
+              {m(msg`Sign in to your TREYAM account to set up ${{ product: "TREYAM Connect" }}.`)}
             </Text>
           </View>
         ) : (

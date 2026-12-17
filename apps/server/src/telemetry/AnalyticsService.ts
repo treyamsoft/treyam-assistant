@@ -1,4 +1,4 @@
-// T3 ingest retains events and deduplicates retries by UUID.
+// TREYAM ingest retains events and deduplicates retries by UUID.
 import * as HostProcess from "@treyam/shared/HostProcess";
 import { isCiEnvironment, isDoNotTrackSet } from "@treyam/shared/otelEnvironment";
 import type { ClientOs } from "@treyam/contracts";

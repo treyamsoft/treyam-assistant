@@ -62,7 +62,7 @@ if (fixture === undefined || variant === undefined) {
 }
 
 const museBinary = process.env.TREYAM_MUSE_BIN ?? "muse";
-// Match T3's launch so Windows needs no TREYAM_MUSE_BIN for `muse.cmd`.
+// Match TREYAM's launch so Windows needs no TREYAM_MUSE_BIN for `muse.cmd`.
 const museStart = Effect.runSync(museLaunch(museBinary));
 const home = process.env.HOME ?? "";
 

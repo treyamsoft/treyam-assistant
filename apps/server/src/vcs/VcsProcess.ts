@@ -164,7 +164,7 @@ export const explicitBareRepositoryEnv = (env: NodeJS.ProcessEnv, platform: Node
   gitConfigEnv(env, "safe.bareRepository", "explicit", platform);
 
 // A failing `gc --auto` (say, missing objects) reruns after every fetch and strands a full-size
-// `tmp_pack_*` each time, so T3's frequent background Git calls could fill the disk.
+// `tmp_pack_*` each time, so TREYAM's frequent background Git calls could fill the disk.
 const SERVER_GIT_CONFIG = [
   ["safe.bareRepository", "explicit"],
   ["maintenance.auto", "false"],
@@ -180,7 +180,7 @@ export const serverGitConfigEnv = (env: NodeJS.ProcessEnv, platform: NodeJS.Plat
 };
 
 /**
- * Stops Git's repository discovery at the T3 home, so No project folders under it never resolve
+ * Stops Git's repository discovery at the TREYAM home, so No project folders under it never resolve
  * to a repository around it (say, after `git init ~`). Inherited ceilings still apply.
  */
 export const ceilingDirectoriesEnv = (

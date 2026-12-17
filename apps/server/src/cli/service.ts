@@ -204,7 +204,7 @@ function formatServiceStatus(
   if (status.otherBaseDir !== undefined) {
     return [
       "TREYAM service",
-      "  Status: installed for another T3 home",
+      "  Status: installed for another TREYAM home",
       `  Base dir: ${status.otherBaseDir}`,
       `  Next: Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to manage it.`,
     ].join("\n");
@@ -329,7 +329,7 @@ const serviceRestartCommand = Command.make("restart", projectLocationFlags).pipe
               : status.otherBaseDir !== undefined
                 ? `The TREYAM service serves ${status.otherBaseDir}, so it was not restarted. Pass \`${BootService.formatBootServiceBaseDirOption(status.otherBaseDir)}\` to restart it.`
                 : status.installed
-                  ? `A TREYAM service definition was found, but its T3 home could not be determined, so it was not restarted. Check ${status.unitPath}.`
+                  ? `A TREYAM service definition was found, but its TREYAM home could not be determined, so it was not restarted. Check ${status.unitPath}.`
                   : "TREYAM service is not installed.",
         );
       }),
@@ -418,7 +418,7 @@ const serviceProtectCommand = Command.make("protect", {
     Effect.gen(function* () {
       const unsupported = "Service protection needs Linux with systemd.";
       if ((yield* HostProcess.Platform) !== "linux") return yield* Console.log(unsupported);
-      // Before resolving config, which creates T3 directories that root would then own.
+      // Before resolving config, which creates TREYAM directories that root would then own.
       if ((yield* HostProcess.UserId) === 0) {
         return yield* Console.log(
           "Run `treyam service protect` as the user that runs TREYAM, without sudo. It asks for sudo when it needs root.",

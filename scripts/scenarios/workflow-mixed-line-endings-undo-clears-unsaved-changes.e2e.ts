@@ -8,7 +8,7 @@ import { rpcClient, runPromise, test, WEB } from "./t3.ts";
 
 const FILE = `${TREYAM_HOME}/workflows/notes.ts`;
 const DEFINITION =
-  '// Original notes\r\nexport default T3.workflow("notes", { version: 1, payload: Schema.Struct({}) },\n' +
+  '// Original notes\r\nexport default TREYAM.workflow("notes", { version: 1, payload: Schema.Struct({}) },\n' +
   '  Effect.fn(function* () { return "Done"; }));\r\n';
 
 test(

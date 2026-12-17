@@ -2234,10 +2234,7 @@
   "4453bd64f3953ed4": ["設定フォルダー (例: ", ["path"], ")"],
   "200b118f02777c45": "追加",
   "a7ddc2e3231f2462": "環境を更新",
-  "b7a9f45c51f95881": [
-    ["product"],
-    " をセットアップするには T3 アカウントにサインインしてください。"
-  ],
+  "02b51cbbfe810745": ["Sign in to your TREYAM account to set up ", ["product"], "."],
   "ec88a8212d95fe67": "今後表示しない",
   "f340e3b7ed882d90": [
     ["connect"],
@@ -2333,16 +2330,16 @@
   "20fb17df3ae85930": "+ をタップして追加します。",
   "3ea4c21bbab393d9": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the TREYAM widget to your Home Screen and pick it.",
   "30744965b7824336": "オフ",
-  "a0027242afc82925": "エージェントは T3 チームにフィードバックを送信しません。",
+  "e8323d796e3bc83e": "Agents send no feedback to the TREYAM team.",
   "67b629d0f2dcabdb": "依頼したとき",
   "0c642bfe7530bfda": "依頼すると短いレポートが表示され、承認した場合に送信します。",
   "7649181bd2173f19": "自動",
   "5d0354f9c6ceb4fe": "Agents also report TREYAM problems they hit on their own.",
   "7f4410b72f4ab572": ["ベータ: ", ["feature"]],
   "eaa192350a5a77de": "高速ワークツリーチェックアウト",
-  "852caba091be79ab": "Mac では、すべてのファイルを書き込む代わりに、T3 ホームフォルダーにキャッシュしたチェックアウトから新しいワークツリーを複製します。できない場合は Git の通常のチェックアウトを使います。オフにするとキャッシュは削除されます。",
+  "781f547546d5cbcb": "On a Mac, clone new worktrees from a checkout cached in the TREYAM home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "bfe8496c33b2169d": "バックグラウンド圧縮",
-  "6bcab932555ed08c": "レポートは T3 チームに送信されます。依頼したレポートは、最近のターンの概要とともに、まずカードで表示されます。レポートの対象となるターンのメッセージ本文を加えるには、そこで「会話を含める」をオンにします。",
+  "e7db8b44cfb704a8": "Reports go to the TREYAM team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "e16a9dad2a2b646f": "ベータ機能を試すには環境を接続してください。",
   "115808deb6cce3ae": "ベータ: エージェントのフィードバック",
   "0679c5c182b11ff5": ["ベータ: エージェントのフィードバック · ", ["label"]],
@@ -2770,7 +2767,7 @@
   "ed2b58aa84b4ca1c": "エージェントの作業中はスリープしない",
   "6422aaf10e826a7a": "エージェントの作業中はコンピューターがスリープしないようにします。ノートパソコンの蓋を閉じた場合はスリープします。",
   "b35682794f0edef1": "接続",
-  "e629567149ce1724": "T3 アカウント",
+  "a2599bdec5f30111": "TREYAM Account",
   "d29aa6295b2ed960": "サインイン",
   "15368ca423bc9cd5": "サインアウト",
   "d84e696bb1658803": "ログイン",
@@ -3376,8 +3373,8 @@
   "334d39ccc4da3883": "値を安全に入力",
   "60bdf5a1798475b3": "安全に入力",
   "11635de46626cc0f": "拒否",
-  "40a7e6fe2f6fce24": "T3 チームへのフィードバック",
-  "04c01f2b2fd9f85e": "このレポートを T3 チームに送信しますか？",
+  "7b88f050b62a7f1f": "Feedback for the TREYAM team",
+  "23b9267306a5d7f3": "Send this report to the TREYAM team?",
   "b8cf226928423636": "この内容だけがこのマシンから送信されます。「送信」をタップするまで何も送信されません。",
   "840a2c62208b6191": "会話を含める",
   "3edaf4f782a485b3": "このマシンでエージェントを実行できる人だけが、送信または拒否できます。",
@@ -5608,6 +5605,46 @@
       }
     ]
   ],
+  "2a3d38c51018434a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " TREYAM feedback report"],
+        "other": ["Wrote ", ["count"], " TREYAM feedback reports"]
+      }
+    ]
+  ],
+  "895109ed829bbddc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " TREYAM feedback report"],
+        "other": ["Tried to write ", ["count"], " TREYAM feedback reports"]
+      }
+    ]
+  ],
+  "9c9f7993f73b38c3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched TREYAM tools ", ["count"], " time"],
+        "other": ["Searched TREYAM tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2658d05b39876d93": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search TREYAM tools ", ["count"], " time"],
+        "other": ["Tried to search TREYAM tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -7199,7 +7236,7 @@
   "805d4132c9755233": "バージョンはまだ確認されていません。ホストに再接続してバージョンを確認してください。",
   "ee8f10f9673d9aa2": "更新を保留中です。必要なツールは次回使用時に自動的にインストールされます。ホストにはネットワーク接続が必要です。古いインストールはフォールバックとして使用されません。",
   "97ecf466ac79272d": "必要なツールは必要に応じて自動的にインストールされます。バージョンの確認では何もインストールや起動はしません。",
-  "6f99299bcc321604": "この環境の T3 サーバーは、自身とその SSH ホストのデバイスツールのバージョンを決定します。新しいツールのバージョンを受け取るには、そのサーバーを更新してください。ブラウザーやモバイルアプリだけを更新しても、リモートサーバーは更新されません。",
+  "0a9347dbbea2797e": "This environment's TREYAM server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "環境リクエストを認可するための DPoP 署名者がありません。",
   "1cc3606699b32265": "環境リクエストの認可証明を作成できませんでした。",
   "b99d23b1147d1483": "環境リクエストに使えるリレーの認可サービスがありません。",
@@ -8465,87 +8502,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "f0d5125febae941e": [
     [
       "status",
       "select",
       {
-        "completed": "T3 スレッドを作成しました",
-        "declined": "T3 スレッドの作成は拒否されました",
-        "failed": "T3 スレッドを作成できませんでした",
-        "inProgress": "T3 スレッドを作成しています",
-        "other": "T3 スレッドを作成しています",
-        "stopped": "T3 スレッドの作成を中止しました"
+        "completed": "Created TREYAM threads",
+        "declined": "Declined to create TREYAM threads",
+        "failed": "Failed to create TREYAM threads",
+        "inProgress": "Creating TREYAM threads",
+        "other": "Creating TREYAM threads",
+        "stopped": "Stopped creating TREYAM threads"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "764fe10dab2a9a27": [
     [
       "status",
       "select",
       {
-        "completed": "T3 スレッドを開始しました",
-        "declined": "T3 スレッドの開始は拒否されました",
-        "failed": "T3 スレッドを開始できませんでした",
-        "inProgress": "T3 スレッドを開始しています",
-        "other": "T3 スレッドを開始しています",
-        "stopped": "T3 スレッドの開始を中止しました"
+        "completed": "Started a TREYAM thread",
+        "declined": "Declined to start a TREYAM thread",
+        "failed": "Failed to start a TREYAM thread",
+        "inProgress": "Starting a TREYAM thread",
+        "other": "Starting a TREYAM thread",
+        "stopped": "Stopped starting a TREYAM thread"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "cbb48b688c68cf5f": [
     [
       "status",
       "select",
       {
-        "completed": "T3 スレッドを一覧表示しました",
-        "declined": "T3 スレッドの一覧表示は拒否されました",
-        "failed": "T3 スレッドを一覧表示できませんでした",
-        "inProgress": "T3 スレッドを一覧表示しています",
-        "other": "T3 スレッドを一覧表示しています",
-        "stopped": "T3 スレッドの一覧表示を中止しました"
+        "completed": "Listed TREYAM threads",
+        "declined": "Declined to list TREYAM threads",
+        "failed": "Failed to list TREYAM threads",
+        "inProgress": "Listing TREYAM threads",
+        "other": "Listing TREYAM threads",
+        "stopped": "Stopped listing TREYAM threads"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "a18abc61d59408b2": [
     [
       "status",
       "select",
       {
-        "completed": "T3 スレッドを読み取りました",
-        "declined": "T3 スレッドの読み取りは拒否されました",
-        "failed": "T3 スレッドを読み取れませんでした",
-        "inProgress": "T3 スレッドを読み取っています",
-        "other": "T3 スレッドを読み取っています",
-        "stopped": "T3 スレッドの読み取りを中止しました"
+        "completed": "Read a TREYAM thread",
+        "declined": "Declined to read a TREYAM thread",
+        "failed": "Failed to read a TREYAM thread",
+        "inProgress": "Reading a TREYAM thread",
+        "other": "Reading a TREYAM thread",
+        "stopped": "Stopped reading a TREYAM thread"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "a909b39e7a053443": [
     [
       "status",
       "select",
       {
-        "completed": "T3 スレッドに送信しました",
-        "declined": "T3 スレッドへの送信は拒否されました",
-        "failed": "T3 スレッドに送信できませんでした",
-        "inProgress": "T3 スレッドに送信しています",
-        "other": "T3 スレッドに送信しています",
-        "stopped": "T3 スレッドへの送信を中止しました"
+        "completed": "Sent to a TREYAM thread",
+        "declined": "Declined to send to a TREYAM thread",
+        "failed": "Failed to send to a TREYAM thread",
+        "inProgress": "Sending to a TREYAM thread",
+        "other": "Sending to a TREYAM thread",
+        "stopped": "Stopped sending to a TREYAM thread"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "d53d18d0abe9c208": [
     [
       "status",
       "select",
       {
-        "completed": "T3 スレッドを待機しました",
-        "declined": "T3 スレッドの待機は拒否されました",
-        "failed": "T3 スレッドを待機できませんでした",
-        "inProgress": "T3 スレッドを待っています",
-        "other": "T3 スレッドを待っています",
-        "stopped": "T3 スレッドの待機を中止しました"
+        "completed": "Waited for a TREYAM thread",
+        "declined": "Declined to wait for a TREYAM thread",
+        "failed": "Failed to wait for a TREYAM thread",
+        "inProgress": "Waiting for a TREYAM thread",
+        "other": "Waiting for a TREYAM thread",
+        "stopped": "Stopped waiting for a TREYAM thread"
       }
     ]
   ],
@@ -8577,17 +8614,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "f0b0b5a08cbdfb00": [
     [
       "status",
       "select",
       {
-        "completed": "T3 スレッドの中断をリクエストしました",
-        "declined": "T3 スレッドの中断は拒否されました",
-        "failed": "T3 スレッドを中断できませんでした",
-        "inProgress": "T3 スレッドを中断しています",
-        "other": "T3 スレッドを中断しています",
-        "stopped": "T3 スレッドの中断を中止しました"
+        "completed": "Requested an interrupt of a TREYAM thread",
+        "declined": "Declined to interrupt a TREYAM thread",
+        "failed": "Failed to interrupt a TREYAM thread",
+        "inProgress": "Interrupting a TREYAM thread",
+        "other": "Interrupting a TREYAM thread",
+        "stopped": "Stopped interrupting a TREYAM thread"
       }
     ]
   ],
@@ -9235,17 +9272,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "ac8105e23f27bcad": [
     [
       "status",
       "select",
       {
-        "completed": "T3 スレッドのメタデータを更新しました",
-        "declined": "T3 スレッドのメタデータの更新は拒否されました",
-        "failed": "T3 スレッドのメタデータを更新できませんでした",
-        "inProgress": "T3 スレッドのメタデータを更新しています",
-        "other": "T3 スレッドのメタデータを更新しています",
-        "stopped": "T3 スレッドのメタデータの更新を中止しました"
+        "completed": "Updated TREYAM thread metadata",
+        "declined": "Declined to update TREYAM thread metadata",
+        "failed": "Failed to update TREYAM thread metadata",
+        "inProgress": "Updating TREYAM thread metadata",
+        "other": "Updating TREYAM thread metadata",
+        "stopped": "Stopped updating TREYAM thread metadata"
       }
     ]
   ],
@@ -9613,6 +9650,34 @@
       }
     ]
   ],
+  "12f8ee77cf4007ff": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote TREYAM feedback",
+        "declined": "Declined to write TREYAM feedback",
+        "failed": "Failed to write TREYAM feedback",
+        "inProgress": "Writing TREYAM feedback",
+        "other": "Writing TREYAM feedback",
+        "stopped": "Stopped writing TREYAM feedback"
+      }
+    ]
+  ],
+  "868d8a4837d1969b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched TREYAM tools",
+        "declined": "Declined to search TREYAM tools",
+        "failed": "Failed to search TREYAM tools",
+        "inProgress": "Searching TREYAM tools",
+        "other": "Searching TREYAM tools",
+        "stopped": "Stopped searching TREYAM tools"
+      }
+    ]
+  ],
   "e9425ec49c42b470": "思考",
   "547f96861c267f10": "ファイルを読み取りました",
   "7e2c9d593ebbeb07": [["path"], " 他 ", ["count"], " 件"],
@@ -9728,10 +9793,10 @@
   "b4bf56e79adbf2ff": "This link names a pull request TREYAM cannot read.",
   "7e2a2a42f64ae9aa": "このリンクにはプロンプトがありません。",
   "28b171c9ad591f89": "This link names a repository TREYAM cannot read.",
-  "f6dd82054d2c8b75": [
-    "停止すると、",
+  "628adf561b79b694": [
+    "After you stop, ",
     ["environment"],
-    " が録音を OpenRouter に送信します。モデルを実行する事業者は OpenRouter が選びます。T3 はデータを保持しないよう求めていますが、OpenRouter アカウントの設定によっては安全のための保持が許可されている場合があります。"
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. TREYAM requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "停止すると、",
@@ -9776,15 +9841,15 @@
   "40c8e225eed10ca7": "スケジュールタスクを更新",
   "0e50139ae52e8574": "スケジュールタスクを削除",
   "426e688beafeafb5": "シークレットを求める",
-  "65c6ae1b8c479bd9": "T3 スレッドを作成",
-  "0bf893cf81f4d690": "T3 スレッドを開始",
-  "991645bf3b64de7e": "T3 スレッドを一覧表示",
-  "fd3ad10da61be23e": "T3 スレッドを読み取る",
-  "a4ec28193a956093": "T3 スレッドに送信",
-  "aff5dac41c1f2c66": "T3 スレッドを待機",
+  "0c722a896dca2c43": "Create TREYAM threads",
+  "56e52e2bdc497247": "Start a TREYAM thread",
+  "8a0c6f160025dd8a": "List TREYAM threads",
+  "a8f08f9de37ed752": "Read a TREYAM thread",
+  "79f2558393e107c7": "Send to a TREYAM thread",
+  "97f6e0593c4916f8": "Wait for a TREYAM thread",
   "6c0f36e93d8e8707": "ワークフローを停止",
   "ad9eee7524568002": "バックグラウンドの待機を更新",
-  "19b48fcc52328f1a": "T3 スレッドを中断",
+  "ad2779530ed38f82": "Interrupt a TREYAM thread",
   "c2df5bdda884d8bc": "スレッドを Git ワークツリーに引き継ぐ",
   "d27ed5407327d529": "スレッドのワークツリーの状態を取得",
   "fc504215ae399b8d": "プレビューブラウザーの状態を取得",
@@ -9831,7 +9896,7 @@
   "b8f026420851a65e": "スレッドの内容を検索",
   "5f92fd5ae0997594": "スレッドの移動を読み取る",
   "51dba0dc3fafe4af": "スレッドを整理",
-  "aabc7679b1936396": "T3 スレッドのメタデータを更新",
+  "48f91425f06c3bd4": "Update TREYAM thread metadata",
   "bfe15d7f26aa7012": "ワークスペースのブランチを一覧表示",
   "509b376752a0aaac": "プレビュータブを一覧表示",
   "289a225a6b746ff3": "プレビュータブを閉じる",
@@ -11603,7 +11668,7 @@
   "c8c52fccfab3ed12": "非アクティブ日数",
   "bd1801b4c1402c9f": "自動で対応済みにするデフォルトが異なります",
   "a39859173ceced06": "作業中と監視中のスレッドを「作業中」セクションにまとめます。対応が必要になると一覧の先頭に戻ります。オンの間、アクティブなスレッドは時刻順に並び、移動できません。",
-  "3a260203f2c67208": "レポートは T3 チームに送信されます。依頼したレポートは、最近のターンの概要とともに、まずカードで表示されます。レポートの対象となるターンのメッセージ本文を加えるには、そこで「会話を含める」をオンにします。",
+  "88f8011443fe17c9": "Reports go to the TREYAM team. A report you ask for is shown to you first in a card, with an outline of recent turns. Turn on Include the conversation there to add the messages of the turns the report is about.",
   "dd96626316161779": [["model"], " をダウンロードしますか？"],
   "99efdf5c165f63db": [
     ["environment"],
@@ -11771,7 +11836,7 @@
   ],
   "cd33167e7c49cac0": "この操作には保存済みのスレッドが必要です。",
   "bd011a70a5d3a000": "プルできませんでした",
-  "4e0710d19dfc2e7e": "このレポートを T3 チームに送信しますか？",
+  "fa5474c4dbbaaca4": "Send this report to the TREYAM team?",
   "bddfc683c21e1362": "この内容だけがこのマシンから送信されます。「送信」をタップするまで何も送信されません。",
   "bf19826f81484328": "会話を含める",
   "ddb7e6f8ce99e657": "このマシンでエージェントを実行できる人だけが、送信または拒否できます。",
@@ -13499,70 +13564,6 @@
   "025dcc42eb22e58a": "スレッドを最後のメッセージから開く",
   "3b2d9ef9d4799c03": "スレッドを開くとき",
   "a4b4399b75cd2179": "末尾に移動する代わりに、最後に送ったメッセージを上部に表示し、その下に返信を表示します。",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 件の T3 フィードバックを作成しました"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 件の T3 フィードバックの作成を試みました"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "T3 フィードバックを作成しました",
-        "declined": "T3 フィードバックの作成は拒否されました",
-        "failed": "T3 フィードバックを作成できませんでした",
-        "inProgress": "T3 フィードバックを作成しています",
-        "other": "T3 フィードバックを作成しています",
-        "stopped": "T3 フィードバックの作成を中止しました"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 ツールを ", ["count"], " 回検索しました"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 ツールの検索を ", ["count"], " 回試みました"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "T3 ツールを検索しました",
-        "declined": "T3 ツールの検索は拒否されました",
-        "failed": "T3 ツールを検索できませんでした",
-        "inProgress": "T3 ツールを検索しています",
-        "other": "T3 ツールを検索しています",
-        "stopped": "T3 ツールの検索を中止しました"
-      }
-    ]
-  ],
   "16c8e9fab922a117": "このウィジェットは削除されました",
   "78ec8705c8d14b46": "更新: {time}",
   "90edb9eecfedfd91": "ホーム画面ウィジェット",

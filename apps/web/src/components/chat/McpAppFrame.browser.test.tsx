@@ -189,7 +189,7 @@ describe("McpAppFrame", () => {
     );
   });
 
-  it("opens a same-environment thread link in T3 instead of a browser tab", async () => {
+  it("opens a same-environment thread link in TREYAM instead of a browser tab", async () => {
     const target = "https://app.treyam.in/threads/environment/other-thread";
     setup(
       injectMcpAppDocumentBootstrap(

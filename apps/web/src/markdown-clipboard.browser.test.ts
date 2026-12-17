@@ -41,10 +41,10 @@ describe("restoring pasted Markdown links", () => {
     {
       case: "bare web addresses that URL normalization rewrites",
       plain:
-        "See https://treyam.in, https://de.wikipedia.org/wiki/Straße, https://T3.CODES/docs, https://treyam.in:443/docs, http://treyam.in:80/docs, https://treyam.in?q=1, and https://treyam.in#top.",
-      html: '<p>See <a href="https://treyam.in/">https://treyam.in</a>, <a href="https://de.wikipedia.org/wiki/Stra%C3%9Fe">https://de.wikipedia.org/wiki/Straße</a>, <a href="https://treyam.in/docs">https://T3.CODES/docs</a>, <a href="https://treyam.in/docs">https://treyam.in:443/docs</a>, <a href="http://treyam.in/docs">http://treyam.in:80/docs</a>, <a href="https://treyam.in/?q=1">https://treyam.in?q=1</a>, and <a href="https://treyam.in/#top">https://treyam.in#top</a>.</p>',
+        "See https://treyam.in, https://de.wikipedia.org/wiki/Straße, https://TREYAM.CODES/docs, https://treyam.in:443/docs, http://treyam.in:80/docs, https://treyam.in?q=1, and https://treyam.in#top.",
+      html: '<p>See <a href="https://treyam.in/">https://treyam.in</a>, <a href="https://de.wikipedia.org/wiki/Stra%C3%9Fe">https://de.wikipedia.org/wiki/Straße</a>, <a href="https://treyam.in/docs">https://TREYAM.CODES/docs</a>, <a href="https://treyam.in/docs">https://treyam.in:443/docs</a>, <a href="http://treyam.in/docs">http://treyam.in:80/docs</a>, <a href="https://treyam.in/?q=1">https://treyam.in?q=1</a>, and <a href="https://treyam.in/#top">https://treyam.in#top</a>.</p>',
       expected:
-        "See https://treyam.in, https://de.wikipedia.org/wiki/Straße, https://T3.CODES/docs, https://treyam.in:443/docs, http://treyam.in:80/docs, https://treyam.in?q=1, and https://treyam.in#top.",
+        "See https://treyam.in, https://de.wikipedia.org/wiki/Straße, https://TREYAM.CODES/docs, https://treyam.in:443/docs, http://treyam.in:80/docs, https://treyam.in?q=1, and https://treyam.in#top.",
     },
     {
       case: "links inside a numbered list whose plain text writes the numbers",

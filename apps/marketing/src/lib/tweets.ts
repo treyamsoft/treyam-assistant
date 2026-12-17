@@ -9,9 +9,9 @@ export const tweets = [
   {
     handle: "QuinnyPig",
     content:
-      "Of course @theo is gonna favor his own product.\n\nBut I don’t have a horse in this race, so believe me when I say T3 code is freaking transformational.",
+      "Of course @theo is gonna favor his own product.\n\nBut I don’t have a horse in this race, so believe me when I say TREYAM code is freaking transformational.",
     excerpt:
-      "...I don’t have a horse in this race, so believe me when I say T3 code is freaking transformational.",
+      "...I don’t have a horse in this race, so believe me when I say TREYAM code is freaking transformational.",
     link: "https://x.com/QuinnyPig/status/2089581739887014376",
   },
   {
@@ -61,7 +61,7 @@ export const tweets = [
   {
     handle: "appfactory",
     content:
-      "This is a popular opinion now, but TREYAM is a pleasure to use.\n\nIt is the most sane version of an agent orchestrator that I've used: It has well thought out defaults and good performance.\n\nWell done T3 Team!",
+      "This is a popular opinion now, but TREYAM is a pleasure to use.\n\nIt is the most sane version of an agent orchestrator that I've used: It has well thought out defaults and good performance.\n\nWell done TREYAM Team!",
     excerpt: "It is the most sane version of an agent orchestrator that I've used",
     link: "https://x.com/appfactory/status/2108498055074812393",
   },

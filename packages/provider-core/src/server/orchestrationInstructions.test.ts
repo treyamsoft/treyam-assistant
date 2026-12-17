@@ -9,7 +9,7 @@ import {
   t3OrchestrationSystemPrompt,
 } from "./orchestrationInstructions.ts";
 
-describe("T3 device instructions", () => {
+describe("TREYAM device instructions", () => {
   it.each([
     ["device", "## TREYAM devices"],
     ["browser", "## TREYAM browser"],

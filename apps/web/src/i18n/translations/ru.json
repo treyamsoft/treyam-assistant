@@ -1540,6 +1540,46 @@
       }
     ]
   ],
+  "2a3d38c51018434a": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " TREYAM feedback report"],
+        "other": ["Wrote ", ["count"], " TREYAM feedback reports"]
+      }
+    ]
+  ],
+  "895109ed829bbddc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " TREYAM feedback report"],
+        "other": ["Tried to write ", ["count"], " TREYAM feedback reports"]
+      }
+    ]
+  ],
+  "9c9f7993f73b38c3": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched TREYAM tools ", ["count"], " time"],
+        "other": ["Searched TREYAM tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "2658d05b39876d93": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search TREYAM tools ", ["count"], " time"],
+        "other": ["Tried to search TREYAM tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -3748,7 +3788,7 @@
   "805d4132c9755233": "Версии не проверены. Переподключите хост и проверьте версии.",
   "ee8f10f9673d9aa2": "Ожидается обновление. Нужные инструменты установятся автоматически при следующем использовании. Хосту нужен доступ к сети; старая установка не используется как запасной вариант.",
   "97ecf466ac79272d": "Нужные инструменты устанавливаются автоматически по мере необходимости. Проверка версий ничего не устанавливает и не запускает.",
-  "6f99299bcc321604": "Сервер T3 этого окружения сам выбирает версии инструментов устройств для себя и своих SSH-хостов. Обновите этот сервер, чтобы получить новые версии; обновление только браузера или мобильного приложения не обновляет удалённый сервер.",
+  "0a9347dbbea2797e": "This environment's TREYAM server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "Нет подписчика DPoP для авторизации запроса окружения.",
   "1cc3606699b32265": "Не удалось создать подтверждение авторизации запроса окружения.",
   "80f2e896f90df81a": "Окружение не подключено.",
@@ -5117,87 +5157,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "f0d5125febae941e": [
     [
       "status",
       "select",
       {
-        "completed": "Треды T3 созданы",
-        "declined": "Отклонено: создание тредов T3",
-        "failed": "Не удалось создать треды T3",
-        "inProgress": "Создание тредов T3",
-        "other": "Создание тредов T3",
-        "stopped": "Остановлено: создание тредов T3"
+        "completed": "Created TREYAM threads",
+        "declined": "Declined to create TREYAM threads",
+        "failed": "Failed to create TREYAM threads",
+        "inProgress": "Creating TREYAM threads",
+        "other": "Creating TREYAM threads",
+        "stopped": "Stopped creating TREYAM threads"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "764fe10dab2a9a27": [
     [
       "status",
       "select",
       {
-        "completed": "Тред T3 запущен",
-        "declined": "Отклонено: запуск треда T3",
-        "failed": "Не удалось запустить тред T3",
-        "inProgress": "Запуск треда T3",
-        "other": "Запуск треда T3",
-        "stopped": "Остановлено: запуск треда T3"
+        "completed": "Started a TREYAM thread",
+        "declined": "Declined to start a TREYAM thread",
+        "failed": "Failed to start a TREYAM thread",
+        "inProgress": "Starting a TREYAM thread",
+        "other": "Starting a TREYAM thread",
+        "stopped": "Stopped starting a TREYAM thread"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "cbb48b688c68cf5f": [
     [
       "status",
       "select",
       {
-        "completed": "Список тредов T3 получен",
-        "declined": "Отклонено: получение списка тредов T3",
-        "failed": "Не удалось получить список тредов T3",
-        "inProgress": "Получение списка тредов T3",
-        "other": "Получение списка тредов T3",
-        "stopped": "Остановлено: получение списка тредов T3"
+        "completed": "Listed TREYAM threads",
+        "declined": "Declined to list TREYAM threads",
+        "failed": "Failed to list TREYAM threads",
+        "inProgress": "Listing TREYAM threads",
+        "other": "Listing TREYAM threads",
+        "stopped": "Stopped listing TREYAM threads"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "a18abc61d59408b2": [
     [
       "status",
       "select",
       {
-        "completed": "Тред T3 прочитан",
-        "declined": "Отклонено: чтение треда T3",
-        "failed": "Не удалось прочитать тред T3",
-        "inProgress": "Чтение треда T3",
-        "other": "Чтение треда T3",
-        "stopped": "Остановлено: чтение треда T3"
+        "completed": "Read a TREYAM thread",
+        "declined": "Declined to read a TREYAM thread",
+        "failed": "Failed to read a TREYAM thread",
+        "inProgress": "Reading a TREYAM thread",
+        "other": "Reading a TREYAM thread",
+        "stopped": "Stopped reading a TREYAM thread"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "a909b39e7a053443": [
     [
       "status",
       "select",
       {
-        "completed": "Отправлено в тред T3",
-        "declined": "Отклонено: отправка в тред T3",
-        "failed": "Не удалось отправить в тред T3",
-        "inProgress": "Отправка в тред T3",
-        "other": "Отправка в тред T3",
-        "stopped": "Остановлено: отправка в тред T3"
+        "completed": "Sent to a TREYAM thread",
+        "declined": "Declined to send to a TREYAM thread",
+        "failed": "Failed to send to a TREYAM thread",
+        "inProgress": "Sending to a TREYAM thread",
+        "other": "Sending to a TREYAM thread",
+        "stopped": "Stopped sending to a TREYAM thread"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "d53d18d0abe9c208": [
     [
       "status",
       "select",
       {
-        "completed": "Ожидание треда T3 завершено",
-        "declined": "Отклонено: ожидание треда T3",
-        "failed": "Не удалось дождаться треда T3",
-        "inProgress": "Ожидание треда T3",
-        "other": "Ожидание треда T3",
-        "stopped": "Остановлено: ожидание треда T3"
+        "completed": "Waited for a TREYAM thread",
+        "declined": "Declined to wait for a TREYAM thread",
+        "failed": "Failed to wait for a TREYAM thread",
+        "inProgress": "Waiting for a TREYAM thread",
+        "other": "Waiting for a TREYAM thread",
+        "stopped": "Stopped waiting for a TREYAM thread"
       }
     ]
   ],
@@ -5229,17 +5269,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "f0b0b5a08cbdfb00": [
     [
       "status",
       "select",
       {
-        "completed": "Запрошено прерывание треда T3",
-        "declined": "Отклонено: прерывание треда T3",
-        "failed": "Не удалось прервать тред T3",
-        "inProgress": "Прерывание треда T3",
-        "other": "Прерывание треда T3",
-        "stopped": "Остановлено: прерывание треда T3"
+        "completed": "Requested an interrupt of a TREYAM thread",
+        "declined": "Declined to interrupt a TREYAM thread",
+        "failed": "Failed to interrupt a TREYAM thread",
+        "inProgress": "Interrupting a TREYAM thread",
+        "other": "Interrupting a TREYAM thread",
+        "stopped": "Stopped interrupting a TREYAM thread"
       }
     ]
   ],
@@ -5887,17 +5927,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "ac8105e23f27bcad": [
     [
       "status",
       "select",
       {
-        "completed": "Метаданные треда T3 обновлены",
-        "declined": "Отклонено: обновление метаданных треда T3",
-        "failed": "Не удалось обновить метаданные треда T3",
-        "inProgress": "Обновление метаданных треда T3",
-        "other": "Обновление метаданных треда T3",
-        "stopped": "Остановлено: обновление метаданных треда T3"
+        "completed": "Updated TREYAM thread metadata",
+        "declined": "Declined to update TREYAM thread metadata",
+        "failed": "Failed to update TREYAM thread metadata",
+        "inProgress": "Updating TREYAM thread metadata",
+        "other": "Updating TREYAM thread metadata",
+        "stopped": "Stopped updating TREYAM thread metadata"
       }
     ]
   ],
@@ -6265,6 +6305,34 @@
       }
     ]
   ],
+  "12f8ee77cf4007ff": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote TREYAM feedback",
+        "declined": "Declined to write TREYAM feedback",
+        "failed": "Failed to write TREYAM feedback",
+        "inProgress": "Writing TREYAM feedback",
+        "other": "Writing TREYAM feedback",
+        "stopped": "Stopped writing TREYAM feedback"
+      }
+    ]
+  ],
+  "868d8a4837d1969b": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched TREYAM tools",
+        "declined": "Declined to search TREYAM tools",
+        "failed": "Failed to search TREYAM tools",
+        "inProgress": "Searching TREYAM tools",
+        "other": "Searching TREYAM tools",
+        "stopped": "Stopped searching TREYAM tools"
+      }
+    ]
+  ],
   "946012c2d263ccd3": "Думает",
   "e9425ec49c42b470": "Размышление",
   "547f96861c267f10": "Прочитан файл",
@@ -6284,7 +6352,7 @@
   "dd4c9171aa1932db": "Контекст передан",
   "93518930036bf744": "Тред ответвлён",
   "680804065f42e3a9": "Тред создан",
-  "40a7e6fe2f6fce24": "Обратная связь для команды T3",
+  "7b88f050b62a7f1f": "Feedback for the TREYAM team",
   "fd895c390f33d87d": "Перенос этого треда",
   "804788512db53b4b": ["Привязать ", ["target"]],
   "3731506899160dae": "Вызов инструмента",
@@ -6401,10 +6469,10 @@
   "b4bf56e79adbf2ff": "This link names a pull request TREYAM cannot read.",
   "7e2a2a42f64ae9aa": "В этой ссылке нет промпта.",
   "28b171c9ad591f89": "This link names a repository TREYAM cannot read.",
-  "f6dd82054d2c8b75": [
-    "После остановки ",
+  "628adf561b79b694": [
+    "After you stop, ",
     ["environment"],
-    " отправит запись в OpenRouter. OpenRouter выбирает, кто запустит вашу модель. T3 запрашивает нулевое хранение данных; ваш аккаунт OpenRouter может разрешать хранение для проверки безопасности."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. TREYAM requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "После остановки ",
@@ -6449,15 +6517,15 @@
   "40c8e225eed10ca7": "Обновить запланированную задачу",
   "0e50139ae52e8574": "Удалить запланированную задачу",
   "426e688beafeafb5": "Запросить секрет",
-  "65c6ae1b8c479bd9": "Создать треды T3",
-  "0bf893cf81f4d690": "Запустить тред T3",
-  "991645bf3b64de7e": "Список тредов T3",
-  "fd3ad10da61be23e": "Прочитать тред T3",
-  "a4ec28193a956093": "Отправить в тред T3",
-  "aff5dac41c1f2c66": "Дождаться треда T3",
+  "0c722a896dca2c43": "Create TREYAM threads",
+  "56e52e2bdc497247": "Start a TREYAM thread",
+  "8a0c6f160025dd8a": "List TREYAM threads",
+  "a8f08f9de37ed752": "Read a TREYAM thread",
+  "79f2558393e107c7": "Send to a TREYAM thread",
+  "97f6e0593c4916f8": "Wait for a TREYAM thread",
   "6c0f36e93d8e8707": "Остановить воркфлоу",
   "ad9eee7524568002": "Обновить фоновые ожидания",
-  "19b48fcc52328f1a": "Прервать тред T3",
+  "ad2779530ed38f82": "Interrupt a TREYAM thread",
   "c2df5bdda884d8bc": "Передать тред в рабочее дерево git",
   "d27ed5407327d529": "Получить статус рабочего дерева треда",
   "fc504215ae399b8d": "Получить статус браузера предпросмотра",
@@ -6504,7 +6572,7 @@
   "b8f026420851a65e": "Искать по содержимому треда",
   "5f92fd5ae0997594": "Прочитать переносы тредов",
   "51dba0dc3fafe4af": "Упорядочить тред",
-  "aabc7679b1936396": "Обновить метаданные треда T3",
+  "48f91425f06c3bd4": "Update TREYAM thread metadata",
   "bfe15d7f26aa7012": "Список веток рабочей области",
   "509b376752a0aaac": "Список вкладок предпросмотра",
   "289a225a6b746ff3": "Закрыть вкладку предпросмотра",
@@ -9570,13 +9638,13 @@
     ["label"],
     ", другую машину. Добавьте её как отдельное окружение."
   ],
-  "68c7e8d7b2b1677a": [
+  "5c662243a956f67b": [
     ["label"],
     " runs TREYAM ",
     ["serverVersion"],
     ", but this desktop is ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    ", and that server could not accept its pairing. Restart the TREYAM server on ",
     ["label"],
     " so it runs ",
     ["appVersion"],
@@ -10771,7 +10839,7 @@
   "2b36dc7c5be8ad4e": "Следующее медиа",
   "49e543f73bb88d18": "Переподключитесь к этому окружению и откройте медиа снова.",
   "d6b607cda6d4b09c": "Окружение вернуло некорректный URL медиа.",
-  "4e0710d19dfc2e7e": "Отправить этот отчёт команде T3?",
+  "fa5474c4dbbaaca4": "Send this report to the TREYAM team?",
   "87d0ae0723ba75d1": "С этого компьютера отправится только это содержимое. Ничего не будет отправлено, пока вы не нажмёте «Отправить».",
   "bf19826f81484328": "Включить переписку",
   "ddb7e6f8ce99e657": "Отправить отчёт или отклонить его может только тот, кто может запускать агентов на этом компьютере.",
@@ -12864,7 +12932,7 @@
   "0649b106c7eea618": "Could not load TREYAM Connect environments",
   "6e9c36110fff2893": "Загрузка окружений…",
   "d782587ac82d264d": "No TREYAM Connect environments",
-  "a781423e2493c002": "Привяжите окружение в его локальных настройках, чтобы оно стало доступно через TREYAM Connect.",
+  "6931759a2b0ee729": "Link an environment from its local Settings to make it available through TREYAM Connect.",
   "48beca36dbecf6fa": "Не удалось начать привязку",
   "242daa80a976a113": "Не удалось отвязать T3 Chat",
   "cd573d49ae2f8b7e": "TREYAM Connect route added",
@@ -16852,7 +16920,7 @@
   "20f3cb39c1f669d7": "Не удалось отключить провайдера ACP",
   "47d6ece51d3ebbb2": "Не удалось выйти из агента ACP",
   "d625821545e3ae43": "Нативные сеансы",
-  "d92270ccb20ba9fd": "Возобновляйте беседы агента как треды T3.",
+  "d3e4efa380f912d2": "Resume agent-owned conversations as TREYAM threads.",
   "e516960215bf709e": "Добавьте проект перед импортом сеансов.",
   "8b3cdd5bc557db66": "Выход",
   "5271f62a8c9e39ef": "Выйти",
@@ -17634,7 +17702,7 @@
   "90f46dbf8782cfde": "Подключить",
   "2c2103f711ffceb5": "Попробуйте войти в браузере",
   "f2400365e53495c3": "Другие способы подключения",
-  "90ad13e5c4703e22": "Используйте десктопный T3 для автоматического возврата",
+  "c827b1f9f480b8ef": "Use TREYAM desktop for automatic return",
   "ee07cdc25d1562d0": "Обновить Codex",
   "c4e68ca143d1cb28": "Сменить аккаунт",
   "d356add77d113720": "Отключить",
@@ -18034,7 +18102,7 @@
   "e2ac02a6e1c73828": ["Не удалось отправить ", ["signal"], "."],
   "ce6972cd8f367f64": ["Не удалось отправить ", ["signal"]],
   "ffdd21efa04271ce": "Процесс уже завершился",
-  "9dc8e988e685158a": "Процесс не является дочерним для T3 Server. Возможно, он уже завершился.",
+  "15cafcf50d2270de": "The process is not a child of the TREYAM Server. It might already have exited.",
   "ed33043f6024489c": "Подключите окружение, чтобы увидеть диагностику.",
   "09dcfad3da6317c4": "Проверка доступа к диагностике…",
   "3eb589386105b027": "Активные процессы",
@@ -18049,7 +18117,7 @@
   "d489f6ab9a0ef0cd": "История ресурсов",
   "2f19f17367b3ab23": "Обновить историю ресурсов",
   "cb4cf9fd738f6d4d": "Время CPU",
-  "4721d7f4ca1f7953": "Примерное активное время CPU корневого процесса сервера T3 и его потомков за выбранный период. Растёт, только пока отслеживаемые процессы используют CPU; старые замеры выпадают по мере сдвига окна.",
+  "59bfa01293c3c857": "Approximate active CPU time for the TREYAM server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
   "683c45c1912cd9de": "Замеры",
   "c3b9d0afcb711282": "Замеры процессов, которые сервер хранит в памяти. Сервер собирает их, только пока открыта диагностика, и сбрасывает при перезапуске.",
   "6fc1033f8bf7f4ed": "Интервал",
@@ -18799,9 +18867,9 @@
   "30744965b7824336": "Выкл.",
   "67b629d0f2dcabdb": "По моему запросу",
   "7649181bd2173f19": "Автоматически",
-  "a0027242afc82925": "Агенты не отправляют обратную связь команде T3.",
-  "db86010f4c75c73c": "When you ask, agents show you a short report about TREYAM and send it to the T3 team if you approve.",
-  "2b9b2c5391c9e1d1": "Agents also report TREYAM problems they hit on their own, such as a T3 tool that failed.",
+  "e8323d796e3bc83e": "Agents send no feedback to the TREYAM team.",
+  "2b39daa3849125b8": "When you ask, agents show you a short report about TREYAM and send it to the TREYAM team if you approve.",
+  "ca92f99c23f4e2a2": "Agents also report TREYAM problems they hit on their own, such as a TREYAM tool that failed.",
   "9d32746c0e493ffb": "Бета",
   "305873990baf4738": "Группирует треды боковой панели по папкам проектов. Закреплённые треды остаются наверху, а отложенные и разобранные — под папками.",
   "36cb362e5532a52c": "Отключить простую боковую панель",
@@ -18816,8 +18884,8 @@
   "76d55f86413808ad": "Фон цвета группы",
   "0fe6e693462795bc": "бета группа тредов оттенок цвет фон подсветка боковая панель tint colour background",
   "8d64869059ad6f90": "Гостевые ссылки",
+  "c22883c1c021f981": "Run multi-step workflows from files in the workflows folder of this server's TREYAM home. Open them from the command palette. While off, nothing in that folder runs; runs wait until it is on again.",
   "1c1929d5704758d3": "Привязанные окружения",
-  "612cd1682e2c6ea7": "Запускайте многошаговые воркфлоу из файлов в папке workflows домашней папки T3 этого сервера. Открывайте их из палитры команд. Пока функция выключена, ничего из этой папки не выполняется; запуски ждут, пока её снова не включат.",
   "b43641ed4dc3539a": "Воркфлоу",
   "1740c3938dd7faa9": "Сколько пропущенных запусков каждый воркфлоу хранит в истории. Более старые пропущенные запуски удаляются; запуски, которые что-то сделали, сохраняются всегда.",
   "a8db80235fa5f820": "Сбросить число хранимых пропущенных запусков",
@@ -18829,7 +18897,7 @@
   "f69aa025c6ded56f": "Agents reach HTTP MCP servers through TREYAM, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "Шлюз MCP",
   "a9a30551ce8c448f": "Хосты устройств Simlock",
-  "852caba091be79ab": "На Mac клонировать новые рабочие деревья из копии, закешированной в домашней папке T3, вместо записи каждого файла. Если это невозможно, используется обычный checkout Git. При выключении кеш удаляется.",
+  "781f547546d5cbcb": "On a Mac, clone new worktrees from a checkout cached in the TREYAM home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "eaa192350a5a77de": "Быстрый checkout рабочих деревьев",
   "c883c4e2a030429c": "На выбранных компьютерах используются разные режимы обратной связи от агентов.",
   "81db114dcfa23e26": "Обратная связь от агентов",
@@ -19695,7 +19763,7 @@
   "400a0f9306c4cf67": "Рендерер",
   "c087e1da0dc9378b": "Утилита Electron",
   "3cbac41eddac50a5": "Монитор",
-  "82d18b1120d49c38": "Процесс T3",
+  "c4707a7b9156e1e6": "TREYAM process",
   "addc78bb457301d6": "Байты хранилища",
   "dbcb24b060cb8669": "Логические байты",
   "002cdca641ce0cb6": "Все байты ввода-вывода",
@@ -19837,7 +19905,7 @@
   "cd6fd6913adfa373": "Количество",
   "4d05417a58dd4fc2": "Инструментированный ввод-вывод приложения ещё не зарегистрирован.",
   "ca04162de1fbce83": "Обновить снимок телеметрии",
-  "2b067fba95e3312b": "Ресурсы системы T3",
+  "9ac8a6516a487266": "TREYAM system footprint",
   "68adbf70a881158a": "Нативные счётчики в реальном времени для сервера, провайдеров, терминалов, процессов десктопного приложения и самого монитора.",
   "d8aa38c63052c605": "Перезапустить монитор",
   "1486685f8451aff4": "Состояние хоста",
@@ -19854,7 +19922,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Логические байты по операциям",
-  "1f9cf5bf4b81c465": "Нативные счётчики показывают, какой процесс читает или пишет. Эти счётчики уровня приложения показывают известные операции T3, чтобы всплески процессов можно было сопоставить с конкретными путями хранения и логирования.",
+  "3c2f63d56d9ce6a8": "Native counters identify which process is reading or writing. These application-level counters identify known TREYAM operations so process spikes can be correlated with specific persistence and logging paths.",
   "5552b1db97b8bf2c": "Approval for new devices is off, so a revoked device signed in to your TREYAM Connect account can connect again on its own.",
   "080160002915c666": "Требовать подтверждения новых устройств",
   "73dd0f86f5363431": "Устройство должно быть подтверждено здесь, прежде чем сможет снова подключиться.",
@@ -19885,7 +19953,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": ["сервер ", ["label"]],
+  "f62f3d6b8ecc4ae8": [["label"], " server"],
   "7c16da895b8f6c2a": "Обновить",
   "b0c86b3130480d20": ["Выключить ", ["label"]],
   "84cc62623bcaa084": ["Включить ", ["label"]],
@@ -21441,7 +21509,7 @@
   "4d6851557ad60082": "Незакоммиченные изменения",
   "768b9a26068535b1": "Изменённые отслеживаемые файлы",
   "80efb3b748eec039": [["counts"], " на каждой машине"],
-  "a075d846d0c9faef": "Папка, в которой создаются новые рабочие деревья, на любом диске, например D:\\worktrees или ~/worktrees. Существующие рабочие деревья остаются на месте. Оставьте пустым, чтобы использовать домашнюю папку T3.",
+  "bdbaa3c63d385d29": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the TREYAM home folder.",
   "d8db23c37e3b4683": "Сбросить расположение рабочих деревьев к значению по умолчанию",
   "06488e13efb35ebc": "Расположение рабочих деревьев",
   "95e2dbc011342486": ["Уменьшить ", ["label"]],
@@ -25089,82 +25157,6 @@
   "f98a3eced4876b0c": "Досуг и жизнь",
   "99787fcc8906b220": "Эмодзи",
   "9f218771174cc38d": "Монограмма",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Составлен ", ["count"], " отзыв о T3"],
-        "few": ["Составлено ", ["count"], " отзыва о T3"],
-        "many": ["Составлено ", ["count"], " отзывов о T3"],
-        "other": ["Составлено ", ["count"], " отзыва о T3"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Попытка составить ", ["count"], " отзыв о T3"],
-        "few": ["Попытка составить ", ["count"], " отзыва о T3"],
-        "many": ["Попытка составить ", ["count"], " отзывов о T3"],
-        "other": ["Попытка составить ", ["count"], " отзыва о T3"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Отзыв о T3 составлен",
-        "declined": "Отклонено: составление отзыва о T3",
-        "failed": "Не удалось составить отзыв о T3",
-        "inProgress": "Составление отзыва о T3",
-        "other": "Составление отзыва о T3",
-        "stopped": "Остановлено: составление отзыва о T3"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Поиск инструментов T3: ", ["count"], " раз"],
-        "few": ["Поиск инструментов T3: ", ["count"], " раза"],
-        "many": ["Поиск инструментов T3: ", ["count"], " раз"],
-        "other": ["Поиск инструментов T3: ", ["count"], " раза"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Попытка поиска инструментов T3: ", ["count"], " раз"],
-        "few": ["Попытка поиска инструментов T3: ", ["count"], " раза"],
-        "many": ["Попытка поиска инструментов T3: ", ["count"], " раз"],
-        "other": ["Попытка поиска инструментов T3: ", ["count"], " раза"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Выполнен поиск инструментов T3",
-        "declined": "Отклонено: поиск инструментов T3",
-        "failed": "Не удалось выполнить поиск инструментов T3",
-        "inProgress": "Поиск инструментов T3",
-        "other": "Поиск инструментов T3",
-        "stopped": "Остановлено: поиск инструментов T3"
-      }
-    ]
-  ],
   "b4ed5e8267765416": [
     [
       "count",
