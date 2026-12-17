@@ -92,9 +92,9 @@ describe("Azure DevOps repository keys", () => {
 
   it("gives a repository the same key over SSH as over HTTPS", () => {
     for (const remote of [
-      "git@ssh.dev.azure.com:v3/T3Tools/Platform/Treyam",
-      "ssh://git@ssh.dev.azure.com:22/v3/T3Tools/Platform/Treyam",
-      "https://T3Tools@dev.azure.com/T3Tools/Platform/_git/Treyam",
+      "git@ssh.dev.azure.com:v3/Treyam/Platform/Treyam",
+      "ssh://git@ssh.dev.azure.com:22/v3/Treyam/Platform/Treyam",
+      "https://Treyam@dev.azure.com/Treyam/Platform/_git/Treyam",
     ]) {
       expect(registry.repositoryKeyFromRemote(remote), remote).toBe(
         "dev.azure.com/treyam/platform/_git/treyam",

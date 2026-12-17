@@ -47,7 +47,7 @@ const requireForFff = NodeModule.createRequire(import.meta.url);
 const { FileFinder } = requireForFff("@ff-labs/fff-node") as typeof import("@ff-labs/fff-node");
 
 export const FileFinderCreate = Context.Reference<(typeof FileFinder)["create"]>(
-  "t3/workspace/WorkspaceSearchIndex/FileFinderCreate",
+  "treyam/workspace/WorkspaceSearchIndex/FileFinderCreate",
   {
     defaultValue: () => (options) => FileFinder.create(options),
   },
@@ -2677,7 +2677,7 @@ export const layer = (key: string) => {
 };
 
 export class WorkspaceSearchIndexMap extends LayerMap.Service<WorkspaceSearchIndexMap>()(
-  "t3/workspace/WorkspaceSearchIndexMap",
+  "treyam/workspace/WorkspaceSearchIndexMap",
   {
     lookup: layer,
     idleTimeToLive: WORKSPACE_INDEX_IDLE_TTL,

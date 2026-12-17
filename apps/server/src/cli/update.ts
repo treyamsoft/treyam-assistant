@@ -90,7 +90,7 @@ const buildAuthenticatedUpdateCommand = (input: {
   readonly allowDowngrade?: boolean;
   readonly assumeYes?: boolean;
 }): string => {
-  const parts = ["t3", "update"];
+  const parts = ["treyam", "update"];
   if (input.requestedVersion !== undefined) {
     parts.push(input.requestedVersion);
   } else if (input.channel !== undefined) {
@@ -133,21 +133,25 @@ export const resolveNewestVersion = Effect.fn("cli.update.resolve_newest")(funct
         if (githubToken !== undefined && (status === 401 || status === 403)) {
           return new CliUpdateError({
             reason:
-              "GitHub rejected the provided token while listing t3 releases. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
+              "GitHub rejected the provided token while listing treyam releases. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
             cause: error,
           });
         }
-        return new CliUpdateError({ reason: "Could not list t3 releases.", cause: error });
+        return new CliUpdateError({ reason: "Could not list treyam releases.", cause: error });
       }),
       Effect.timeoutOrElse({
         duration: RELEASE_INDEX_TIMEOUT,
-        orElse: () => Effect.fail(new CliUpdateError({ reason: "Timed out listing t3 releases." })),
+        orElse: () =>
+          Effect.fail(new CliUpdateError({ reason: "Timed out listing treyam releases." })),
       }),
     );
     const releases = yield* decodeReleaseIndex(body).pipe(
       Effect.mapError(
         (cause) =>
-          new CliUpdateError({ reason: "The t3 release index had an unexpected shape.", cause }),
+          new CliUpdateError({
+            reason: "The treyam release index had an unexpected shape.",
+            cause,
+          }),
       ),
     );
     const version = newestCliReleaseVersion(releases, channel, {
@@ -227,7 +231,10 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
     recordPinnedRuntimeLauncher({ baseDir: input.baseDir, launcher }).pipe(
       Effect.mapError(
         (cause) =>
-          new CliUpdateError({ reason: `Could not record the t3 launcher at ${launcher}.`, cause }),
+          new CliUpdateError({
+            reason: `Could not record the treyam launcher at ${launcher}.`,
+            cause,
+          }),
       ),
     );
 
@@ -256,7 +263,7 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
         Effect.mapError(
           (cause) =>
             new CliUpdateError({
-              reason: `Could not rewrite the t3 launcher at ${shimPath}.`,
+              reason: `Could not rewrite the treyam launcher at ${shimPath}.`,
               cause,
             }),
         ),
@@ -278,7 +285,7 @@ export const repointLauncher = Effect.fn("cli.update.repoint_launcher")(function
       Effect.mapError(
         (cause) =>
           new CliUpdateError({
-            reason: `Could not repoint the t3 launcher at ${launcher}.`,
+            reason: `Could not repoint the treyam launcher at ${launcher}.`,
             cause,
           }),
       ),
@@ -341,7 +348,7 @@ const updateFlags = {
   ...projectLocationFlags,
   channel: Flag.Literals("channel", CLI_RELEASE_CHANNELS).pipe(
     Flag.withDescription(
-      "Release channel to follow. Defaults to the channel this t3 was published on.",
+      "Release channel to follow. Defaults to the channel this treyam was published on.",
     ),
     Flag.optional,
   ),
@@ -376,7 +383,7 @@ export const updateCommand = Command.make("update", {
   version: versionArgument,
 }).pipe(
   Command.withDescription(
-    "Download a newer t3 and switch this machine to it, including the background service when one is installed.",
+    "Download a newer treyam and switch this machine to it, including the background service when one is installed.",
   ),
   Command.withHandler((flags) =>
     Effect.gen(function* () {
@@ -478,7 +485,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   }
   if (input.requestedVersion !== undefined && !isExactServiceVersion(input.requestedVersion)) {
     return yield* new CliUpdateError({
-      reason: `'${input.requestedVersion}' is not an exact t3 version.`,
+      reason: `'${input.requestedVersion}' is not an exact treyam version.`,
     });
   }
   const retryCommand = buildAuthenticatedUpdateCommand({
@@ -502,7 +509,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   if (targetChannel === "preview" && currentChannel !== "preview") {
     yield* Console.log(
       [
-        `t3@${targetVersion} is a preview build.`,
+        `treyam@${targetVersion} is a preview build.`,
         "  Preview builds are cut by maintainers from unreleased branches to exercise the release",
         "  pipeline. They can be broken, receive no fixes, and are never offered as updates; you",
         `  will have to switch back to ${currentChannel} yourself with \`treyam update --channel ${currentChannel} --allow-downgrade\`.`,
@@ -553,7 +560,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
   }
   if (!input.allowDowngrade && compareExactServiceVersions(targetVersion, newestInstalled) < 0) {
     return yield* new CliUpdateError({
-      reason: `t3@${targetVersion} is older than the installed ${newestInstalled}. Pass --allow-downgrade to install it anyway.`,
+      reason: `treyam@${targetVersion} is older than the installed ${newestInstalled}. Pass --allow-downgrade to install it anyway.`,
     });
   }
 
@@ -626,7 +633,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
                 ? error
                 : new PinnedRuntimePreflightBlockedError({
                     version: targetVersion,
-                    reason: `t3@${targetVersion} could not confirm it supports this database (its check exited with code ${error.exitCode}), so t3 did not switch to it.`,
+                    reason: `treyam@${targetVersion} could not confirm it supports this database (its check exited with code ${error.exitCode}), so treyam did not switch to it.`,
                   }),
             ),
         }),
@@ -648,7 +655,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
         Effect.fail(
           new CliUpdateError({
             reason:
-              "GitHub rejected the provided token while downloading t3. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
+              "GitHub rejected the provided token while downloading treyam. Check `--github-token` (or GH_TOKEN / GITHUB_TOKEN).",
             cause: error,
           }),
         ),
@@ -657,20 +664,20 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       if (mirror !== undefined) {
         return Effect.fail(
           new CliUpdateError({
-            reason: `${mirror.organization}'s update mirror has no t3@${targetVersion} for this machine.`,
+            reason: `${mirror.organization}'s update mirror has no treyam@${targetVersion} for this machine.`,
           }),
         );
       }
       if (githubToken === undefined) {
         return Effect.fail(
           new CliUpdateError({
-            reason: `No release archive was found for t3@${targetVersion}. If it's behind auth, run \`${retryCommand}\`.`,
+            reason: `No release archive was found for treyam@${targetVersion}. If it's behind auth, run \`${retryCommand}\`.`,
           }),
         );
       }
       return Effect.fail(
         new CliUpdateError({
-          reason: `No release archive was found for t3@${targetVersion}. Make sure the release exists and your GitHub token has access to treyamsoft/treyam-assistant.`,
+          reason: `No release archive was found for treyam@${targetVersion}. Make sure the release exists and your GitHub token has access to treyamsoft/treyam-assistant.`,
         }),
       );
     }),
@@ -706,7 +713,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
       Effect.mapError(
         (error) =>
           new CliUpdateError({
-            reason: `t3@${targetVersion} is installed but the background service could not be ${restartService ? "updated" : "pointed at it"}: ${error.message}`,
+            reason: `treyam@${targetVersion} is installed but the background service could not be ${restartService ? "updated" : "pointed at it"}: ${error.message}`,
           }),
       ),
     );
@@ -727,7 +734,7 @@ export const runUpdate = Effect.fn("cli.update.run")(function* (input: {
 
   progress.success(`Installed TREYAM ${targetVersion}`);
   if (Option.isSome(repointed)) {
-    yield* Console.log("  Run t3 to get started.\n");
+    yield* Console.log("  Run treyam to get started.\n");
   } else {
     // Command Prompt and PowerShell share no quoted form, so Windows keeps the bare path.
     const entry =

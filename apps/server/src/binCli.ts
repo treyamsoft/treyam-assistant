@@ -174,7 +174,7 @@ function makeSubcommandEntries(
     },
     {
       name: "start",
-      description: "Same as `t3`.",
+      description: "Same as `treyam`.",
       unlisted: true,
       load: () => import("./cli/serverCommand.ts").then((m) => m.startCommand),
     },
@@ -257,18 +257,18 @@ function makeSubcommandEntries(
     {
       name: "update",
       description:
-        "Download a newer t3 and switch this machine to it, including the background service when one is installed.",
+        "Download a newer treyam and switch this machine to it, including the background service when one is installed.",
       load: () => import("./cli/update.ts").then((m) => m.updateCommand),
     },
     {
       name: "install",
-      description: "Install this version as the `t3` command.",
+      description: "Install this version as the `treyam` command.",
       load: () => import("./cli/install.ts").then((m) => m.installCommand),
     },
     {
       name: "uninstall",
       description:
-        "Remove t3 from this machine: the background service, the launcher, and every downloaded version. Your projects and threads are kept.",
+        "Remove treyam from this machine: the background service, the launcher, and every downloaded version. Your projects and threads are kept.",
       load: () => import("./cli/uninstall.ts").then((m) => m.uninstallCommand),
     },
     serviceLauncherCommand,
@@ -369,7 +369,7 @@ async function buildCli({
     }),
   );
 
-  return Command.make("t3", { ...sharedServerCommandFlags }).pipe(
+  return Command.make("treyam", { ...sharedServerCommandFlags }).pipe(
     Command.withDescription(
       "Run TREYAM in this terminal and open it in your browser. To use it from your other devices, run `treyam up`.",
     ),

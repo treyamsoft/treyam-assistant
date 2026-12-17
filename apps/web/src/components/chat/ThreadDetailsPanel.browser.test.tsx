@@ -382,9 +382,9 @@ it("updates the draft base branch instead of checking out a previous worktree wh
     folder: worktreePath,
     hasServerThread: false,
     repo: {
-      currentBranch: "t3/previous",
+      currentBranch: "treyam/previous",
       refs: [
-        { name: "t3/previous", current: true, isDefault: false, worktreePath },
+        { name: "treyam/previous", current: true, isDefault: false, worktreePath },
         { name: "feature", current: false, isDefault: false, worktreePath: null },
         { name: "main", current: false, isDefault: true, worktreePath: "/work/repo" },
       ],
@@ -397,7 +397,7 @@ it("updates the draft base branch instead of checking out a previous worktree wh
     draftId,
   );
   store.setDraftThreadContext(draftId, {
-    branch: "t3/previous",
+    branch: "treyam/previous",
     worktreePath,
     envMode: "worktree",
   });

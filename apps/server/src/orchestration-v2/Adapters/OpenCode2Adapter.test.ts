@@ -3118,7 +3118,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
     (external) =>
       Effect.gen(function* () {
         const fs = yield* FileSystem.FileSystem;
-        const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "t3 oc2 #images-" });
+        const attachmentsDir = yield* fs.makeTempDirectoryScoped({ prefix: "treyam oc2 #images-" });
         const [screenshot, chart, missing, unsupported] = [
           imgAttach("12345678", "screen shot.png"),
           imgAttach("abcdefab", "chart.webp", "image/webp"),

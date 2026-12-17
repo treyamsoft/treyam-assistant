@@ -4,7 +4,7 @@ Run TREYAM as a background user service on Linux, macOS, or Windows so your host
 
 ## Manage the service
 
-Install the `t3` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
+Install the `treyam` CLI first ([Command line](./install.md#command-line)), then run these commands on the host machine:
 
 | Task                                    | Command                                                           |
 | --------------------------------------- | ----------------------------------------------------------------- |
@@ -39,7 +39,7 @@ TREYAM_HOST=127.0.0.1
 ## Platform support
 
 - **Linux**: Requires systemd user services with lingering enabled so TREYAM starts at boot and survives logout.
-- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `t3` path in `~/Library/LaunchAgents/com.treyam.assistant.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
+- **macOS**: Starts at login, stops at logout. Keep the Mac logged in and awake for unattended access. If agents can't read Desktop/Documents/Downloads, grant Full Disk Access to the `treyam` path in `~/Library/LaunchAgents/com.treyam.assistant.service.plist`. That path stays the same across updates, so the grant carries over; a service installed by an older version moves to it on its next update and needs the grant once more.
 - **Windows**: Runs windowless via Task Scheduler (`treyam-<domain>-<user>`) while signed in and auto-restarts on exit. Lock the screen instead of signing out for unattended access.
 
 > Note: Signing out of TREYAM Connect does not stop or uninstall the background service.
@@ -49,7 +49,7 @@ TREYAM_HOST=127.0.0.1
 On Linux, agents run at lower priority than the server, but heavy memory use can still trigger the OOM killer. Run as your normal user:
 
 ```sh
-t3 service protect
+treyam service protect
 ```
 
 It previews system changes, asks for confirmation and `sudo`, and optionally protects Tailscale and SSH too. Run `treyam service restart` for OOM-killer protection to take effect, or `treyam service protect --undo` to remove it.
@@ -93,9 +93,9 @@ TREYAM automatically prunes old internal history while keeping conversations. Ol
 For manually started servers (or CLI use), stop any hand-started server or desktop app and run:
 
 ```sh
-t3 doctor          # Interactive repair (auto-stops/restarts a background service)
-t3 doctor --dry-run
-t3 doctor --fix    # Non-interactive recommended repairs
+treyam doctor          # Interactive repair (auto-stops/restarts a background service)
+treyam doctor --dry-run
+treyam doctor --fix    # Non-interactive recommended repairs
 ```
 
 - Needs free disk space of ~2× active data size (in `TMPDIR`/`/var/tmp` and beside the database). Large databases can take over an hour.

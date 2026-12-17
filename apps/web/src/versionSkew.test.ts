@@ -18,17 +18,17 @@ describe("versionSkew", () => {
     expect(
       manualServerUpdateCommand("0.0.45", {
         kind: "t3-launcher",
-        launcher: "t3",
+        launcher: "treyam",
         baseDir: "/home/u/.treyam",
       }),
-    ).toBe("'t3' update --base-dir '/home/u/.treyam' 0.0.45");
+    ).toBe("'treyam' update --base-dir '/home/u/.treyam' 0.0.45");
     expect(
       manualServerUpdateCommand("0.0.45", {
         kind: "t3-launcher",
-        launcher: "/opt/maria's bin/t3",
-        baseDir: "/data/t3 home",
+        launcher: "/opt/maria's bin/treyam",
+        baseDir: "/data/treyam home",
       }),
-    ).toBe("'/opt/maria'\\''s bin/t3' update --base-dir '/data/t3 home' 0.0.45");
+    ).toBe("'/opt/maria'\\''s bin/treyam' update --base-dir '/data/treyam home' 0.0.45");
   });
   beforeEach(() => {
     branding.APP_VERSION = "0.0.34";

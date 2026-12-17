@@ -276,7 +276,7 @@ const canOpenTcp = (host: string, port: number) =>
 
 export const TcpConnector = Context.Reference<
   (host: string, port: number) => Effect.Effect<boolean>
->("t3/cloud/ConnectReachability/TcpConnector", {
+>("treyam/cloud/ConnectReachability/TcpConnector", {
   defaultValue: () => canOpenTcp,
 });
 
@@ -402,7 +402,7 @@ const make = Effect.gen(function* () {
       yield* awaitPublication(pid, hostname);
       // Like the relay's health check, a redirect is the endpoint's answer, never followed.
       const response = yield* httpClient
-        .get(`https://${hostname}/.well-known/t3/environment`, { acceptJson: true })
+        .get(`https://${hostname}/.well-known/treyam/environment`, { acceptJson: true })
         .pipe(
           Effect.provideService(FetchHttpClient.RequestInit, { redirect: "manual" }),
           Effect.timeoutOption(ENDPOINT_REQUEST_TIMEOUT),

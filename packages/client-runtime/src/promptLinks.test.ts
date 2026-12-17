@@ -38,14 +38,14 @@ describe("parseNewThreadLink", () => {
   it("reads a repository by GitHub short form or by any known host's URL", () => {
     expect(
       parseNewThreadLink(
-        "?prompt=Rate+me&repo=https://github.com/treyamsoft/treyam-assistant.git&provider=Codex&model=gpt-5",
+        "?prompt=Rate+me&repo=https://github.com/pingdotgg/t3code.git&provider=Codex&model=gpt-5",
       ),
     ).toEqual({
       ok: true,
       value: {
         kind: "new",
         prompt: { text: "Rate me", hiddenCharacters: 0 },
-        repository: github("treyamsoft/treyam-assistant"),
+        repository: github("pingdotgg/t3code"),
         provider: "codex",
         model: "gpt-5",
       },
@@ -139,11 +139,11 @@ describe("parseNewThreadLink", () => {
   });
 
   it("reads a pull request by GitHub short form or by any known host's URL", () => {
-    const treyam = { repository: github("treyamsoft/treyam-assistant"), number: 42 };
+    const t3code = { repository: github("pingdotgg/t3code"), number: 42 };
     for (const [pr, pullRequest] of [
-      ["treyamsoft/treyam-assistant/42", treyam],
-      ["treyamsoft/treyam-assistant#42", treyam],
-      ["https://github.com/treyamsoft/treyam-assistant/pull/42/files", treyam],
+      ["pingdotgg/t3code/42", t3code],
+      ["pingdotgg/t3code#42", t3code],
+      ["https://github.com/pingdotgg/t3code/pull/42/files", t3code],
       [
         "https://bitbucket.org/atlassian/python-bitbucket/pull-requests/7/overview",
         {
@@ -212,24 +212,21 @@ describe("findPromptLinkProjects", () => {
     const projects = [
       {
         id: "fork",
-        repositoryIdentity: identity(
-          "github.com/treyamsoft/treyam-assistant",
-          "github.com/me/treyam",
-        ),
+        repositoryIdentity: identity("github.com/pingdotgg/t3code", "github.com/me/t3code"),
       },
       { id: "none", repositoryIdentity: null },
       {
         id: "archived",
         archivedAt: "2026-12-01T00:00:00.000Z",
-        repositoryIdentity: identity("github.com/treyamsoft/treyam-assistant"),
+        repositoryIdentity: identity("github.com/pingdotgg/t3code"),
       },
-      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/Treyam") },
-      { id: "older", repositoryIdentity: identity("github.com/treyamsoft/treyam-assistant") },
+      { id: "recent", repositoryIdentity: identity("github.com/PingDotGG/T3Code") },
+      { id: "older", repositoryIdentity: identity("github.com/pingdotgg/t3code") },
     ];
     const ids = (path: string) =>
       findPromptLinkProjects(projects, github(path)).map((project) => project.id);
-    expect(ids("treyamsoft/treyam-assistant")).toEqual(["recent", "older"]);
-    expect(ids("me/treyam")).toEqual(["fork"]);
+    expect(ids("pingdotgg/t3code")).toEqual(["recent", "older"]);
+    expect(ids("me/t3code")).toEqual(["fork"]);
     expect(ids("gitlab/x")).toEqual([]);
 
     expect(
@@ -238,10 +235,10 @@ describe("findPromptLinkProjects", () => {
           {
             id: "archived-only",
             archivedAt: "2026-12-01T00:00:00.000Z",
-            repositoryIdentity: identity("github.com/treyamsoft/treyam-assistant"),
+            repositoryIdentity: identity("github.com/pingdotgg/t3code"),
           },
         ],
-        github("treyamsoft/treyam-assistant"),
+        github("pingdotgg/t3code"),
       ),
     ).toEqual([]);
   });

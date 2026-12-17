@@ -1346,7 +1346,7 @@ const program = Effect.gen(function* () {
             kind: "search",
             status: "completed",
             rawInput: { pattern: "name", path: "package.json" },
-            rawOutput: '2:  "name": "t3",\n3:  "version": "0.0.0",\n',
+            rawOutput: '2:  "name": "treyam",\n3:  "version": "0.0.0",\n',
           },
           {
             sessionUpdate: "tool_call_update",
@@ -1387,7 +1387,7 @@ const program = Effect.gen(function* () {
             rawOutput: {
               action: {
                 type: "search",
-                query: "t3 code",
+                query: "treyam code",
                 sources: [
                   { type: "url", url: "https://treyam.in" },
                   { type: "url", url: "https://treyam.in" },
@@ -1848,7 +1848,7 @@ const program = Effect.gen(function* () {
             status: "completed",
             rawOutput: {
               exitCode: 0,
-              stdout: '{ "name": "t3" }',
+              stdout: '{ "name": "treyam" }',
               stderr: "",
             },
           },

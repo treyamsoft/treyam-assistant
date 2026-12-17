@@ -35,7 +35,7 @@ import { withoutParentSpan } from "../serverActivation.ts";
 
 export const ProcessGroupSignaler = Context.Reference<
   (pgid: number, signal: "SIGTERM" | "SIGKILL") => void
->("t3/preview/PortScanner/ProcessGroupSignaler", {
+>("treyam/preview/PortScanner/ProcessGroupSignaler", {
   defaultValue: () => signalProcessGroup,
 });
 

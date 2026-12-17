@@ -3396,20 +3396,20 @@
   "bc5b3e98befaf0e5": ["Environment ", ["environmentId"], " is offline."],
   "a73d2c3ed489108b": ["Environment ", ["environmentId"], " is blocked."],
   "c1600e511e771dce": ["Environment ", ["environmentId"], " is not connected."],
-  "90164b8a5bf68c9f": [
-    "Could not confirm that the server resumed on t3@",
+  "faf56205063e4fea": [
+    "Could not confirm that the server resumed on treyam@",
     ["version"],
     ". Reconnect to check the update outcome."
   ],
-  "0c081aa150cccda2": [
-    "The t3@",
+  "a8df97d04bf68ab5": [
+    "The treyam@",
     ["version"],
     " update ended before the server accepted the restart."
   ],
   "a21dc78925a16ea3": "The desktop app resumed without installing the prepared update.",
-  "a39fc2719a7760d6": ["The t3@", ["version"], " update committed."],
-  "94a4108f41bb9fa7": ["The t3@", ["version"], " update rolled-back."],
-  "b0e78051d0f50f7d": ["The t3@", ["version"], " update failed."],
+  "abe9d3c7e3588043": ["The treyam@", ["version"], " update committed."],
+  "2c98d032bb212269": ["The treyam@", ["version"], " update rolled-back."],
+  "69bcbaa87428334e": ["The treyam@", ["version"], " update failed."],
   "271334d88b8554f9": "Server update failed.",
   "65a0c52354e19a48": [
     "This ",
@@ -7320,19 +7320,19 @@
   "bc8ab792af1d656f": "Run on your computer:",
   "0ba14e4e920cfa00": "Or download the desktop app",
   "0e79b7a6508a6286": "Then",
-  "363b9991fa23d36b": [
+  "11e94b81355ac54b": [
     "Skip the install if you already have ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "treyam"
     },
     ". If",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "treyam"
     },
     " is not found after installing, add the folder the installer names to your PATH."
   ],
@@ -7765,7 +7765,7 @@
   "ec8df24926ead85a": [["serverLabel"], " update failed"],
   "29a18fcd5f9d57b0": [["serverLabel"], " updated"],
   "4b827101f8a6eebf": ["Desktop app relaunched on ", ["version"], "."],
-  "a3bb3a0a88263cca": ["Reconnected on t3@", ["version"], "."],
+  "8a9cf6daed092bff": ["Reconnected on treyam@", ["version"], "."],
   "90d7f42565532a9d": "Clipboard API is unavailable while copying update command.",
   "a44c52a5872e5f6a": "Failed to copy update command to the clipboard.",
   "d301890d58e8e79d": "Clipboard API is unavailable while copying relaunch command.",
@@ -7778,19 +7778,19 @@
   "4b615738deb70c94": "Update all",
   "fcd997c4fbc229c5": "Update command copied",
   "8b21f11b7c0996f8": "Relaunch command copied",
-  "9aebed060b7e8b35": [
+  "aea9557a7983a49a": [
     "Run `",
     ["command"],
     "` on ",
     ["serverLabel"],
-    ", then restart t3 with your usual options."
+    ", then restart treyam with your usual options."
   ],
-  "966bdcf0e0beaf09": [
-    "Stop t3 on ",
+  "b2ddcd91ae53f6f8": [
+    "Stop treyam on ",
     ["serverLabel"],
     ", then relaunch with `",
     ["command"],
-    "` using the same subcommand and options. This does not update an installed t3 command."
+    "` using the same subcommand and options. This does not update an installed treyam command."
   ],
   "bb3c0629dd10fa7b": "Could not copy update command",
   "02c268883f7df08e": [
@@ -9117,8 +9117,8 @@
   "1b97c33e42a717f1": "The draft's environment is unavailable for transcript cleanup.",
   "1db011556ef33d67": "The original transcript was added.",
   "6efe47ed9a984825": "Transcript cleanup failed",
-  "148bdf408bc16284": "The t3 command is unavailable.",
-  "1fd1fd941607f813": "Failed to load the t3 command state.",
+  "28f68baaeb3bd38e": "The treyam command is unavailable.",
+  "617826e1958d097b": "Failed to load the treyam command state.",
   "9b0bc9933df21dd0": "Desktop network access is unavailable.",
   "cd762e21e23327b2": "Failed to load desktop server exposure state.",
   "fdc822182cb2f080": "Failed to load advertised desktop endpoints.",
@@ -9255,13 +9255,13 @@
   ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
   "e9f4b93c4ec30453": "Sign-in code",
-  "970b4aa6158cdbe8": [
+  "7c3091942c0f8793": [
     "Get one from Use TREYAM in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "treyam auth pairing create"
     },
     " on this machine."
   ],
@@ -13216,7 +13216,7 @@
     "in this terminal."
   ],
   "9d9b9624c7bd95df": "Other folders",
-  "cf0f6af764c149e2": [
+  "6dbaa601fe163f8d": [
     "Added to ",
     {
       "i": 1,
@@ -13227,16 +13227,16 @@
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "treyam"
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "94b43203c9b09dfc": [
     "Use ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "treyam"
     },
     " from any terminal. Adds one line to",
     " ",
@@ -16154,15 +16154,15 @@
       "v": "v"
     }
   ],
-  "e2965944edd98775": "Could not install t3",
-  "53d25c6a8148e181": "Could not remove t3",
-  "c5e4d388ae5d901d": "Could not add t3 to PATH",
-  "d50e6bd6b603a0e2": [
-    "Another t3 at ",
+  "ab2d877ff3790c3b": "Could not install treyam",
+  "045cfb70c2c62b6e": "Could not remove treyam",
+  "1458bd73472cb922": "Could not add treyam to PATH",
+  "468989a4ba159f8e": [
+    "Another treyam at ",
     ["path"],
     " runs first in a new terminal. Remove it to use TREYAM's."
   ],
-  "f1fd2bb132ede539": "Run TREYAM's CLI as `t3` from any terminal.",
+  "718175630474de80": "Run TREYAM's CLI as `treyam` from any terminal.",
   "497204e7b2dfae2d": ["Installed at ", ["path"], ". Open a new terminal to use it."],
   "08a21c563e58a6e1": [
     "Installed at ",
@@ -16172,13 +16172,13 @@
     ". Open a new terminal to use it."
   ],
   "0f4950bf5da43e32": ["Installed at ", ["path"], ", which is not on your PATH yet."],
-  "06d1d1d6663b2bf2": [
+  "f6c7ad03414aafb6": [
     "Installed at ",
     ["path"],
-    ", which is not on your PATH yet. Add its folder to your PATH to run `t3`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `treyam`."
   ],
-  "9fcba6ab75be131d": "Remove",
-  "5a7141d30e272792": "Install",
+  "00a2d9a318d4c70e": "Remove",
+  "cb9da35b6e395f5f": "Install",
   "73076e4b1abe7154": "OpenRouter model",
   "3dd684fce2f7fd48": "Search transcription models",
   "d6a83a50104ff552": "Couldn’t save this change. Check your connection and try again.",
@@ -17564,7 +17564,7 @@
     ["target"],
     " at full access, so it gets the pairing code. No code to paste."
   ],
-  "d7417ba9f3a49bf5": "From Sharing & access there, or t3 pair",
+  "98fec0b75ee98f96": "From Sharing & access there, or treyam pair",
   "6cb06b0b48367329": ["Also link ", ["target"], " back to ", ["source"]],
   "0af6c0790a164197": ["Agents on ", ["target"], " can then work on ", ["source"], " too."],
   "390b19792f7b1601": [
@@ -18452,7 +18452,7 @@
   "217b8df0fc8e3f8c": "Clipboard API is unavailable while copying MCP URL.",
   "1cd9f4b9279781b9": "Failed to copy MCP URL to the clipboard.",
   "874677ba5dd6e121": "MCP URL copied",
-  "1c2db511899e1153": ["Add it to an agent, e.g. claude mcp add --transport http t3 ", ["url"]],
+  "de6b4549d345c482": ["Add it to an agent, e.g. claude mcp add --transport http treyam ", ["url"]],
   "2fb402f2177b704f": "Could not copy MCP URL",
   "98bf1d8f67015315": "Could not copy trace ID",
   "5e7f506d8ccf54bb": "Restarting",
@@ -21042,7 +21042,7 @@
   "87826b0c9c56666e": "hide tool calls commands edits searches work log activity quiet chat zen final answers only",
   "c5fe746ec731243f": "accessibility a11y screen reader nvda jaws voiceover orca narrator speech announce read aloud messages activity steps",
   "6a6e92b79568d715": "accessibility a11y screen reader nvda jaws voiceover orca narrator window title tab title alt tab taskbar thread status order working approval",
-  "88a0f175a2ee5030": "beta share guest invite link teammate watch t3 connect tunnel",
+  "0cb249679efe4ad8": "beta share guest invite link teammate watch treyam connect tunnel",
   "250a9fc4b7e8bbda": "beta workflow durable runs automation steps schedule webhook folder",
   "ad9c3407cab83d7a": "workflow history retention delete old skipped runs webhook",
   "ab8f35e31aabf233": "beta compact compaction context window summarize pause codex claude pi opencode",
@@ -21108,7 +21108,7 @@
   "d503b7b5c884e329": "generated thread titles prompt custom style naming rename regenerate",
   "4a586e2689f2d497": "about check for updates download install upgrade release",
   "44d8a71d6a8af6ff": "release channel stable latest nightly prerelease",
-  "57e546f4a6e5972e": "t3 command",
+  "179217767217ee77": "treyam command",
   "53950e7deed2d40e": "cli terminal shell path install command line",
   "91b2507cf21becbe": "Mobile app",
   "9fd00997254ee3c0": "phone tablet iPhone iPad iOS Android App Store Google Play QR",
@@ -21118,7 +21118,7 @@
   "0c46d104588a93ed": "telemetry analytics usage data tracking legal opt out",
   "4a235d1b7925d25e": "OTel OTLP telemetry export endpoints logs traces metrics Grafana",
   "ed563ada609c0b4a": "logs traces processes resource history failures spans cpu memory",
-  "6d39b0ef101b8992": "report bug problem t3 team send feedback agents tools automatic when i ask",
+  "9125bb032077ab6c": "report bug problem treyam team send feedback agents tools automatic when i ask",
   "5201b8c26ff58c79": "keyboard shortcuts hotkeys commands bindings json",
   "fd99201d73f2bd1d": "window capture screenshot",
   "e3a45cb8f4591ace": "Include app text",
@@ -21177,18 +21177,18 @@
   "9664d6196205ab00": "expose backend remote pairing local machine interfaces host restart",
   "e40a92cba662a890": "serve magicdns endpoint remote secure network",
   "da569a02e37e8e7a": "windows subsystem linux distro second server projects stop windows backend restart wsl only",
-  "8e35418e7d8df684": "managed tunnel cloud other devices remote tunnels limit t3 chat",
+  "76b96a99a6f44cd8": "managed tunnel cloud other devices remote tunnels limit treyam chat",
   "cbd886a9eb4918dc": "MCP URL",
   "7d0153532b939385": "outside agents chatgpt claude codex hosted bot oauth server address copy",
-  "837fdf5088c8882a": "t3 connect devices approve deny trust revoke pairing code security account",
+  "bd15d2a98f79224b": "treyam connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "Hold webhooks while offline",
-  "60669bf712200346": "webhook automations offline queue mailbox t3 connect",
+  "451094d774b28555": "webhook automations offline queue mailbox treyam connect",
   "2871d7ead7da3488": "mobile push notifications live activities cloud tunnel",
   "918229b38ab2c831": "Preview tunnel",
   "f3ad6fb1c4a347e5": "localhost loopback port forwarding open on this device browser tabs stream security",
   "c9830652a255727f": "connections server backend local remote access administrative permissions scope pairing links qr code authorized clients sessions revoke endpoint",
   "7a08bf5ecf7df3eb": "link peer another machine vps agents work there handoff pairing code",
-  "e20f0878193be8ee": "add pair backend host code ssh config agent tunnel saved t3 connect",
+  "c437f1cdfd3bba37": "add pair backend host code ssh config agent tunnel saved treyam connect",
   "4bfcc5874edbfbc4": "Load balancing",
   "71d313d6073a3f20": "automatic machine environment resources cpu memory capacity preference weight shared projects",
   "27c0cd860622936f": "Pull request sharing",

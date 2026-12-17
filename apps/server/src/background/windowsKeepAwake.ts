@@ -15,7 +15,7 @@ const requireForFfi = NodeModule.createRequire(import.meta.url);
 
 /** Lazily loads `ffi-rs` and opens kernel32 on first use; returns null if unavailable. */
 export const NativeBinding = Context.Reference<typeof import("ffi-rs") | null>(
-  "t3/background/windowsKeepAwake/NativeBinding",
+  "treyam/background/windowsKeepAwake/NativeBinding",
   {
     defaultValue: () => {
       try {

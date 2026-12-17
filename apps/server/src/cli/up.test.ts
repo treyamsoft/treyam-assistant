@@ -139,7 +139,7 @@ const answering = (text: string) =>
 
 it.layer(
   Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer, FetchHttpClient.layer),
-)("t3 up", (it) => {
+)("treyam up", (it) => {
   it.effect.each<{
     readonly label: string;
     readonly installed: boolean;
@@ -289,7 +289,7 @@ it.layer(
               : Effect.sync(() => {
                   installs++;
                   return {
-                    program: ["t3"],
+                    program: ["treyam"],
                     baseDir,
                     unitPath: status.unitPath,
                     logPath: status.logPath,

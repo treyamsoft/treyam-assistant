@@ -27,7 +27,7 @@ export const organizationJsonLd = (): JsonLd => ({
   name: "TREYAM",
   url: SITE_ORIGIN,
   logo: absoluteUrl("/apple-touch-icon.png"),
-  sameAs: ["https://github.com/pingdotgg"],
+  sameAs: ["https://github.com/treyamsoft"],
 });
 
 export const websiteJsonLd = (): JsonLd => ({

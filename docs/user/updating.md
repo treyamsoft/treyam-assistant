@@ -32,7 +32,7 @@ In the desktop app, change **Settings → About → Update track** to switch con
 | Situation                           | Action                                                                                                        |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Background service / desktop server | Click **Update server** in **Settings → Environments** (desktop hosts relaunch automatically).                |
-| Installed `t3` CLI                  | Run `treyam update <version>` on the host (then `treyam service restart` if you declined the restart prompt). |
+| Installed `treyam` CLI              | Run `treyam update <version>` on the host (then `treyam service restart` if you declined the restart prompt). |
 | `npx` server                        | Stop the server and relaunch with `npx treyam@<version>` and your usual flags.                                |
 | Package manager (Nix, AUR)          | Update via your package manager.                                                                              |
 

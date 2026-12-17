@@ -44,9 +44,9 @@
   "10a24a07345fcfed": "TREYAM will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL backend couldn't start",
   "481e20b399a2997c": "Falling back to the Windows backend so TREYAM can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "5cd4f1bf5a8f907d": "Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `treyam update`. If the older launcher cannot update, run `treyam service uninstall` and optionally reinstall with `treyam service install` from a current CLI. Use `npx treyam@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's TREYAM home to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server.",
-  "1e283910b1cad788": [
-    "Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `treyam update`. If the older launcher cannot update, run `treyam service uninstall` and optionally reinstall with `treyam service install` from a current CLI. Use `npx treyam@latest` if `t3` is missing or outdated, and pass `",
+  "ebaab763e885cf65": "Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `treyam update`. If the older launcher cannot update, run `treyam service uninstall` and optionally reinstall with `treyam service install` from a current CLI. Use `npx treyam@latest` if `treyam` is missing or outdated, and pass `--base-dir` with the service's TREYAM home to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server.",
+  "35f4bc18b6c509f8": [
+    "Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `treyam update`. If the older launcher cannot update, run `treyam service uninstall` and optionally reinstall with `treyam service install` from a current CLI. Use `npx treyam@latest` if `treyam` is missing or outdated, and pass `",
     ["flag"],
     "` to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server."
   ],

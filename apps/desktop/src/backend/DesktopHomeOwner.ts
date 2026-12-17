@@ -231,11 +231,11 @@ export const unknownHomeOwnerMessage = (baseDir: string | null): string =>
   baseDir === null
     ? m(
         msg(
-          "Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `treyam update`. If the older launcher cannot update, run `treyam service uninstall` and optionally reinstall with `treyam service install` from a current CLI. Use `npx treyam@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's TREYAM home to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server.",
+          "Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `treyam update`. If the older launcher cannot update, run `treyam service uninstall` and optionally reinstall with `treyam service install` from a current CLI. Use `npx treyam@latest` if `treyam` is missing or outdated, and pass `--base-dir` with the service's TREYAM home to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server.",
         ),
       )
     : m(
-        msg`Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`treyam update\`. If the older launcher cannot update, run \`treyam service uninstall\` and optionally reinstall with \`treyam service install\` from a current CLI. Use \`npx treyam@latest\` if \`t3\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server.`,
+        msg`Another TREYAM server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try \`treyam update\`. If the older launcher cannot update, run \`treyam service uninstall\` and optionally reinstall with \`treyam service install\` from a current CLI. Use \`npx treyam@latest\` if \`treyam\` is missing or outdated, and pass \`${{ flag: `--base-dir "${baseDir}"` }}\` to each command. Then reopen TREYAM. You can also set a separate TREYAM_HOME and pair with the running server.`,
       );
 
 /** `baseDir` is the TREYAM home itself, not its `userdata` state directory. */

@@ -1,28 +1,28 @@
-# CLI reference (`t3`)
+# CLI reference (`treyam`)
 
-The `t3` command runs and manages TREYAM servers, background services, remote access, threads, workflows, and diagnostics. Run `t3 --help` or `t3 <command> --help` for full flags.
+The `treyam` command runs and manages TREYAM servers, background services, remote access, threads, workflows, and diagnostics. Run `treyam --help` or `treyam <command> --help` for full flags.
 
 See [Install TREYAM](./install.md#command-line) for installation (`curl -fsSL https://treyam.in/install.sh | sh`, `irm https://treyam.in/install.ps1 | iex`, or `npx treyam@latest`).
 
 ## Running and connecting
 
-| Command                      | Description                                                                                                                          |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `t3 [path]` / `treyam start` | Start a foreground server and open the web app (optionally in a project directory).                                                  |
-| `treyam serve`               | Start the server without opening a browser (`--lan`, `--tailscale-serve`, `--host`, `--port`, `--base-dir`).                         |
-| `treyam app [path]`          | Open a directory as a project/thread in the running desktop app.                                                                     |
-| `treyam up`                  | Interactive setup for remote access (TREYAM Connect and/or LAN) plus background service (`--connect`, `--lan`, `--no-lan`, `--yes`). |
-| `treyam connect`             | Manage TREYAM Connect (`treyam connect`, `--for <email>`, `request`, `status`, `login`, `logout`, `link`, `unlink`).                 |
-| `treyam status`              | Show how other devices can reach this host (`--json`).                                                                               |
-| `treyam pair`                | Generate a one-time pairing URL / QR code (`--tailscale`, `--scope <scope>`).                                                        |
+| Command                          | Description                                                                                                                          |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `treyam [path]` / `treyam start` | Start a foreground server and open the web app (optionally in a project directory).                                                  |
+| `treyam serve`                   | Start the server without opening a browser (`--lan`, `--tailscale-serve`, `--host`, `--port`, `--base-dir`).                         |
+| `treyam app [path]`              | Open a directory as a project/thread in the running desktop app.                                                                     |
+| `treyam up`                      | Interactive setup for remote access (TREYAM Connect and/or LAN) plus background service (`--connect`, `--lan`, `--no-lan`, `--yes`). |
+| `treyam connect`                 | Manage TREYAM Connect (`treyam connect`, `--for <email>`, `request`, `status`, `login`, `logout`, `link`, `unlink`).                 |
+| `treyam status`                  | Show how other devices can reach this host (`--json`).                                                                               |
+| `treyam pair`                    | Generate a one-time pairing URL / QR code (`--tailscale`, `--scope <scope>`).                                                        |
 
 ## Background service and updates
 
 | Command                   | Description                                                                                                                                         |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `treyam service`          | Manage the background service (`install`, `status`, `restart`, `uninstall`, `protect [--undo]`). See [Background service](./background-service.md). |
-| `treyam update [version]` | Update `t3` and the service (`--channel nightly`, `--allow-downgrade`, `--yes`).                                                                    |
-| `treyam install`          | Install this version as the `t3` command. To install the background service, run `treyam service install`.                                          |
+| `treyam update [version]` | Update `treyam` and the service (`--channel nightly`, `--allow-downgrade`, `--yes`).                                                                |
+| `treyam install`          | Install this version as the `treyam` command. To install the background service, run `treyam service install`.                                      |
 | `treyam uninstall`        | Remove the launcher, background service, and downloaded versions (keeps `~/.treyam/userdata` and `service.env`).                                    |
 
 ## Threads, projects, and workflows

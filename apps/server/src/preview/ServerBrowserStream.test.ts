@@ -480,13 +480,13 @@ const decodeHostSetup = Schema.decodeUnknownEffect(Schema.fromJsonString(Preview
 it.effect.each([
   {
     error: new PreviewBrowserHost.PreviewBrowserSandboxError({
-      setupCommand: "sudo t3 browser setup",
+      setupCommand: "sudo treyam browser setup",
     }),
     need: "sandbox",
   },
   {
     error: new PreviewBrowserHost.PreviewBrowserLibrariesError({
-      setupCommand: "sudo t3 browser setup",
+      setupCommand: "sudo treyam browser setup",
       libraries: ["libnss3.so"],
     }),
     need: "libraries",
@@ -494,7 +494,7 @@ it.effect.each([
   {
     error: new PreviewBrowserHost.PreviewBrowserLibrariesError({
       setupCommand:
-        "sudo /home/a-long-username/.local/share/treyam/bin/t3 browser setup --base-dir /home/a-long-username/.treyam",
+        "sudo /home/a-long-username/.local/share/treyam/bin/treyam browser setup --base-dir /home/a-long-username/.treyam",
       libraries: ["libnss3.so"],
     }),
     need: "libraries",
@@ -541,7 +541,7 @@ it.effect.each([
     expect(code).toBe(PREVIEW_STREAM_HOST_SETUP_CLOSE_CODE);
     expect(yield* decodeHostSetup(reason)).toEqual({
       need,
-      command: command ?? "sudo t3 browser setup",
+      command: command ?? "sudo treyam browser setup",
     });
     expect(messages.map((message) => JSON.parse(message))).toEqual([
       { type: "hostSetup", need, command: error.setupCommand },

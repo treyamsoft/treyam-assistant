@@ -34,7 +34,7 @@ export default defineConfig({
   description:
     "How to install, use, and run TREYAM, the open-source control plane for coding agents.",
   logo: { image: "/logo.svg", text: "Code", href: "https://treyam.in" },
-  github: { owner: "pingdotgg", repo: "treyam", dir: "apps/docs" },
+  github: { owner: "treyamsoft", repo: "treyam-assistant", dir: "apps/docs" },
   theme: { mode: "dark", toggle: false },
   content: { root: DOCS_ROOT },
   navigation: {

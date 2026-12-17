@@ -13,7 +13,7 @@ const packagedPolicy: MainWindowRequestHeaderPolicy = {
 };
 
 describe("RemoteRequestHeaders", () => {
-  it.each(["https://remote.example.com/.well-known/t3/environment"])(
+  it.each(["https://remote.example.com/.well-known/treyam/environment"])(
     "strips Origin and Sec-Fetch-* on outbound main-window %s requests",
     (url) => {
       const headers = stripDesktopOriginHeaders(packagedPolicy, {
@@ -56,10 +56,7 @@ describe("RemoteRequestHeaders", () => {
   });
 
   it("preserves headers for Clerk frontend API requests", () => {
-    for (const url of [
-      "https://clerk.treyam.in/v1/client",
-      "https://CLERK.TREYAM.CODES./v1/client",
-    ]) {
+    for (const url of ["https://clerk.treyam.in/v1/client", "https://CLERK.TREYAM.IN./v1/client"]) {
       const headers = stripDesktopOriginHeaders(packagedPolicy, {
         url,
         webContentsId: 42,

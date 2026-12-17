@@ -21,14 +21,14 @@ const RUNS_EVERYTHING = [
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@treyam/desktop", "@treyam/mobile", "@treyam/web", "t3"]],
+  [/^scripts\/lib\//, ["@treyam/desktop", "@treyam/mobile", "@treyam/web", "treyam"]],
   // scripts/build-desktop-artifact.ts reads the GNOME extension manifest.
   [/^apps\/desktop\/gnome-extension\//, ["@treyam/scripts"]],
   [/^native\/browser-secret\//, ["@treyam/desktop"]],
   [/^native\/kde-snap-shot\//, ["@treyam/desktop"]],
   [/^native\/libghostty-vt\//, ["@treyam/web", "@treyam/mobile-nitro"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
-  [/^docs\/user\/t3-connect-troubleshooting\.md$/, ["t3"]],
+  [/^docs\/user\/t3-connect-troubleshooting\.md$/, ["treyam"]],
   // apps/mobile-nitro imports/bundles/symlinks shared catalogs, assets, browser streams, and native sources from apps/mobile.
   [/^apps\/mobile\/gt\.config\.json$/, ["@treyam/mobile-nitro"]],
   [/^apps\/mobile\/src\/i18n\/translations\//, ["@treyam/mobile-nitro"]],
@@ -48,13 +48,13 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 // These tests read other packages without declaring dependencies.
 const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text.
-  "@treyam/evals": ["t3"],
+  "@treyam/evals": ["treyam"],
   "@treyam/provider-pi": ["@treyam/client-runtime"],
   "@treyam/scripts": [
     "@treyam/desktop",
     "@treyam/mobile",
     "@treyam/web",
-    "t3",
+    "treyam",
     "@treyam/provider-cursor",
   ],
 };
@@ -79,7 +79,7 @@ const DESKTOP_LAUNCH = [
   /^scripts\/(smoke-desktop-app\.ts|fixtures\/desktop-launch\/)/,
 ];
 
-const OWN_TEST_JOB = new Set(["t3", "@treyam/web", "@treyam/monorepo"]);
+const OWN_TEST_JOB = new Set(["treyam", "@treyam/web", "@treyam/monorepo"]);
 
 function readWorkspace() {
   const patterns = [];
@@ -188,13 +188,13 @@ function decide(files, packages, full) {
   return {
     affected: [...affected].sort(),
     outputs: {
-      build: has("@treyam/desktop") || has("t3") || has("@treyam/web") || desktopLaunch,
+      build: has("@treyam/desktop") || has("treyam") || has("@treyam/web") || desktopLaunch,
       desktop_launch: desktopLaunch,
       test: tested.length > 0,
       // Empty means every package the Test job covers.
       test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
       test_web: has("@treyam/web"),
-      test_server: has("t3"),
+      test_server: has("treyam"),
       rust: everything || rust,
       release_smoke: scriptsChanged,
       mobile_native: files === null || files.some((file) => MOBILE_NATIVE.test(file)),

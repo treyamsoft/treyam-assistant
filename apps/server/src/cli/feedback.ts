@@ -127,7 +127,7 @@ export const feedbackCommand = Command.make("feedback", {
   ),
   subject: Flag.String("subject").pipe(
     Flag.withDescription(
-      "The TREYAM tool name, t3 command such as `treyam thread send`, or `general`.",
+      "The TREYAM tool name, treyam command such as `treyam thread send`, or `general`.",
     ),
   ),
   expected: Flag.String("expected").pipe(Flag.withDescription("What you expected.")),

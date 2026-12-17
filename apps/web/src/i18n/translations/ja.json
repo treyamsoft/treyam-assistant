@@ -3187,20 +3187,20 @@
   "bc5b3e98befaf0e5": ["環境 ", ["environmentId"], " はオフラインです。"],
   "a73d2c3ed489108b": ["環境 ", ["environmentId"], " はブロックされています。"],
   "c1600e511e771dce": ["環境 ", ["environmentId"], " は接続されていません。"],
-  "90164b8a5bf68c9f": [
-    "サーバーが t3@",
+  "faf56205063e4fea": [
+    "Could not confirm that the server resumed on treyam@",
     ["version"],
-    " で再開したことを確認できませんでした。更新の結果を確認するには再接続してください。"
+    ". Reconnect to check the update outcome."
   ],
-  "0c081aa150cccda2": [
-    "サーバーが再起動を受け付ける前に t3@",
+  "a8df97d04bf68ab5": [
+    "The treyam@",
     ["version"],
-    " の更新が終了しました。"
+    " update ended before the server accepted the restart."
   ],
   "a21dc78925a16ea3": "デスクトップアプリは準備済みの更新をインストールせずに再開しました。",
-  "a39fc2719a7760d6": ["t3@", ["version"], " の更新が確定しました。"],
-  "94a4108f41bb9fa7": ["t3@", ["version"], " の更新はロールバックされました。"],
-  "b0e78051d0f50f7d": ["t3@", ["version"], " の更新に失敗しました。"],
+  "abe9d3c7e3588043": ["The treyam@", ["version"], " update committed."],
+  "2c98d032bb212269": ["The treyam@", ["version"], " update rolled-back."],
+  "69bcbaa87428334e": ["The treyam@", ["version"], " update failed."],
   "271334d88b8554f9": "サーバーの更新に失敗しました。",
   "65a0c52354e19a48": [
     "この ",
@@ -7085,21 +7085,21 @@
   "bc8ab792af1d656f": "コンピューターで実行:",
   "0ba14e4e920cfa00": "またはデスクトップアプリをダウンロード",
   "0e79b7a6508a6286": "次に",
-  "363b9991fa23d36b": [
-    "すでに ",
+  "11e94b81355ac54b": [
+    "Skip the install if you already have ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "treyam"
     },
-    " がある場合はインストールを省略できます。インストール後に",
+    ". If",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "treyam"
     },
-    " が見つからない場合は、インストーラーが示すフォルダーを PATH に追加してください。"
+    " is not found after installing, add the folder the installer names to your PATH."
   ],
   "ba27e7c4e7a7e907": "キーボードショートカットのファイルを開けません",
   "36c667ef3056f8c7": "ファイルを開く際に不明なエラーが発生しました。",
@@ -7517,7 +7517,7 @@
   "ec8df24926ead85a": [["serverLabel"], " の更新に失敗しました"],
   "29a18fcd5f9d57b0": [["serverLabel"], " を更新しました"],
   "4b827101f8a6eebf": ["デスクトップアプリを ", ["version"], " で再起動しました。"],
-  "a3bb3a0a88263cca": ["t3@", ["version"], " で再接続しました。"],
+  "8a9cf6daed092bff": ["Reconnected on treyam@", ["version"], "."],
   "90d7f42565532a9d": "更新コマンドをコピーする際にクリップボード API を利用できませんでした。",
   "a44c52a5872e5f6a": "更新コマンドをクリップボードにコピーできませんでした。",
   "d301890d58e8e79d": "再起動コマンドをコピーする際にクリップボード API を利用できませんでした。",
@@ -7530,17 +7530,19 @@
   "4b615738deb70c94": "すべて更新",
   "fcd997c4fbc229c5": "更新コマンドをコピーしました",
   "8b21f11b7c0996f8": "再起動コマンドをコピーしました",
-  "9aebed060b7e8b35": [
-    ["serverLabel"],
-    " で `",
+  "aea9557a7983a49a": [
+    "Run `",
     ["command"],
-    "` を実行してから、いつものオプションで t3 を再起動してください。"
+    "` on ",
+    ["serverLabel"],
+    ", then restart treyam with your usual options."
   ],
-  "966bdcf0e0beaf09": [
+  "b2ddcd91ae53f6f8": [
+    "Stop treyam on ",
     ["serverLabel"],
-    " で t3 を停止してから、同じサブコマンドとオプションで `",
+    ", then relaunch with `",
     ["command"],
-    "` を使って再起動してください。インストール済みの t3 コマンドは更新されません。"
+    "` using the same subcommand and options. This does not update an installed treyam command."
   ],
   "bb3c0629dd10fa7b": "更新コマンドをコピーできませんでした",
   "02c268883f7df08e": [
@@ -8754,8 +8756,8 @@
   "1b97c33e42a717f1": "下書きの環境を利用できないため、文字起こしを整形できません。",
   "1db011556ef33d67": "元の文字起こしを追加しました。",
   "6efe47ed9a984825": "文字起こしの整形に失敗しました",
-  "148bdf408bc16284": "t3 コマンドを利用できません。",
-  "1fd1fd941607f813": "t3 コマンドの状態を読み込めませんでした。",
+  "28f68baaeb3bd38e": "The treyam command is unavailable.",
+  "617826e1958d097b": "Failed to load the treyam command state.",
   "9b0bc9933df21dd0": "デスクトップのネットワークアクセスを利用できません。",
   "cd762e21e23327b2": "デスクトップサーバーの公開状態を読み込めませんでした。",
   "fdc822182cb2f080": "公開されているデスクトップのエンドポイントを読み込めませんでした。",
@@ -8891,13 +8893,13 @@
   ],
   "c54cc9c75db9dc58": "自分で開始したばかりのサインインだけを承認してください。",
   "e9f4b93c4ec30453": "サインインコード",
-  "970b4aa6158cdbe8": [
+  "7c3091942c0f8793": [
     "Get one from Use TREYAM in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "treyam auth pairing create"
     },
     " on this machine."
   ],
@@ -12851,33 +12853,35 @@
     "を実行してください。"
   ],
   "9d9b9624c7bd95df": "その他のフォルダー",
-  "cf0f6af764c149e2": [
+  "6dbaa601fe163f8d": [
+    "Added to ",
     {
       "i": 1,
       "v": "v"
     },
-    " に追加しました。",
+    ". Open a new terminal to use",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "treyam"
     },
-    " を使うには新しいターミナルを開いてください。"
+    "."
   ],
-  "aa11fcec9c893353": [
+  "94b43203c9b09dfc": [
+    "Use ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "treyam"
     },
-    " をどのターミナルからでも使えるようにします。",
+    " from any terminal. Adds one line to",
     " ",
     {
       "i": 2,
       "v": "v"
     },
-    " に 1 行追加します。"
+    "."
   ],
   "f5d986fad54b4670": "PATH に追加",
   "7f5a37821edc1814": "許可済み",
@@ -15519,15 +15523,15 @@
     },
     ")"
   ],
-  "e2965944edd98775": "t3 をインストールできませんでした",
-  "53d25c6a8148e181": "t3 を削除できませんでした",
-  "c5e4d388ae5d901d": "t3 を PATH に追加できませんでした",
-  "d50e6bd6b603a0e2": [
-    "Another t3 at ",
+  "ab2d877ff3790c3b": "Could not install treyam",
+  "045cfb70c2c62b6e": "Could not remove treyam",
+  "1458bd73472cb922": "Could not add treyam to PATH",
+  "468989a4ba159f8e": [
+    "Another treyam at ",
     ["path"],
     " runs first in a new terminal. Remove it to use TREYAM's."
   ],
-  "f1fd2bb132ede539": "Run TREYAM's CLI as `t3` from any terminal.",
+  "718175630474de80": "Run TREYAM's CLI as `treyam` from any terminal.",
   "497204e7b2dfae2d": [
     ["path"],
     " にインストールしました。使うには新しいターミナルを開いてください。"
@@ -15539,12 +15543,13 @@
     " で PATH に追加しました。使うには新しいターミナルを開いてください。"
   ],
   "0f4950bf5da43e32": [["path"], " にインストールしましたが、まだ PATH に含まれていません。"],
-  "06d1d1d6663b2bf2": [
+  "f6c7ad03414aafb6": [
+    "Installed at ",
     ["path"],
-    " にインストールしましたが、まだ PATH に含まれていません。`t3` を実行するには、そのフォルダーを PATH に追加してください。"
+    ", which is not on your PATH yet. Add its folder to your PATH to run `treyam`."
   ],
-  "9fcba6ab75be131d": "削除",
-  "5a7141d30e272792": "インストール",
+  "00a2d9a318d4c70e": "Remove",
+  "cb9da35b6e395f5f": "Install",
   "73076e4b1abe7154": "OpenRouter のモデル",
   "3dd684fce2f7fd48": "文字起こしモデルを検索",
   "d6a83a50104ff552": "この変更を保存できませんでした。接続を確認して、もう一度お試しください。",
@@ -16910,7 +16915,7 @@
     ["target"],
     " にフルアクセスでリンクしているため、ペアリングコードを取得します。コードの貼り付けは不要です。"
   ],
-  "d7417ba9f3a49bf5": "リンク先の「共有とアクセス」、または t3 pair から",
+  "98fec0b75ee98f96": "From Sharing & access there, or treyam pair",
   "6cb06b0b48367329": [["target"], " から ", ["source"], " へも逆方向にリンクする"],
   "0af6c0790a164197": [
     ["target"],
@@ -17780,10 +17785,7 @@
   "217b8df0fc8e3f8c": "MCP の URL をコピーする際にクリップボード API を利用できませんでした。",
   "1cd9f4b9279781b9": "MCP の URL をクリップボードにコピーできませんでした。",
   "874677ba5dd6e121": "MCP URL をコピーしました",
-  "1c2db511899e1153": [
-    "エージェントに追加してください。例: claude mcp add --transport http t3 ",
-    ["url"]
-  ],
+  "de6b4549d345c482": ["Add it to an agent, e.g. claude mcp add --transport http treyam ", ["url"]],
   "2fb402f2177b704f": "MCP URL をコピーできませんでした",
   "98bf1d8f67015315": "トレース ID をコピーできませんでした",
   "5e7f506d8ccf54bb": "再起動中",
@@ -20391,7 +20393,7 @@
   "87826b0c9c56666e": "非表示 ツール呼び出し コマンド 編集 検索 作業ログ アクティビティ 静か チャット zen 最終回答のみ tool calls",
   "c5fe746ec731243f": "アクセシビリティ a11y スクリーンリーダー NVDA JAWS VoiceOver Orca ナレーター 音声 読み上げ メッセージ アクティビティ ステップ accessibility",
   "6a6e92b79568d715": "アクセシビリティ a11y スクリーンリーダー NVDA JAWS VoiceOver Orca ナレーター ウィンドウタイトル タブタイトル Alt+Tab タスクバー スレッド ステータス 順序 作業中 承認 accessibility",
-  "88a0f175a2ee5030": "ベータ 共有 ゲスト 招待 リンク チームメイト 閲覧 TREYAM Connect トンネル beta share guest",
+  "0cb249679efe4ad8": "beta share guest invite link teammate watch treyam connect tunnel",
   "250a9fc4b7e8bbda": "ベータ ワークフロー 永続 実行 自動化 ステップ スケジュール webhook フォルダー beta workflow",
   "ad9c3407cab83d7a": "ワークフロー 履歴 保持 削除 古い スキップ 実行 webhook workflow history retention skipped runs",
   "ab8f35e31aabf233": "ベータ 圧縮 コンテキスト コンテキストウィンドウ 要約 停止 compact Codex Claude Pi OpenCode",
@@ -20457,7 +20459,7 @@
   "d503b7b5c884e329": "生成 スレッドタイトル プロンプト カスタム スタイル 命名 名前の変更 再生成 titles",
   "4a586e2689f2d497": "情報 更新を確認 アップデート ダウンロード インストール アップグレード リリース update",
   "44d8a71d6a8af6ff": "リリース チャンネル stable latest nightly プレリリース channel",
-  "57e546f4a6e5972e": "t3 コマンド",
+  "179217767217ee77": "treyam command",
   "53950e7deed2d40e": "CLI ターミナル シェル パス インストール コマンドライン cli",
   "91b2507cf21becbe": "モバイルアプリ",
   "9fd00997254ee3c0": "スマートフォン タブレット iPhone iPad iOS Android App Store Google Play QR mobile",
@@ -20467,7 +20469,7 @@
   "0c46d104588a93ed": "テレメトリー 分析 使用状況データ トラッキング 法的事項 オプトアウト telemetry",
   "4a235d1b7925d25e": "OTel OTLP テレメトリー エクスポート エンドポイント ログ トレース メトリクス Grafana",
   "ed563ada609c0b4a": "ログ トレース プロセス リソース履歴 失敗 スパン CPU メモリ diagnostics",
-  "6d39b0ef101b8992": "報告 不具合 問題 t3 チーム 送信 フィードバック エージェント ツール 自動 依頼したとき",
+  "9125bb032077ab6c": "report bug problem treyam team send feedback agents tools automatic when i ask",
   "5201b8c26ff58c79": "キーボードショートカット ホットキー コマンド キーバインド JSON keybindings",
   "fd99201d73f2bd1d": "ウィンドウ キャプチャ スクリーンショット window capture",
   "e3a45cb8f4591ace": "アプリのテキストを含める",
@@ -20526,18 +20528,18 @@
   "9664d6196205ab00": "公開 バックエンド リモート ペアリング ローカルマシン インターフェイス ホスト 再起動 expose",
   "e40a92cba662a890": "serve MagicDNS エンドポイント リモート 安全 ネットワーク tailscale",
   "da569a02e37e8e7a": "Windows Subsystem for Linux ディストリビューション 2 つ目のサーバー プロジェクト 停止 Windows バックエンド 再起動 WSL のみ wsl",
-  "8e35418e7d8df684": "マネージドトンネル クラウド 他のデバイス リモート トンネル 上限 T3 Chat tunnel",
+  "76b96a99a6f44cd8": "managed tunnel cloud other devices remote tunnels limit treyam chat",
   "cbd886a9eb4918dc": "MCP URL",
   "7d0153532b939385": "外部 エージェント chatgpt claude codex ホスト型 ボット oauth サーバー アドレス コピー",
-  "837fdf5088c8882a": "TREYAM Connect デバイス 承認 拒否 信頼 取り消し ペアリングコード セキュリティ アカウント devices",
+  "bd15d2a98f79224b": "treyam connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "オフライン中の Webhook を保持",
-  "60669bf712200346": "Webhook オートメーション オフライン キュー メールボックス TREYAM Connect webhook",
+  "451094d774b28555": "webhook automations offline queue mailbox treyam connect",
   "2871d7ead7da3488": "モバイル プッシュ通知 ライブアクティビティ クラウド トンネル push",
   "918229b38ab2c831": "プレビュートンネル",
   "f3ad6fb1c4a347e5": "localhost ループバック ポートフォワーディング このデバイスで開く ブラウザ タブ ストリーミング セキュリティ port forwarding",
   "c9830652a255727f": "接続 サーバー バックエンド ローカル リモート アクセス 管理者 権限 スコープ ペアリングリンク QR コード 認可済みクライアント セッション 取り消し エンドポイント connections",
   "7a08bf5ecf7df3eb": "リンク ピア 別のマシン VPS エージェント そこで作業 引き継ぎ ペアリングコード link machine",
-  "e20f0878193be8ee": "追加 ペアリング バックエンド ホスト コード SSH 構成 エージェント トンネル 保存済み TREYAM Connect add pair",
+  "c437f1cdfd3bba37": "add pair backend host code ssh config agent tunnel saved treyam connect",
   "4bfcc5874edbfbc4": "負荷分散",
   "71d313d6073a3f20": "自動 マシン 環境 リソース CPU メモリ 容量 優先 重み 共有 プロジェクト automatic machine",
   "27c0cd860622936f": "プルリクエストの共有",

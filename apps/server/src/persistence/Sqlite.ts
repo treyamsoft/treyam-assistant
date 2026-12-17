@@ -24,7 +24,7 @@ import * as ServerOwnership from "../serverOwnership.ts";
 const WAL_SIZE_LIMIT_BYTES = 128 * 1024 * 1024;
 
 export const SqliteClientLayer = Context.Reference<typeof NodeSqliteClient.layer>(
-  "t3/persistence/Sqlite/SqliteClientLayer",
+  "treyam/persistence/Sqlite/SqliteClientLayer",
   { defaultValue: () => NodeSqliteClient.layer },
 );
 
@@ -33,7 +33,7 @@ export class ServerOwnsDatabaseError extends Schema.TaggedError<ServerOwnsDataba
   { stateDir: Schema.String },
 ) {
   override get message(): string {
-    return `Another TREYAM process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`t3\` that matches the running server, or stop that server, then retry. The database was not changed.`;
+    return `Another TREYAM process, usually a running server, owns ${this.stateDir}, and this CLI would change its database schema. Use the \`treyam\` that matches the running server, or stop that server, then retry. The database was not changed.`;
   }
 }
 

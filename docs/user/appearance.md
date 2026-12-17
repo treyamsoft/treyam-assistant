@@ -54,9 +54,9 @@ Select a published theme in **Settings → Appearance** to track server updates,
 Manage the server default from the CLI:
 
 ```bash
-t3 theme set nightfall   # Set default and switch connected/reconnecting clients once
-t3 theme clear           # Remove the default without changing current client themes
-t3 theme show            # List the default and all published themes
+treyam theme set nightfall   # Set default and switch connected/reconnecting clients once
+treyam theme clear           # Remove the default without changing current client themes
+treyam theme show            # List the default and all published themes
 ```
 
 ### Publish a theme

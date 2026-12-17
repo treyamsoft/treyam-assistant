@@ -250,7 +250,7 @@ export interface HostEndpointBehavior {
   httpDelay: Duration.Input | null;
   /** Reject HTTP requests with a network/DNS error (`TypeError: Failed to fetch`). */
   httpNetworkError: boolean;
-  /** Artificial HTTP error status (e.g. 503) for `/.well-known/t3/environment`. */
+  /** Artificial HTTP error status (e.g. 503) for `/.well-known/treyam/environment`. */
   descriptorStatus: number | null;
   /** Override descriptor returned by this origin (e.g. wrong machine on a LAN IP). */
   descriptorOverride: ExecutionEnvironmentDescriptor | null;
@@ -643,7 +643,7 @@ export const makeFakeHost = Effect.fn("ClientTestkit.makeFakeHost")(function* (
         }
       }
 
-      if (url.pathname === "/.well-known/t3/environment") {
+      if (url.pathname === "/.well-known/treyam/environment") {
         if (behavior.descriptorStatus !== null) {
           return new Response("service unavailable", { status: behavior.descriptorStatus });
         }

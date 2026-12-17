@@ -77,14 +77,14 @@ describe("AcpClientTerminals", () => {
           command: process.execPath,
           args: [
             "-e",
-            "const env = process.env; process.stdout.write([env.TREYAM_ACP_MCP_AUTHORIZATION ?? '', env.t3_Acp_Mcp_Endpoint ?? '', env.TREYAM_THREAD_ID ?? '', env.TREYAM_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'TREYAM_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
+            "const env = process.env; process.stdout.write([env.TREYAM_ACP_MCP_AUTHORIZATION ?? '', env.treyam_Acp_Mcp_Endpoint ?? '', env.TREYAM_THREAD_ID ?? '', env.TREYAM_TEST_INHERITED, ...Object.keys(env).filter((name) => name.toUpperCase() === 'TREYAM_TEST_OVERRIDE').map((name) => name + '=' + env[name])].join('|'))",
           ],
           ...(sessionId === "unknown"
             ? {}
             : {
                 env: [
                   { name: "TREYAM_TEST_OVERRIDE", value: "first" },
-                  { name: "t3_Test_Override", value: "second" },
+                  { name: "treyam_Test_Override", value: "second" },
                   { name: "TREYAM_TEST_OVERRIDE", value: "request" },
                 ],
               }),
@@ -97,7 +97,7 @@ describe("AcpClientTerminals", () => {
       Effect.provideService(HostProcess.Environment, {
         ...process.env,
         TREYAM_ACP_MCP_AUTHORIZATION: "launching-thread-token",
-        t3_Acp_Mcp_Endpoint: "launching-thread-endpoint",
+        treyam_Acp_Mcp_Endpoint: "launching-thread-endpoint",
         TREYAM_THREAD_ID: "launching-thread",
         TREYAM_TEST_INHERITED: "kept",
         TREYAM_TEST_OVERRIDE: "inherited",

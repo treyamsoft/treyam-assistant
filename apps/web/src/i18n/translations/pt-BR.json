@@ -3473,20 +3473,20 @@
   "bc5b3e98befaf0e5": ["O ambiente ", ["environmentId"], " está offline."],
   "a73d2c3ed489108b": ["O ambiente ", ["environmentId"], " está bloqueado."],
   "c1600e511e771dce": ["O ambiente ", ["environmentId"], " não está conectado."],
-  "90164b8a5bf68c9f": [
-    "Não foi possível confirmar que o servidor voltou em t3@",
+  "faf56205063e4fea": [
+    "Could not confirm that the server resumed on treyam@",
     ["version"],
-    ". Reconecte para verificar o resultado da atualização."
+    ". Reconnect to check the update outcome."
   ],
-  "0c081aa150cccda2": [
-    "A atualização t3@",
+  "a8df97d04bf68ab5": [
+    "The treyam@",
     ["version"],
-    " terminou antes de o servidor aceitar a reinicialização."
+    " update ended before the server accepted the restart."
   ],
   "a21dc78925a16ea3": "O app para desktop voltou sem instalar a atualização preparada.",
-  "a39fc2719a7760d6": ["A atualização t3@", ["version"], " foi aplicada."],
-  "94a4108f41bb9fa7": ["A atualização t3@", ["version"], " foi revertida."],
-  "b0e78051d0f50f7d": ["A atualização t3@", ["version"], " falhou."],
+  "abe9d3c7e3588043": ["The treyam@", ["version"], " update committed."],
+  "2c98d032bb212269": ["The treyam@", ["version"], " update rolled-back."],
+  "69bcbaa87428334e": ["The treyam@", ["version"], " update failed."],
   "271334d88b8554f9": "Falha ao atualizar o servidor.",
   "65a0c52354e19a48": [
     "Esta build ",
@@ -7444,21 +7444,21 @@
   "bc8ab792af1d656f": "Execute no seu computador:",
   "0ba14e4e920cfa00": "Ou baixe o app para desktop",
   "0e79b7a6508a6286": "Depois",
-  "363b9991fa23d36b": [
-    "Pule a instalação se você já tem o ",
+  "11e94b81355ac54b": [
+    "Skip the install if you already have ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "treyam"
     },
-    ". Se o",
+    ". If",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "treyam"
     },
-    " não for encontrado após a instalação, adicione ao seu PATH a pasta indicada pelo instalador."
+    " is not found after installing, add the folder the installer names to your PATH."
   ],
   "ba27e7c4e7a7e907": "Não foi possível abrir o arquivo de atalhos de teclado",
   "36c667ef3056f8c7": "Erro desconhecido ao abrir o arquivo.",
@@ -7894,7 +7894,7 @@
   "ec8df24926ead85a": ["Falha ao atualizar ", ["serverLabel"]],
   "29a18fcd5f9d57b0": [["serverLabel"], " atualizado"],
   "4b827101f8a6eebf": ["App para desktop reaberto na versão ", ["version"], "."],
-  "a3bb3a0a88263cca": ["Reconectado em t3@", ["version"], "."],
+  "8a9cf6daed092bff": ["Reconnected on treyam@", ["version"], "."],
   "90d7f42565532a9d": "A API da área de transferência não está disponível ao copiar o comando de atualização.",
   "a44c52a5872e5f6a": "Falha ao copiar o comando de atualização para a área de transferência.",
   "d301890d58e8e79d": "A API da área de transferência não está disponível ao copiar o comando de reinicialização.",
@@ -7907,19 +7907,19 @@
   "4b615738deb70c94": "Atualizar tudo",
   "fcd997c4fbc229c5": "Comando de atualização copiado",
   "8b21f11b7c0996f8": "Comando de reinício copiado",
-  "9aebed060b7e8b35": [
-    "Execute `",
+  "aea9557a7983a49a": [
+    "Run `",
     ["command"],
-    "` em ",
+    "` on ",
     ["serverLabel"],
-    " e reinicie o t3 com as opções de sempre."
+    ", then restart treyam with your usual options."
   ],
-  "966bdcf0e0beaf09": [
-    "Pare o t3 em ",
+  "b2ddcd91ae53f6f8": [
+    "Stop treyam on ",
     ["serverLabel"],
-    " e reinicie com `",
+    ", then relaunch with `",
     ["command"],
-    "` usando o mesmo subcomando e as mesmas opções. Isso não atualiza um comando t3 instalado."
+    "` using the same subcommand and options. This does not update an installed treyam command."
   ],
   "bb3c0629dd10fa7b": "Não foi possível copiar o comando de atualização",
   "02c268883f7df08e": [
@@ -9290,8 +9290,8 @@
   "1b97c33e42a717f1": "O ambiente do rascunho não está disponível para limpar a transcrição.",
   "1db011556ef33d67": "A transcrição original foi adicionada.",
   "6efe47ed9a984825": "Falha ao limpar a transcrição",
-  "148bdf408bc16284": "O comando t3 não está disponível.",
-  "1fd1fd941607f813": "Falha ao carregar o estado do comando t3.",
+  "28f68baaeb3bd38e": "The treyam command is unavailable.",
+  "617826e1958d097b": "Failed to load the treyam command state.",
   "9b0bc9933df21dd0": "O acesso à rede do desktop não está disponível.",
   "cd762e21e23327b2": "Falha ao carregar o estado de exposição do servidor do desktop.",
   "fdc822182cb2f080": "Falha ao carregar os endpoints anunciados do desktop.",
@@ -9428,13 +9428,13 @@
   ],
   "c54cc9c75db9dc58": "Aprove apenas um login que você acabou de iniciar.",
   "e9f4b93c4ec30453": "Código de login",
-  "970b4aa6158cdbe8": [
+  "7c3091942c0f8793": [
     "Get one from Use TREYAM in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "treyam auth pairing create"
     },
     " on this machine."
   ],
@@ -13455,29 +13455,29 @@
     "neste terminal."
   ],
   "9d9b9624c7bd95df": "Outras pastas",
-  "cf0f6af764c149e2": [
-    "Adicionado a ",
+  "6dbaa601fe163f8d": [
+    "Added to ",
     {
       "i": 1,
       "v": "v"
     },
-    ". Abra um novo terminal para usar",
+    ". Open a new terminal to use",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "treyam"
     },
     "."
   ],
-  "aa11fcec9c893353": [
+  "94b43203c9b09dfc": [
     "Use ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "treyam"
     },
-    " em qualquer terminal. Adiciona uma linha a",
+    " from any terminal. Adds one line to",
     " ",
     {
       "i": 2,
@@ -16375,15 +16375,15 @@
       "v": "v"
     }
   ],
-  "e2965944edd98775": "Não foi possível instalar o t3",
-  "53d25c6a8148e181": "Não foi possível remover o t3",
-  "c5e4d388ae5d901d": "Não foi possível adicionar o t3 ao PATH",
-  "d50e6bd6b603a0e2": [
-    "Another t3 at ",
+  "ab2d877ff3790c3b": "Could not install treyam",
+  "045cfb70c2c62b6e": "Could not remove treyam",
+  "1458bd73472cb922": "Could not add treyam to PATH",
+  "468989a4ba159f8e": [
+    "Another treyam at ",
     ["path"],
     " runs first in a new terminal. Remove it to use TREYAM's."
   ],
-  "f1fd2bb132ede539": "Run TREYAM's CLI as `t3` from any terminal.",
+  "718175630474de80": "Run TREYAM's CLI as `treyam` from any terminal.",
   "497204e7b2dfae2d": ["Instalado em ", ["path"], ". Abra um novo terminal para usá-lo."],
   "08a21c563e58a6e1": [
     "Instalado em ",
@@ -16393,13 +16393,13 @@
     ". Abra um novo terminal para usá-lo."
   ],
   "0f4950bf5da43e32": ["Instalado em ", ["path"], ", que ainda não está no seu PATH."],
-  "06d1d1d6663b2bf2": [
-    "Instalado em ",
+  "f6c7ad03414aafb6": [
+    "Installed at ",
     ["path"],
-    ", que ainda não está no seu PATH. Adicione a pasta dele ao PATH para executar `t3`."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `treyam`."
   ],
-  "9fcba6ab75be131d": "Remover",
-  "5a7141d30e272792": "Instalar",
+  "00a2d9a318d4c70e": "Remove",
+  "cb9da35b6e395f5f": "Install",
   "73076e4b1abe7154": "Modelo do OpenRouter",
   "3dd684fce2f7fd48": "Pesquisar modelos de transcrição",
   "d6a83a50104ff552": "Não foi possível salvar esta alteração. Verifique sua conexão e tente novamente.",
@@ -17789,7 +17789,7 @@
     ["target"],
     " com acesso total, então obtém o código de pareamento. Nenhum código para colar."
   ],
-  "d7417ba9f3a49bf5": "Em Compartilhamento e acesso de lá, ou t3 pair",
+  "98fec0b75ee98f96": "From Sharing & access there, or treyam pair",
   "6cb06b0b48367329": ["Vincular também ", ["target"], " de volta a ", ["source"]],
   "0af6c0790a164197": [
     "Os agentes de ",
@@ -18688,7 +18688,7 @@
   "217b8df0fc8e3f8c": "A API da área de transferência não está disponível ao copiar a URL do MCP.",
   "1cd9f4b9279781b9": "Falha ao copiar a URL do MCP para a área de transferência.",
   "874677ba5dd6e121": "URL do MCP copiada",
-  "1c2db511899e1153": ["Adicione-a a um agente, ex.: claude mcp add --transport http t3 ", ["url"]],
+  "de6b4549d345c482": ["Add it to an agent, e.g. claude mcp add --transport http treyam ", ["url"]],
   "2fb402f2177b704f": "Não foi possível copiar a URL do MCP",
   "98bf1d8f67015315": "Não foi possível copiar o ID do trace",
   "5e7f506d8ccf54bb": "Reiniciando",
@@ -21312,7 +21312,7 @@
   "87826b0c9c56666e": "ocultar chamadas de ferramentas comandos edições pesquisas registro de trabalho atividade chat silencioso zen só respostas finais",
   "c5fe746ec731243f": "acessibilidade a11y leitor de tela nvda jaws voiceover orca narrador fala anunciar ler em voz alta mensagens atividade etapas",
   "6a6e92b79568d715": "acessibilidade a11y leitor de tela nvda jaws voiceover orca narrador título da janela título da aba alt tab barra de tarefas status da thread ordem trabalhando aprovação",
-  "88a0f175a2ee5030": "beta compartilhar convidado convite link colega acompanhar t3 connect túnel",
+  "0cb249679efe4ad8": "beta share guest invite link teammate watch treyam connect tunnel",
   "250a9fc4b7e8bbda": "beta workflow execuções duráveis automação etapas agendamento webhook pasta",
   "ad9c3407cab83d7a": "workflow histórico retenção excluir antigas execuções ignoradas webhook history retention skipped runs",
   "ab8f35e31aabf233": "beta compactar compactação contexto janela de contexto resumir pausa codex claude pi opencode",
@@ -21378,7 +21378,7 @@
   "d503b7b5c884e329": "títulos gerados de threads prompt estilo personalizado nomenclatura renomear gerar novamente",
   "4a586e2689f2d497": "sobre verificar atualizações baixar instalar atualizar versão",
   "44d8a71d6a8af6ff": "canal de versões estável latest nightly pré-lançamento",
-  "57e546f4a6e5972e": "Comando t3",
+  "179217767217ee77": "treyam command",
   "53950e7deed2d40e": "cli terminal shell path instalar linha de comando",
   "91b2507cf21becbe": "App móvel",
   "9fd00997254ee3c0": "celular tablet iPhone iPad iOS Android App Store Google Play QR",
@@ -21388,7 +21388,7 @@
   "0c46d104588a93ed": "telemetria analytics dados de uso rastreamento legal desativar",
   "4a235d1b7925d25e": "OTel OTLP telemetria exportar endpoints logs traces métricas Grafana",
   "ed563ada609c0b4a": "logs traces processos histórico de recursos falhas spans cpu memória",
-  "6d39b0ef101b8992": "relatório bug problema t3 equipe enviar feedback agentes ferramentas automático quando eu pedir",
+  "9125bb032077ab6c": "report bug problem treyam team send feedback agents tools automatic when i ask",
   "5201b8c26ff58c79": "atalhos de teclado teclas de atalho comandos bindings json",
   "fd99201d73f2bd1d": "janela captura captura de tela",
   "e3a45cb8f4591ace": "Incluir texto do app",
@@ -21447,18 +21447,18 @@
   "9664d6196205ab00": "expor backend remoto pareamento máquina local interfaces host reiniciar",
   "e40a92cba662a890": "serve magicdns endpoint remoto seguro rede",
   "da569a02e37e8e7a": "windows subsystem linux distro segundo servidor projetos parar backend do windows reiniciar só wsl",
-  "8e35418e7d8df684": "túnel gerenciado nuvem outros dispositivos remoto túneis limite t3 chat",
+  "76b96a99a6f44cd8": "managed tunnel cloud other devices remote tunnels limit treyam chat",
   "cbd886a9eb4918dc": "URL do MCP",
   "7d0153532b939385": "agentes externos chatgpt claude codex hospedado bot oauth servidor endereço copiar",
-  "837fdf5088c8882a": "t3 connect dispositivos aprovar negar confiar revogar código de pareamento segurança conta",
+  "bd15d2a98f79224b": "treyam connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "Reter webhooks enquanto offline",
-  "60669bf712200346": "webhook automações offline fila caixa de correio t3 connect",
+  "451094d774b28555": "webhook automations offline queue mailbox treyam connect",
   "2871d7ead7da3488": "celular notificações push live activities nuvem túnel",
   "918229b38ab2c831": "Túnel de pré-visualização",
   "f3ad6fb1c4a347e5": "localhost loopback encaminhamento de portas abrir neste dispositivo abas navegador transmitir segurança port forwarding",
   "c9830652a255727f": "conexões servidor backend local remoto acesso administrativo permissões escopo links de pareamento código qr clientes autorizados sessões revogar endpoint",
   "7a08bf5ecf7df3eb": "vincular par outra máquina vps agentes trabalham lá transferir código de pareamento",
-  "e20f0878193be8ee": "adicionar parear backend host código ssh config agente túnel salvo t3 connect",
+  "c437f1cdfd3bba37": "add pair backend host code ssh config agent tunnel saved treyam connect",
   "4bfcc5874edbfbc4": "Balanceamento de carga",
   "71d313d6073a3f20": "automático máquina ambiente recursos cpu memória capacidade preferência peso projetos compartilhados",
   "27c0cd860622936f": "Compartilhamento de pull requests",

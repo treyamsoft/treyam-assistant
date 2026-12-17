@@ -94,7 +94,7 @@
 [data-t3-collapsed] > ul > li:nth-child(n + 6):not(:has([aria-current="page"])) {
   display: none;
 }
-.t3-nav-more {
+.treyam-nav-more {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -108,17 +108,17 @@
   cursor: pointer;
 }
 @media (hover: hover) {
-  .t3-nav-more:hover {
+  .treyam-nav-more:hover {
     background: var(--blume-muted);
     color: var(--blume-foreground);
   }
 }
-.t3-nav-more svg {
+.treyam-nav-more svg {
   width: 1rem;
   height: 1rem;
   flex-shrink: 0;
 }
-.t3-nav-more[aria-expanded="true"] svg {
+.treyam-nav-more[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 

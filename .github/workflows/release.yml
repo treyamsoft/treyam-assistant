@@ -391,7 +391,7 @@ jobs:
         with:
           task-cache-read-token: ${{ secrets.TREYAM_TASK_CACHE_READ_TOKEN }}
 
-      # No Electron setup here: `t3` (apps/server) has no Electron dependency
+      # No Electron setup here: `treyam` (apps/server) has no Electron dependency
       # and none of its tests touch the runtime. Only the non-server `test`
       # job, which covers @treyam/desktop, needs the download.
       # Cache the pinned browser and skip apt unless shared libraries are missing.
@@ -583,7 +583,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=t3... --filter=@treyam/web... --filter=@treyam/desktop... --filter=@treyam/scripts...
+          install-args: --filter=treyam... --filter=@treyam/web... --filter=@treyam/desktop... --filter=@treyam/scripts...
         env:
           pnpm_config_cache_dir: ${{ runner.temp }}/pnpm-metadata
 
@@ -619,7 +619,7 @@ jobs:
         if: steps.bundle_build.outputs.script == 'build:desktop'
         run: sudo apt-get update && sudo apt-get install -y libsecret-1-dev pkg-config
 
-      # Runs t3#build (which depends on @treyam/web#build) and the desktop
+      # Runs treyam#build (which depends on @treyam/web#build) and the desktop
       # bundle, so apps/server/dist holds the server bundle plus the web client
       # and apps/desktop/dist-electron the Electron main. build:desktop:bundle
       # skips the Linux browser secret helper, which this artifact does not
@@ -1227,7 +1227,7 @@ jobs:
             const { readNightlyPointer } = require('./.github/scripts/check-nightly-release.cjs');
             await readNightlyPointer({ context, expectedTag: process.env.RELEASE_TAG });
 
-  # The `t3` npm package is a launcher that downloads this version's CLI
+  # The `treyam` npm package is a launcher that downloads this version's CLI
   # archive from the GitHub Release, so it publishes only once that release
   # exists. A preview release stays a draft, whose files are not public, so
   # a preview never publishes the launcher.
@@ -1237,7 +1237,7 @@ jobs:
     if: ${{ !failure() && !cancelled() && needs.preflight.result == 'success' && needs.release.result == 'success' && needs.preflight.outputs.release_channel != 'preview' }}
     runs-on: ubuntu-24.04 # blacksmith-8vcpu-ubuntu-2404
     timeout-minutes: 15
-    # npm's trusted publisher for `t3` names this environment, which admits only
+    # npm's trusted publisher for `treyam` names this environment, which admits only
     # main and v* tags.
     environment: production
     permissions:
@@ -1297,7 +1297,7 @@ jobs:
         run: |
           built="$(tar -xzOf npm-packages/t3.tgz package/package.json | jq -r .version)"
           if [[ "$built" != "$RELEASE_VERSION" ]]; then
-            echo "::error::npm-launcher holds t3@$built, expected t3@$RELEASE_VERSION." >&2
+            echo "::error::npm-launcher holds treyam@$built, expected treyam@$RELEASE_VERSION." >&2
             exit 1
           fi
 
@@ -1307,7 +1307,7 @@ jobs:
         run: |
           # The ./ keeps npm from reading the path as a GitHub owner/repo spec.
           if ! npm publish --access public --tag "$DIST_TAG" --provenance ./npm-packages/t3.tgz; then
-            echo "::error::npm publish failed. Make sure package t3 has a trusted publisher registered for .github/workflows/release.yml (see docs/operations/03_release.md)." >&2
+            echo "::error::npm publish failed. Make sure package treyam has a trusted publisher registered for .github/workflows/release.yml (see docs/operations/03_release.md)." >&2
             exit 1
           fi
 

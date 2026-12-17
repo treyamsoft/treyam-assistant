@@ -76,19 +76,22 @@ const NON_GIT_PROCESS_CONCURRENCY = VCS_PROCESS_CONCURRENCY / 2;
  * Background non-git calls, such as the pull request sync sweep's, get slots of their own and take
  * none from foreground reads or git.
  */
-export const Background = Context.Reference<boolean>("t3/vcs/VcsProcess/Background", {
+export const Background = Context.Reference<boolean>("treyam/vcs/VcsProcess/Background", {
   defaultValue: () => false,
 });
 
 /** Set by background discovery so its Git commands run in their own small lane, not the user's. */
-export const BackgroundGitWork = Context.Reference<boolean>("t3/vcs/BackgroundGitWork", {
+export const BackgroundGitWork = Context.Reference<boolean>("treyam/vcs/BackgroundGitWork", {
   defaultValue: () => false,
 });
 
 /** CheckpointStore admits one preparation at a time and its Git commands run serially. */
-export const CheckpointPreparation = Context.Reference<boolean>("t3/vcs/CheckpointPreparation", {
-  defaultValue: () => false,
-});
+export const CheckpointPreparation = Context.Reference<boolean>(
+  "treyam/vcs/CheckpointPreparation",
+  {
+    defaultValue: () => false,
+  },
+);
 
 /** Shown to users when a Git command fails because another process holds the index lock. */
 export const GIT_INDEX_LOCKED_DETAIL =

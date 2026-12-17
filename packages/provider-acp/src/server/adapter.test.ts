@@ -31,14 +31,14 @@ describe("acpMcpContext", () => {
           fingerprint: "",
         },
       },
-      { command: "/usr/bin/t3", entrypoint: undefined },
+      { command: "/usr/bin/treyam", entrypoint: undefined },
       true,
       undefined,
       undefined,
     );
     const bridged = context.servers.find((server) => server.name === "notes");
     expect(bridged).toMatchObject({
-      command: "/usr/bin/t3",
+      command: "/usr/bin/treyam",
       env: expect.arrayContaining([
         { name: "TREYAM_ACP_MCP_ENDPOINT", value: `${endpoint}/up/notes` },
         { name: "TREYAM_ACP_MCP_AUTHORIZATION", value: "Bearer session" },

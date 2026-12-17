@@ -684,8 +684,8 @@ type BootServiceProblem = typeof BootServiceProblem.Type;
 export function formatBootServiceProblem(
   problem: BootServiceProblem,
   commands: { readonly install: string; readonly restart: string } = {
-    install: "t3 service install",
-    restart: "t3 service restart",
+    install: "treyam service install",
+    restart: "treyam service restart",
   },
 ): string {
   switch (problem) {
@@ -733,7 +733,7 @@ export class BootServiceDowngradeRefusedError extends Schema.TaggedError<BootSer
   },
 ) {
   override get message(): string {
-    return `Refusing to replace t3@${this.installedVersion} with older t3@${this.targetVersion}. Run the command again with --allow-downgrade to continue.`;
+    return `Refusing to replace treyam@${this.installedVersion} with older treyam@${this.targetVersion}. Run the command again with --allow-downgrade to continue.`;
   }
 }
 

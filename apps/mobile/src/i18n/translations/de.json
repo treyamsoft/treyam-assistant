@@ -7947,20 +7947,20 @@
   "bc5b3e98befaf0e5": ["Umgebung ", ["environmentId"], " ist offline."],
   "a73d2c3ed489108b": ["Umgebung ", ["environmentId"], " ist blockiert."],
   "c1600e511e771dce": ["Umgebung ", ["environmentId"], " ist nicht verbunden."],
-  "90164b8a5bf68c9f": [
-    "Es konnte nicht bestätigt werden, dass der Server mit t3@",
+  "faf56205063e4fea": [
+    "Could not confirm that the server resumed on treyam@",
     ["version"],
-    " weiterläuft. Verbinde dich erneut, um das Ergebnis des Updates zu prüfen."
+    ". Reconnect to check the update outcome."
   ],
-  "0c081aa150cccda2": [
-    "Das Update auf t3@",
+  "a8df97d04bf68ab5": [
+    "The treyam@",
     ["version"],
-    " wurde beendet, bevor der Server den Neustart angenommen hat."
+    " update ended before the server accepted the restart."
   ],
   "a21dc78925a16ea3": "Die Desktop-App wurde fortgesetzt, ohne das vorbereitete Update zu installieren.",
-  "a39fc2719a7760d6": ["Das Update auf t3@", ["version"], " wurde übernommen."],
-  "94a4108f41bb9fa7": ["Das Update auf t3@", ["version"], " wurde zurückgerollt."],
-  "b0e78051d0f50f7d": ["Das Update auf t3@", ["version"], " ist fehlgeschlagen."],
+  "abe9d3c7e3588043": ["The treyam@", ["version"], " update committed."],
+  "2c98d032bb212269": ["The treyam@", ["version"], " update rolled-back."],
+  "69bcbaa87428334e": ["The treyam@", ["version"], " update failed."],
   "271334d88b8554f9": "Server-Update fehlgeschlagen.",
   "65a0c52354e19a48": [
     "Dieser ",

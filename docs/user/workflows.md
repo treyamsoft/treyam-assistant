@@ -51,18 +51,18 @@ Without `quiet`, the workflow asks for a missing result as soon as the turn ends
 ## CLI commands
 
 ```sh
-t3 workflow start <name> --input '<json>' --key <key>
-t3 workflow list [--status paused] [--tag <tag>] [--subject <url or id>]
-t3 workflow show <run>
-t3 workflow resume <run>
-t3 workflow cancel <run> [--reason '<why>']
-t3 workflow questions [--kind <kind>]
-t3 workflow signal '{"choice":"yes"}' --run <run> --wait <name>
-t3 workflow signal '<json>' --workflow <name> --channel <channel>
-t3 workflow withdraw --run <run> --wait <name> [--reason '<why>']
-t3 workflow hooks
-t3 workflow store list
-t3 workflow store set <key> '<json>'
+treyam workflow start <name> --input '<json>' --key <key>
+treyam workflow list [--status paused] [--tag <tag>] [--subject <url or id>]
+treyam workflow show <run>
+treyam workflow resume <run>
+treyam workflow cancel <run> [--reason '<why>']
+treyam workflow questions [--kind <kind>]
+treyam workflow signal '{"choice":"yes"}' --run <run> --wait <name>
+treyam workflow signal '<json>' --workflow <name> --channel <channel>
+treyam workflow withdraw --run <run> --wait <name> [--reason '<why>']
+treyam workflow hooks
+treyam workflow store list
+treyam workflow store set <key> '<json>'
 ```
 
 - `--key` deduplicates starts across retries and version bumps.

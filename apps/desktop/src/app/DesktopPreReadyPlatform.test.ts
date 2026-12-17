@@ -119,7 +119,7 @@ describe("DesktopPreReadyPlatform", () => {
               DesktopConfig.layerTest({
                 XDG_DATA_HOME: "/xdg",
                 APPIMAGE: "/Applications/current.AppImage",
-                TREYAM_HOME: " /home/alice/.t3-desktop ",
+                TREYAM_HOME: " /home/alice/.treyam-desktop ",
               }),
             ),
           ),
@@ -128,7 +128,7 @@ describe("DesktopPreReadyPlatform", () => {
         assert.equal(identity.desktopName, "com.treyam.Treyam.desktop");
         assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.treyam.Treyam/open-url %U");
         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
-        assert.include(identity.handler ?? "", "TREYAM_HOME='/home/alice/.t3-desktop'");
+        assert.include(identity.handler ?? "", "TREYAM_HOME='/home/alice/.treyam-desktop'");
         assert.include(identity.desktopEntry ?? "", "Name=TREYAM (Beta)");
         assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/treyam;");
         assert.include(

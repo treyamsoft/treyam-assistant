@@ -401,7 +401,7 @@ const assertDpopProofs = (
 };
 
 const descriptorCount = (fakeHost: FakeHost) =>
-  fakeHost.httpRequests.filter((r) => r.pathname === "/.well-known/t3/environment").length;
+  fakeHost.httpRequests.filter((r) => r.pathname === "/.well-known/treyam/environment").length;
 
 const buildRuntimeAuthInput = Effect.fn("HttpAuthStory.buildRuntimeAuthInput")(function* (
   state: ClientStoryState,

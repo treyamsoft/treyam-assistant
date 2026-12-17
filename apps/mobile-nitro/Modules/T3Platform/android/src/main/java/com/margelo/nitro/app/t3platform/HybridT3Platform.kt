@@ -831,7 +831,7 @@ private object AndroidStartupPrefetch {
         val base = profileById[connId] ?: continue
         val resolved = runCatching {
           val baseWithSlash = if (base.endsWith("/")) base else "$base/"
-          URI(baseWithSlash).resolve(".well-known/t3/environment").toString()
+          URI(baseWithSlash).resolve(".well-known/treyam/environment").toString()
         }.getOrNull() ?: continue
         val norm = normalizeUrl(resolved)
         if (seen.add(norm)) urls.add(resolved)

@@ -18,19 +18,19 @@ import {
 
 describe("normalizeGitRemoteUrl", () => {
   it("canonicalizes equivalent GitHub remotes across protocol variants", () => {
-    expect(normalizeGitRemoteUrl("git@github.com:T3Tools/Treyam.git")).toBe(
+    expect(normalizeGitRemoteUrl("git@github.com:Treyam/Treyam.git")).toBe(
       "github.com/treyam/treyam",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/T3Tools/Treyam.git")).toBe(
+    expect(normalizeGitRemoteUrl("https://github.com/Treyam/Treyam.git")).toBe(
       "github.com/treyam/treyam",
     );
-    expect(normalizeGitRemoteUrl("ssh://git@github.com/T3Tools/Treyam")).toBe(
+    expect(normalizeGitRemoteUrl("ssh://git@github.com/Treyam/Treyam")).toBe(
       "github.com/treyam/treyam",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/T3Tools/Treyam.git?view=compact")).toBe(
+    expect(normalizeGitRemoteUrl("https://github.com/Treyam/Treyam.git?view=compact")).toBe(
       "github.com/treyam/treyam",
     );
-    expect(normalizeGitRemoteUrl("https://github.com/T3Tools/Treyam.git#section")).toBe(
+    expect(normalizeGitRemoteUrl("https://github.com/Treyam/Treyam.git#section")).toBe(
       "github.com/treyam/treyam",
     );
     expect(normalizeGitRemoteUrl("https://code.example.test/team/%C3%84pp.git")).toBe(
@@ -45,10 +45,10 @@ describe("normalizeGitRemoteUrl", () => {
   });
 
   it("preserves nested group paths for providers like GitLab", () => {
-    expect(normalizeGitRemoteUrl("git@gitlab.com:T3Tools/platform/Treyam.git")).toBe(
+    expect(normalizeGitRemoteUrl("git@gitlab.com:Treyam/platform/Treyam.git")).toBe(
       "gitlab.com/treyam/platform/treyam",
     );
-    expect(normalizeGitRemoteUrl("https://gitlab.com/T3Tools/platform/Treyam.git")).toBe(
+    expect(normalizeGitRemoteUrl("https://gitlab.com/Treyam/platform/Treyam.git")).toBe(
       "gitlab.com/treyam/platform/treyam",
     );
   });

@@ -93,8 +93,8 @@ export const tweets = [
   {
     handle: "PavolRusnak",
     content:
-      "Super pleasantly surprised with @t3dotcodes\n\nSpent countless hours trying to get OpenClaw or Hermes Agent working for my use cases to no avail\n\nBut with t3 everything just works as expected and on my first try!",
-    excerpt: "...with t3 everything just works as expected and on my first try!",
+      "Super pleasantly surprised with @t3dotcodes\n\nSpent countless hours trying to get OpenClaw or Hermes Agent working for my use cases to no avail\n\nBut with treyam everything just works as expected and on my first try!",
+    excerpt: "...with treyam everything just works as expected and on my first try!",
     link: "https://x.com/PavolRusnak/status/2114844388136267873",
   },
   {

@@ -15,12 +15,12 @@ Open the command palette (`Cmd/Ctrl+K`) and run **Use TREYAM in another app (MCP
 
 - **Claude Code**:
   ```sh
-  claude mcp add --transport http t3 https://<environment-address>/mcp
+  claude mcp add --transport http treyam https://<environment-address>/mcp
   claude mcp login t3   # add --no-browser on headless hosts
   ```
 - **Codex**:
   ```sh
-  codex mcp add t3 --url https://<environment-address>/mcp
+  codex mcp add treyam --url https://<environment-address>/mcp
   codex mcp login t3    # add --no-browser on headless hosts
   ```
 - **ChatGPT / other OAuth MCP clients**: Add a custom remote MCP server pointing to `https://<environment-address>/mcp` with **OAuth** authentication (no client ID or secret needed).
@@ -46,11 +46,11 @@ Tools that act as a running TREYAM thread (`delegate_task`, `create_threads`, `r
 On the server machine itself, drive threads directly without OAuth:
 
 ```sh
-id=$(t3 thread start . "Find why the tests are slow")
-t3 thread send "$id" "Now fix it" --wait
-t3 thread show "$id"
-t3 thread configure "$id" --provider codex --model gpt-5.5
-t3 thread list
+id=$(treyam thread start . "Find why the tests are slow")
+treyam thread send "$id" "Now fix it" --wait
+treyam thread show "$id"
+treyam thread configure "$id" --provider codex --model gpt-5.5
+treyam thread list
 ```
 
 - Pass `--worktree <base-branch>`, `--title` / `--generate-title`, `--provider <id> --model <slug>`, `--option id=value` (e.g. `reasoningEffort=high` for Codex, `effort=high` for Claude), or `-` to read the prompt from stdin.

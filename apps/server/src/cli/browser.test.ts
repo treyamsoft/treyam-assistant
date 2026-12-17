@@ -143,7 +143,7 @@ it.effect.each([
     written: PreviewBrowserHost.APPARMOR_PROFILE,
     said: "Wrote and loaded",
   },
-])("t3 browser setup as root $label", (input) =>
+])("treyam browser setup as root $label", (input) =>
   Effect.gen(function* () {
     const result = yield* runSetupAsRoot({ profile: input.profile });
     expect(result.loads).toEqual([LOAD]);
@@ -163,7 +163,7 @@ const nowhere = (url: string) => `No browser could open the page. Use this URL: 
 it.effect.each([
   {
     label: "opens a web page in the terminal's thread",
-    env: { TREYAM_THREAD_ID: "thread-1", BROWSER: "/t3/bin/t3-browser" },
+    env: { TREYAM_THREAD_ID: "thread-1", BROWSER: "/treyam/bin/t3-browser" },
     url: OAUTH_URL,
     thread: "app" as const,
     hostFails: false,
@@ -171,7 +171,7 @@ it.effect.each([
   },
   {
     label: "opens on this host when the server says links open there",
-    env: { TREYAM_THREAD_ID: "thread-1", BROWSER: "/t3/bin/t3-browser" },
+    env: { TREYAM_THREAD_ID: "thread-1", BROWSER: "/treyam/bin/t3-browser" },
     url: OAUTH_URL,
     thread: "system" as const,
     hostFails: false,
@@ -179,7 +179,7 @@ it.effect.each([
   },
   {
     label: "opens on this host when TREYAM cannot",
-    env: { TREYAM_THREAD_ID: "thread-1", BROWSER: "/t3/bin/t3-browser", Browser: "x" },
+    env: { TREYAM_THREAD_ID: "thread-1", BROWSER: "/treyam/bin/t3-browser", Browser: "x" },
     url: OAUTH_URL,
     thread: "fails" as const,
     hostFails: false,
@@ -187,7 +187,7 @@ it.effect.each([
   },
   {
     label: "opens on this host outside a thread's terminal",
-    env: { BROWSER: "/t3/bin/t3-browser" },
+    env: { BROWSER: "/treyam/bin/t3-browser" },
     url: OAUTH_URL,
     thread: "app" as const,
     hostFails: false,
@@ -209,7 +209,7 @@ it.effect.each([
     hostFails: true,
     expected: { thread: [OAUTH_URL], host: [OAUTH_URL], printed: [nowhere(OAUTH_URL)] },
   },
-])("t3 browser open $label", (input) =>
+])("treyam browser open $label", (input) =>
   Effect.gen(function* () {
     const thread: Array<string> = [];
     const host: Array<string> = [];

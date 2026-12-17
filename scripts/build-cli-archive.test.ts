@@ -69,7 +69,7 @@ const makeContent = Effect.fn("test.makeContent")(function* () {
   const contentDir = path.join(root, "content");
   yield* fs.makeDirectory(contentDir);
   const executablePath = path.join(contentDir, "treyam");
-  yield* fs.writeFileString(executablePath, "t3");
+  yield* fs.writeFileString(executablePath, "treyam");
   return { root, contentDir, executablePath, submissionFile: path.join(root, "submission") };
 });
 

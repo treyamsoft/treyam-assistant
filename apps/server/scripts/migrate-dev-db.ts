@@ -790,7 +790,9 @@ export const migrateDevDbCommand = Command.make(
     ),
     baseDir: Flag.String("base-dir").pipe(
       Flag.optional,
-      Flag.withDescription("Isolated .treyam directory. Defaults to the current worktree's .t3."),
+      Flag.withDescription(
+        "Isolated .treyam directory. Defaults to the current worktree's .treyam.",
+      ),
     ),
     source: Flag.String("source").pipe(
       Flag.optional,

@@ -83,11 +83,11 @@ const MODE_ARGS = {
     "run",
     "--filter=@treyam/contracts",
     "--filter=@treyam/web",
-    "--filter=t3",
+    "--filter=treyam",
     "--parallel",
     "dev",
   ],
-  "dev:server": ["run", "--filter=t3", "dev"],
+  "dev:server": ["run", "--filter=treyam", "dev"],
   "dev:web": ["run", "--filter=@treyam/web", "dev"],
   "dev:desktop": ["run", "--filter=@treyam/desktop", "--filter=@treyam/web", "dev"],
 } as const satisfies Record<string, ReadonlyArray<string>>;
@@ -97,7 +97,7 @@ const MODE_ARGS = {
 const BUILT_DEV_ARGS = [
   "run",
   "--filter=@treyam/web",
-  "--filter=t3",
+  "--filter=treyam",
   "--parallel",
   "dev:built",
 ] as const;

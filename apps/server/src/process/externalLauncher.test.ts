@@ -671,7 +671,7 @@ it.effect.skipIf(windowsHost)(
         yield* fileSystem.chmod(filePath, 0o755);
       }
 
-      const target = "/home/t3/workspace [draft]/author's ‘$media/clip|draft.mp4";
+      const target = "/home/treyam/workspace [draft]/author's ‘$media/clip|draft.mp4";
       let spawned: ChildProcess.StandardCommand | undefined;
       const result = yield* Effect.gen(function* () {
         const launcher = yield* ExternalLauncher.ExternalLauncher;
@@ -873,7 +873,7 @@ it.effect.each([
       return yield* launcher
         .launchEditor({
           editor: "file-manager",
-          cwd: "C:/Users/t3/my project/a,b.ts",
+          cwd: "C:/Users/treyam/my project/a,b.ts",
           reveal: true,
         })
         .pipe(Effect.exit);
@@ -885,7 +885,7 @@ it.effect.each([
         layerTest({
           platform: "win32",
           env: { PATH: binDir, PATHEXT: ".COM;.EXE;.BAT;.CMD", SYSTEMROOT: "C:\\Windows" },
-          existingPaths: ["C:/Users/t3/my project/a,b.ts"],
+          existingPaths: ["C:/Users/treyam/my project/a,b.ts"],
           onSpawn: (command) => spawned.push(command),
           revealInDesktopApp: (path) => {
             desktopReveals.push(path);

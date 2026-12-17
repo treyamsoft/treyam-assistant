@@ -60,7 +60,7 @@ export class OlderBootServiceError extends Schema.TaggedError<OlderBootServiceEr
   override readonly [Runtime.errorExitCode] = SERVER_EXIT_CODE_STATE_DIR_OWNED;
 
   override get message(): string {
-    return `A TREYAM background service set up for ${this.baseDir} may still run a release without the ownership lock. On that machine, try \`treyam update\` and let it restart (or run \`treyam service restart\` if the update is already installed). If the older launcher cannot update, run \`treyam service uninstall\`, then reinstall with \`treyam service install\` from a current CLI. You can also leave the service uninstalled. Pass \`--base-dir ${this.baseDir}\` to each command, and use \`npx treyam@latest\` if \`t3\` is not installed or is outdated. Then retry. No server was stopped.`;
+    return `A TREYAM background service set up for ${this.baseDir} may still run a release without the ownership lock. On that machine, try \`treyam update\` and let it restart (or run \`treyam service restart\` if the update is already installed). If the older launcher cannot update, run \`treyam service uninstall\`, then reinstall with \`treyam service install\` from a current CLI. You can also leave the service uninstalled. Pass \`--base-dir ${this.baseDir}\` to each command, and use \`npx treyam@latest\` if \`treyam\` is not installed or is outdated. Then retry. No server was stopped.`;
   }
 }
 

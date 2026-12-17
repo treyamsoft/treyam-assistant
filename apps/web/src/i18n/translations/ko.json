@@ -3106,20 +3106,20 @@
   "bc5b3e98befaf0e5": ["환경 ", ["environmentId"], "이(가) 오프라인입니다."],
   "a73d2c3ed489108b": ["환경 ", ["environmentId"], "이(가) 차단되었습니다."],
   "c1600e511e771dce": ["환경 ", ["environmentId"], "이(가) 연결되어 있지 않습니다."],
-  "90164b8a5bf68c9f": [
-    "서버가 t3@",
+  "faf56205063e4fea": [
+    "Could not confirm that the server resumed on treyam@",
     ["version"],
-    "(으)로 다시 시작되었는지 확인할 수 없습니다. 업데이트 결과를 확인하려면 다시 연결하세요."
+    ". Reconnect to check the update outcome."
   ],
-  "0c081aa150cccda2": [
-    "서버가 다시 시작을 수락하기 전에 t3@",
+  "a8df97d04bf68ab5": [
+    "The treyam@",
     ["version"],
-    " 업데이트가 종료되었습니다."
+    " update ended before the server accepted the restart."
   ],
   "a21dc78925a16ea3": "준비된 업데이트를 설치하지 않고 데스크톱 앱이 다시 시작되었습니다.",
-  "a39fc2719a7760d6": ["t3@", ["version"], " 업데이트가 적용되었습니다."],
-  "94a4108f41bb9fa7": ["t3@", ["version"], " 업데이트가 롤백되었습니다."],
-  "b0e78051d0f50f7d": ["t3@", ["version"], " 업데이트에 실패했습니다."],
+  "abe9d3c7e3588043": ["The treyam@", ["version"], " update committed."],
+  "2c98d032bb212269": ["The treyam@", ["version"], " update rolled-back."],
+  "69bcbaa87428334e": ["The treyam@", ["version"], " update failed."],
   "271334d88b8554f9": "서버 업데이트에 실패했습니다.",
   "65a0c52354e19a48": [
     "이 ",
@@ -6993,21 +6993,21 @@
   "bc8ab792af1d656f": "컴퓨터에서 실행:",
   "0ba14e4e920cfa00": "또는 데스크톱 앱 다운로드",
   "0e79b7a6508a6286": "그다음",
-  "363b9991fa23d36b": [
-    "이미 ",
+  "11e94b81355ac54b": [
+    "Skip the install if you already have ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "treyam"
     },
-    "이(가) 있다면 설치를 건너뛰세요. 설치 후",
+    ". If",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "treyam"
     },
-    "을(를) 찾을 수 없으면 설치 프로그램이 알려 주는 폴더를 PATH에 추가하세요."
+    " is not found after installing, add the folder the installer names to your PATH."
   ],
   "ba27e7c4e7a7e907": "단축키 파일을 열 수 없습니다",
   "36c667ef3056f8c7": "파일을 여는 중 알 수 없는 오류가 발생했습니다.",
@@ -7426,7 +7426,7 @@
   "ec8df24926ead85a": [["serverLabel"], " 업데이트 실패"],
   "29a18fcd5f9d57b0": [["serverLabel"], " 업데이트됨"],
   "4b827101f8a6eebf": ["데스크톱 앱이 ", ["version"], "(으)로 다시 실행되었습니다."],
-  "a3bb3a0a88263cca": ["t3@", ["version"], "에 다시 연결되었습니다."],
+  "8a9cf6daed092bff": ["Reconnected on treyam@", ["version"], "."],
   "90d7f42565532a9d": "업데이트 명령을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "a44c52a5872e5f6a": "업데이트 명령을 클립보드에 복사하지 못했습니다.",
   "d301890d58e8e79d": "다시 실행 명령을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
@@ -7439,17 +7439,19 @@
   "4b615738deb70c94": "모두 업데이트",
   "fcd997c4fbc229c5": "업데이트 명령 복사됨",
   "8b21f11b7c0996f8": "다시 실행 명령 복사됨",
-  "9aebed060b7e8b35": [
-    ["serverLabel"],
-    "에서 `",
+  "aea9557a7983a49a": [
+    "Run `",
     ["command"],
-    "`을(를) 실행한 다음 평소 옵션으로 t3를 다시 시작하세요."
+    "` on ",
+    ["serverLabel"],
+    ", then restart treyam with your usual options."
   ],
-  "966bdcf0e0beaf09": [
+  "b2ddcd91ae53f6f8": [
+    "Stop treyam on ",
     ["serverLabel"],
-    "에서 t3를 중지한 다음 같은 하위 명령과 옵션으로 `",
+    ", then relaunch with `",
     ["command"],
-    "`을(를) 사용해 다시 실행하세요. 설치된 t3 명령은 업데이트되지 않습니다."
+    "` using the same subcommand and options. This does not update an installed treyam command."
   ],
   "bb3c0629dd10fa7b": "업데이트 명령을 복사할 수 없습니다",
   "02c268883f7df08e": [
@@ -8670,8 +8672,8 @@
   "1b97c33e42a717f1": "초안의 환경을 사용할 수 없어 받아쓴 내용을 정리할 수 없습니다.",
   "1db011556ef33d67": "원본 받아쓰기 내용이 추가되었습니다.",
   "6efe47ed9a984825": "받아쓴 내용 정리 실패",
-  "148bdf408bc16284": "t3 명령을 사용할 수 없습니다.",
-  "1fd1fd941607f813": "t3 명령 상태를 불러오지 못했습니다.",
+  "28f68baaeb3bd38e": "The treyam command is unavailable.",
+  "617826e1958d097b": "Failed to load the treyam command state.",
   "9b0bc9933df21dd0": "데스크톱 네트워크 액세스를 사용할 수 없습니다.",
   "cd762e21e23327b2": "데스크톱 서버 노출 상태를 불러오지 못했습니다.",
   "fdc822182cb2f080": "알려진 데스크톱 엔드포인트를 불러오지 못했습니다.",
@@ -8804,13 +8806,13 @@
   ],
   "c54cc9c75db9dc58": "방금 시작한 로그인만 승인하세요.",
   "e9f4b93c4ec30453": "로그인 코드",
-  "970b4aa6158cdbe8": [
+  "7c3091942c0f8793": [
     "Get one from Use TREYAM in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3 auth pairing create"
+      "c": "treyam auth pairing create"
     },
     " on this machine."
   ],
@@ -12703,34 +12705,35 @@
     "을(를) 실행하세요."
   ],
   "9d9b9624c7bd95df": "기타 폴더",
-  "cf0f6af764c149e2": [
+  "6dbaa601fe163f8d": [
+    "Added to ",
     {
       "i": 1,
       "v": "v"
     },
-    "에 추가했습니다.",
+    ". Open a new terminal to use",
     " ",
     {
       "t": "code",
       "i": 2,
-      "c": "t3"
+      "c": "treyam"
     },
-    "을(를) 사용하려면 새 터미널을 여세요."
+    "."
   ],
-  "aa11fcec9c893353": [
-    "어느 터미널에서나 ",
+  "94b43203c9b09dfc": [
+    "Use ",
     {
       "t": "code",
       "i": 1,
-      "c": "t3"
+      "c": "treyam"
     },
-    "을(를) 사용합니다.",
+    " from any terminal. Adds one line to",
     " ",
     {
       "i": 2,
       "v": "v"
     },
-    "에 한 줄을 추가합니다."
+    "."
   ],
   "f5d986fad54b4670": "PATH에 추가",
   "7f5a37821edc1814": "허용됨",
@@ -15450,15 +15453,15 @@
     },
     ")"
   ],
-  "e2965944edd98775": "t3를 설치할 수 없습니다",
-  "53d25c6a8148e181": "t3를 제거할 수 없습니다",
-  "c5e4d388ae5d901d": "t3를 PATH에 추가할 수 없습니다",
-  "d50e6bd6b603a0e2": [
-    "Another t3 at ",
+  "ab2d877ff3790c3b": "Could not install treyam",
+  "045cfb70c2c62b6e": "Could not remove treyam",
+  "1458bd73472cb922": "Could not add treyam to PATH",
+  "468989a4ba159f8e": [
+    "Another treyam at ",
     ["path"],
     " runs first in a new terminal. Remove it to use TREYAM's."
   ],
-  "f1fd2bb132ede539": "Run TREYAM's CLI as `t3` from any terminal.",
+  "718175630474de80": "Run TREYAM's CLI as `treyam` from any terminal.",
   "497204e7b2dfae2d": [["path"], "에 설치되었습니다. 사용하려면 새 터미널을 여세요."],
   "08a21c563e58a6e1": [
     ["path"],
@@ -15467,12 +15470,13 @@
     "에서 PATH에 추가되었습니다. 사용하려면 새 터미널을 여세요."
   ],
   "0f4950bf5da43e32": [["path"], "에 설치되었지만 아직 PATH에 없습니다."],
-  "06d1d1d6663b2bf2": [
+  "f6c7ad03414aafb6": [
+    "Installed at ",
     ["path"],
-    "에 설치되었지만 아직 PATH에 없습니다. `t3`를 실행하려면 해당 폴더를 PATH에 추가하세요."
+    ", which is not on your PATH yet. Add its folder to your PATH to run `treyam`."
   ],
-  "9fcba6ab75be131d": "제거",
-  "5a7141d30e272792": "설치",
+  "00a2d9a318d4c70e": "Remove",
+  "cb9da35b6e395f5f": "Install",
   "73076e4b1abe7154": "OpenRouter 모델",
   "3dd684fce2f7fd48": "받아쓰기 모델 검색",
   "d6a83a50104ff552": "이 변경 사항을 저장할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
@@ -16827,7 +16831,7 @@
     ["target"],
     "에 전체 액세스로 연결되어 있어 페어링 코드를 가져옵니다. 붙여 넣을 코드가 없습니다."
   ],
-  "d7417ba9f3a49bf5": "그곳의 공유 및 액세스 또는 t3 pair에서",
+  "98fec0b75ee98f96": "From Sharing & access there, or treyam pair",
   "6cb06b0b48367329": [["target"], "에서 ", ["source"], "(으)로도 반대 방향 연결"],
   "0af6c0790a164197": [
     "그러면 ",
@@ -17692,7 +17696,7 @@
   "217b8df0fc8e3f8c": "MCP URL을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "1cd9f4b9279781b9": "MCP URL을 클립보드에 복사하지 못했습니다.",
   "874677ba5dd6e121": "MCP URL을 복사했습니다",
-  "1c2db511899e1153": ["에이전트에 추가하세요. 예: claude mcp add --transport http t3 ", ["url"]],
+  "de6b4549d345c482": ["Add it to an agent, e.g. claude mcp add --transport http treyam ", ["url"]],
   "2fb402f2177b704f": "MCP URL을 복사할 수 없습니다",
   "98bf1d8f67015315": "추적 ID를 복사할 수 없습니다",
   "5e7f506d8ccf54bb": "다시 시작 중",
@@ -20269,7 +20273,7 @@
   "87826b0c9c56666e": "숨기기 도구 호출 명령 편집 검색 작업 로그 활동 조용한 채팅 젠 최종 답변만",
   "c5fe746ec731243f": "접근성 a11y 화면 낭독기 nvda jaws voiceover orca 내레이터 음성 알림 소리 내어 읽기 메시지 활동 단계",
   "6a6e92b79568d715": "접근성 a11y 화면 낭독기 nvda jaws voiceover orca 내레이터 창 제목 탭 제목 alt tab 작업 표시줄 스레드 상태 순서 작업 중 승인",
-  "88a0f175a2ee5030": "베타 공유 게스트 초대 링크 팀원 지켜보기 TREYAM Connect 터널",
+  "0cb249679efe4ad8": "beta share guest invite link teammate watch treyam connect tunnel",
   "250a9fc4b7e8bbda": "베타 워크플로 workflow 지속 실행 자동화 단계 일정 webhook 폴더",
   "ad9c3407cab83d7a": "워크플로 기록 보관 삭제 오래된 건너뛴 실행 webhook workflow history retention skipped runs",
   "ab8f35e31aabf233": "베타 압축 컨텍스트 컨텍스트 창 요약 멈춤 Codex Claude Pi OpenCode",
@@ -20335,7 +20339,7 @@
   "d503b7b5c884e329": "생성된 스레드 제목 프롬프트 사용자 지정 스타일 이름 지정 이름 바꾸기 다시 생성",
   "4a586e2689f2d497": "정보 업데이트 확인 다운로드 설치 업그레이드 릴리스",
   "44d8a71d6a8af6ff": "릴리스 채널 안정 latest nightly 사전 릴리스",
-  "57e546f4a6e5972e": "t3 명령",
+  "179217767217ee77": "treyam command",
   "53950e7deed2d40e": "CLI 터미널 셸 경로 설치 명령줄",
   "91b2507cf21becbe": "모바일 앱",
   "9fd00997254ee3c0": "휴대폰 태블릿 iPhone iPad iOS Android App Store Google Play QR",
@@ -20345,7 +20349,7 @@
   "0c46d104588a93ed": "원격 분석 분석 사용 데이터 추적 법적 옵트아웃",
   "4a235d1b7925d25e": "OTel OTLP 원격 분석 내보내기 엔드포인트 로그 추적 메트릭 Grafana",
   "ed563ada609c0b4a": "로그 추적 프로세스 리소스 기록 실패 스팬 cpu 메모리",
-  "6d39b0ef101b8992": "보고 버그 문제 t3 팀 보내기 피드백 에이전트 도구 자동 내가 요청할 때",
+  "9125bb032077ab6c": "report bug problem treyam team send feedback agents tools automatic when i ask",
   "5201b8c26ff58c79": "키보드 단축키 핫키 명령 바인딩 json",
   "fd99201d73f2bd1d": "창 캡처 스크린샷",
   "e3a45cb8f4591ace": "앱 텍스트 포함",
@@ -20404,18 +20408,18 @@
   "9664d6196205ab00": "노출 백엔드 원격 페어링 로컬 머신 인터페이스 호스트 다시 시작",
   "e40a92cba662a890": "serve magicdns 엔드포인트 원격 보안 네트워크",
   "da569a02e37e8e7a": "windows subsystem linux 배포판 두 번째 서버 프로젝트 중지 windows 백엔드 다시 시작 wsl 전용",
-  "8e35418e7d8df684": "관리형 터널 클라우드 다른 기기 원격 터널 한도 T3 Chat",
+  "76b96a99a6f44cd8": "managed tunnel cloud other devices remote tunnels limit treyam chat",
   "cbd886a9eb4918dc": "MCP URL",
   "7d0153532b939385": "외부 에이전트 chatgpt claude codex 호스팅 봇 oauth 서버 주소 복사",
-  "837fdf5088c8882a": "TREYAM Connect 기기 승인 거부 신뢰 취소 페어링 코드 보안 계정",
+  "bd15d2a98f79224b": "treyam connect devices approve deny trust revoke pairing code security account",
   "8ff171e5aaff7018": "오프라인 동안 웹후크 보관",
-  "60669bf712200346": "웹후크 자동화 오프라인 대기열 메일함 TREYAM Connect",
+  "451094d774b28555": "webhook automations offline queue mailbox treyam connect",
   "2871d7ead7da3488": "모바일 푸시 알림 실시간 현황 클라우드 터널",
   "918229b38ab2c831": "미리보기 터널",
   "f3ad6fb1c4a347e5": "localhost 루프백 포트 포워딩 이 기기에서 열기 브라우저 탭 스트리밍 보안 port forwarding",
   "c9830652a255727f": "연결 서버 백엔드 로컬 원격 액세스 관리 권한 범위 페어링 링크 QR 코드 인증된 클라이언트 세션 취소 엔드포인트",
   "7a08bf5ecf7df3eb": "다른 머신 연결 피어 vps 에이전트 원격 작업 넘기기 페어링 코드",
-  "e20f0878193be8ee": "추가 페어링 백엔드 호스트 코드 ssh 구성 에이전트 터널 저장됨 TREYAM Connect",
+  "c437f1cdfd3bba37": "add pair backend host code ssh config agent tunnel saved treyam connect",
   "4bfcc5874edbfbc4": "부하 분산",
   "71d313d6073a3f20": "자동 머신 환경 리소스 cpu 메모리 용량 선호도 가중치 공유 프로젝트",
   "27c0cd860622936f": "풀 리퀘스트 공유",

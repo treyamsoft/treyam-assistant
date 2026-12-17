@@ -69,7 +69,7 @@ it("reads file chips as they show, and bare addresses as a person would say them
       true,
     ),
   ).toBe(
-    "treyam pull request 35910, treyam commit 7ff4ccb, index.css in treyam, proj merge request 7, treyam.in/docs, example.com, labeled, [::1]/settings, example.com.",
+    "treyam-assistant pull request 35910, treyam-assistant commit 7ff4ccb, index.css in treyam-assistant, proj merge request 7, treyam.in/docs, example.com, labeled, [::1]/settings, example.com.",
   );
   const reply = "下载 https://example.com/api/v2。不要安装旧版。";
   expect(readAloudText(reply, true)).toBe(

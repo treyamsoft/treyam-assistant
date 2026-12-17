@@ -503,11 +503,11 @@ if [ -n "$TREYAM_NODE_SCRIPT_PATH" ]; then
 fi
 TREYAM_ARCHIVE_VERSION=@@TREYAM_ARCHIVE_VERSION@@
 if [ -z "$TREYAM_ARCHIVE_VERSION" ]; then
-  printf 'No t3 release version was provided for the remote runtime.\\n' >&2
+  printf 'No treyam release version was provided for the remote runtime.\\n' >&2
   exit 1
 fi
-TREYAM_SYSTEM_EXECUTABLE="$(command -v t3 2>/dev/null || true)"
-if [ -n "$TREYAM_SYSTEM_EXECUTABLE" ] && TREYAM_SYSTEM_VERSION="$("$TREYAM_SYSTEM_EXECUTABLE" --version 2>/dev/null)" && [ "$TREYAM_SYSTEM_VERSION" = "t3 v$TREYAM_ARCHIVE_VERSION" ]; then
+TREYAM_SYSTEM_EXECUTABLE="$(command -v treyam 2>/dev/null || true)"
+if [ -n "$TREYAM_SYSTEM_EXECUTABLE" ] && TREYAM_SYSTEM_VERSION="$("$TREYAM_SYSTEM_EXECUTABLE" --version 2>/dev/null)" && [ "$TREYAM_SYSTEM_VERSION" = "treyam v$TREYAM_ARCHIVE_VERSION" ]; then
   # A matching host-provided runtime supports platforms such as musl Linux,
   # where the portable release archive cannot run.
   exec "$TREYAM_SYSTEM_EXECUTABLE" "$@"
@@ -518,7 +518,7 @@ TREYAM_RELEASE_BASE_URL=@@TREYAM_RELEASE_BASE_URL@@
 TREYAM_RELEASE_BASE_URL_SHOWN=@@TREYAM_RELEASE_BASE_URL_SHOWN@@
 TREYAM_RUNTIME_DIR="$HOME/.treyam/runtime/versions/$TREYAM_ARCHIVE_VERSION"
 t3_runtime_ready() {
-  [ -x "$TREYAM_RUNTIME_DIR/t3" ] && [ "$(cat "$TREYAM_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$TREYAM_ARCHIVE_VERSION" ]
+  [ -x "$TREYAM_RUNTIME_DIR/treyam" ] && [ "$(cat "$TREYAM_RUNTIME_DIR/.install-complete" 2>/dev/null)" = "$TREYAM_ARCHIVE_VERSION" ]
 }
 if ! t3_runtime_ready; then
   mkdir -p "$HOME/.treyam/runtime/versions"
@@ -543,7 +543,7 @@ if ! t3_runtime_ready; then
       fi
     fi
     if [ "$TREYAM_LOCK_WAITED" -ge @@TREYAM_ARCHIVE_LOCK_WAIT_SECONDS@@ ]; then
-      printf 'Another t3 %s installation has held %s for too long.\\n' "$TREYAM_ARCHIVE_VERSION" "$TREYAM_LOCK" >&2
+      printf 'Another treyam %s installation has held %s for too long.\\n' "$TREYAM_ARCHIVE_VERSION" "$TREYAM_LOCK" >&2
       exit 1
     fi
     sleep 1
@@ -557,7 +557,7 @@ if ! t3_runtime_ready; then
     "Darwin arm64") TREYAM_PLATFORM_KEY="darwin-arm64" ;;
     "Linux arm64" | "Linux aarch64") TREYAM_PLATFORM_KEY="linux-arm64" ;;
     "Linux x86_64" | "Linux amd64") TREYAM_PLATFORM_KEY="linux-x64" ;;
-    *) printf 'Remote host %s has no t3 release archive.\\n' "$(uname -s) $(uname -m)" >&2; exit 1 ;;
+    *) printf 'Remote host %s has no treyam release archive.\\n' "$(uname -s) $(uname -m)" >&2; exit 1 ;;
   esac
   TREYAM_ARCHIVE="t3-$TREYAM_ARCHIVE_VERSION-$TREYAM_PLATFORM_KEY.tar.gz"
   if ! command -v tar >/dev/null 2>&1; then
@@ -571,7 +571,7 @@ if ! t3_runtime_ready; then
     elif command -v wget >/dev/null 2>&1; then wget -q --timeout=30 --tries=1 "$1" -O "$2"
     else printf 'Remote host needs curl or wget to download %s.\\n' "$TREYAM_ARCHIVE" >&2; exit 1
     fi || {
-      printf 'Could not download t3 %s from %s. If this host cannot reach it, install t3 %s on it with https://treyam.in/install.sh (TREYAM_VERSION=%s; TREYAM_RELEASE_BASE_URL selects a mirror).\\n' "$TREYAM_ARCHIVE_VERSION" "$TREYAM_RELEASE_BASE_URL_SHOWN" "$TREYAM_ARCHIVE_VERSION" "$TREYAM_ARCHIVE_VERSION" >&2
+      printf 'Could not download treyam %s from %s. If this host cannot reach it, install treyam %s on it with https://treyam.in/install.sh (TREYAM_VERSION=%s; TREYAM_RELEASE_BASE_URL selects a mirror).\\n' "$TREYAM_ARCHIVE_VERSION" "$TREYAM_RELEASE_BASE_URL_SHOWN" "$TREYAM_ARCHIVE_VERSION" "$TREYAM_ARCHIVE_VERSION" >&2
       exit 1
     }
   }
@@ -596,8 +596,8 @@ if ! t3_runtime_ready; then
   rm -f "$TREYAM_STAGING/$TREYAM_ARCHIVE" "$TREYAM_STAGING/SHA256SUMS"
   # Prove the binary runs here (libc, arch) before marking it ready, or every
   # later launch would exec a broken install instead of retrying.
-  if ! "$TREYAM_STAGING/t3" --version >/dev/null 2>&1; then
-    printf 'The t3 %s executable does not run on this host.\\n' "$TREYAM_ARCHIVE_VERSION" >&2; exit 1
+  if ! "$TREYAM_STAGING/treyam" --version >/dev/null 2>&1; then
+    printf 'The treyam %s executable does not run on this host.\\n' "$TREYAM_ARCHIVE_VERSION" >&2; exit 1
   fi
   printf '%s\\n' "$TREYAM_ARCHIVE_VERSION" > "$TREYAM_STAGING/.install-complete"
   rm -rf "$TREYAM_RUNTIME_DIR"
@@ -607,7 +607,7 @@ if [ -n "\${TREYAM_LOCK:-}" ]; then
   rm -rf "$TREYAM_LOCK"
   trap - EXIT
 fi
-exec "$TREYAM_RUNTIME_DIR/t3" "$@"
+exec "$TREYAM_RUNTIME_DIR/treyam" "$@"
 `;
 
 // kill -0 also passes for a zombie, a thread ID, and for root any account's process, so a PID
@@ -1264,7 +1264,7 @@ export class SshInvalidArchiveVersionError extends Schema.TaggedError<SshInvalid
   { archiveVersion: Schema.String },
 ) {
   override get message(): string {
-    return `'${this.archiveVersion}' is not an exact t3 version and cannot name a runtime directory.`;
+    return `'${this.archiveVersion}' is not an exact treyam version and cannot name a runtime directory.`;
   }
 }
 
@@ -1279,7 +1279,7 @@ export class SshMissingRunnerError extends Schema.TaggedError<SshMissingRunnerEr
   {},
 ) {
   override get message(): string {
-    return "A remote t3 runner needs an archive version or a node script path.";
+    return "A remote treyam runner needs an archive version or a node script path.";
   }
 }
 

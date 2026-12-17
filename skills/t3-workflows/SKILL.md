@@ -372,18 +372,18 @@ Start any workflow manually with `treyam workflow start <name> --input '<json>' 
 If an edited file fails to load, its last good version keeps running and the server logs `A workflow definitions file was not loaded` with the reason. A change that defines the same `(name, version)` twice or removes a version with unfinished runs is rejected. The Workflows page shows these errors, and its Definitions view validates files on save.
 
 ```sh
-t3 workflow start <name> --input '<json>' --key <key>
-t3 workflow list [--status paused] [--tag <tag>] [--subject <url or id>]
-t3 workflow show <run> [--json]
-t3 workflow resume <run>
-t3 workflow cancel <run> [--reason '<why>']
-t3 workflow questions [--kind <kind>]
-t3 workflow signal '{"choice":"upgrade"}' --run <run> --wait approve-upgrade
-t3 workflow signal '<json>' --workflow <name> --channel <channel>
-t3 workflow hooks
-t3 workflow store list [prefix]
-t3 workflow store set <key> '<json>'
-t3 workflow store delete <key>
+treyam workflow start <name> --input '<json>' --key <key>
+treyam workflow list [--status paused] [--tag <tag>] [--subject <url or id>]
+treyam workflow show <run> [--json]
+treyam workflow resume <run>
+treyam workflow cancel <run> [--reason '<why>']
+treyam workflow questions [--kind <kind>]
+treyam workflow signal '{"choice":"upgrade"}' --run <run> --wait approve-upgrade
+treyam workflow signal '<json>' --workflow <name> --channel <channel>
+treyam workflow hooks
+treyam workflow store list [prefix]
+treyam workflow store set <key> '<json>'
+treyam workflow store delete <key>
 ```
 
 - **Run states:** `running`, `waiting` (agent, signal, question, PR wait, or sleep), `paused` (step failed), `completed`, `stopped`, `skipped`, `cancelled`.

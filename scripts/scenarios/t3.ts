@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-// `test` for web scenarios: e2e's web test plus `t3`, which seeds state and opens the signed-in
+// `test` for web scenarios: e2e's web test plus `treyam`, which seeds state and opens the signed-in
 // app. `t3-mobile.ts` is the same for the iOS app.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -308,7 +308,7 @@ const signIn = Effect.fn("scenario.signIn")(function* (baseUrl: string) {
 
 /** The id every thread link starts with, asked of the server the app talks to. */
 export const environmentId = (baseUrl: string) =>
-  HttpClient.get(`${baseUrl}/.well-known/t3/environment`).pipe(
+  HttpClient.get(`${baseUrl}/.well-known/treyam/environment`).pipe(
     Effect.flatMap(HttpClientResponse.filterStatusOk),
     Effect.flatMap(
       HttpClientResponse.schemaBodyJson(Schema.Struct({ environmentId: Schema.String })),

@@ -25,8 +25,8 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   expect(reason).toMatch(new RegExp(`\\b${launcherProtocol}\\b`));
   expect(reason).toMatch(new RegExp(`\\b${SERVICE_LAUNCHER_PROTOCOL}\\b`));
   expect(reason).toContain("curl -fsSL https://treyam.in/install.sh | TREYAM_VERSION=9.8.7 sh");
-  expect(reason).toContain("~/.local/bin/t3 service install");
-  expect(reason).toContain("t3 --version");
+  expect(reason).toContain("~/.local/bin/treyam service install");
+  expect(reason).toContain("treyam --version");
   expect(reason).toContain("which -a t3");
 });
 

@@ -1401,7 +1401,7 @@ describe("extractMcpToolCallIdentity", () => {
     const render = { server: "t3-code", tool: "html_render" };
     const rows: ReadonlyArray<readonly [string, unknown]> = [
       [
-        '/usr/bin/node /srv/t3/bin.ts acp-mcp-call delegate_task {"task":"x"}',
+        '/usr/bin/node /srv/treyam/bin.ts acp-mcp-call delegate_task {"task":"x"}',
         { server: "t3-code", tool: "delegate_task", input: { task: "x" } },
       ],
       [`${call} html_render - <<'EOF'\n{"path":"/tmp/p.html"}\nEOF`, { ...render, input: page }],

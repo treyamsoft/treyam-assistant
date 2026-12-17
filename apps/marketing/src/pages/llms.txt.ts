@@ -9,7 +9,7 @@ export const GET: APIRoute = () => {
 
 > ${SITE_TAGLINE}. TREYAM is free, MIT-licensed, and built by TREYAM It runs Claude Code, Codex, Grok Build, Muse Code, OpenCode, Antigravity, and other coding agents from one desktop, web, and mobile app.
 
-The only official websites are https://treyam.in and the web app at https://app.treyam.in. Official builds come from ${absoluteUrl("/download")}, ${GITHUB_REPOSITORY_URL}/releases, the \`t3\` package on npm (\`npx treyam@latest\`), the iOS App Store, and Google Play. Any other website that offers a TREYAM download is not affiliated with TREYAM
+The only official websites are https://treyam.in and the web app at https://app.treyam.in. Official builds come from ${absoluteUrl("/download")}, ${GITHUB_REPOSITORY_URL}/releases, the \`treyam\` package on npm (\`npx treyam@latest\`), the iOS App Store, and Google Play. Any other website that offers a TREYAM download is not affiliated with TREYAM
 
 ## Official links
 

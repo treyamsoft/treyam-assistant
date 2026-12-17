@@ -43,7 +43,7 @@ TREYAM is an open-source control plane for coding agents. It gives the coding ag
 
 ### Getting started
 
-- [Install TREYAM](./install.md) — Desktop app, `t3` CLI, mobile app, WSL, and provider setup.
+- [Install TREYAM](./install.md) — Desktop app, `treyam` CLI, mobile app, WSL, and provider setup.
 - [Welcome page](./welcome-page.md) — First-run setup and importing existing Claude, Codex, and Pi sessions.
 - [FAQ](./faq.md) — Common questions on pricing, subscriptions, privacy, limits, and troubleshooting.
 - [Threads from older TREYAM versions](./thread-migration.md) — V1 → V2 database migration and recovery backups.
@@ -116,7 +116,7 @@ TREYAM is an open-source control plane for coding agents. It gives the coding ag
 - [Updating TREYAM](./updating.md) — Updating desktop, servers, providers, Stable/Nightly tracks, and restart continuation.
 - [Usage and limits](./usage.md) — Token/cost tracking, custom model pricing, pooled subscription quotas, CLIProxyAPI hubs, and HTTP quota sources.
 - [Maintenance, power, and diagnostics](./diagnostics.md) — Background activity profiles, keep awake, Diagnostics UI, and `treyam trace`.
-- [CLI reference (`t3`)](./cli.md) — Complete overview of `t3` subcommands.
+- [CLI reference (`treyam`)](./cli.md) — Complete overview of `treyam` subcommands.
 - [Product usage data and diagnostics](./telemetry.md) — Telemetry opt-outs, agent feedback, mobile diagnostics, and OTLP export.
 - [Triage an issue](./triage.md) — Letting an agent investigate a TREYAM bug and draft an issue.
 - [Managed policy](./managed-policy.md) — Machine-wide enterprise configuration via JSON, macOS profiles, and Windows GPO/registry.

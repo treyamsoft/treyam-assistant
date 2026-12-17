@@ -361,7 +361,7 @@ export const headlessServeOutput = Effect.fn("headlessServeOutput")(function* (o
   const { baseDir } = yield* ServerConfig.ServerConfig;
   const pairCommand =
     baseDir === (yield* resolveBaseDir(undefined))
-      ? "t3 pair"
+      ? "treyam pair"
       : `treyam pair --base-dir ${hostShellWord(yield* HostProcess.Platform, baseDir)}`;
   return [
     "TREYAM server is ready.",

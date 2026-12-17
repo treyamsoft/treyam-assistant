@@ -81,11 +81,11 @@ function makeProject(
     locator: {
       source: "git-remote",
       remoteName: "origin",
-      remoteUrl: "git@github.com:T3Tools/Treyam.git",
+      remoteUrl: "git@github.com:Treyam/Treyam.git",
     },
     provider: SourceControlProviderKind.make("github"),
-    displayName: "T3Tools/Treyam",
-    owner: "T3Tools",
+    displayName: "Treyam/Treyam",
+    owner: "Treyam",
     name: "Treyam",
   },
 ): OrchestrationProjectShell {
@@ -360,13 +360,13 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
       Effect.gen(function* () {
         const harness = yield* makeHarness();
         const result = yield* harness.call("link_pull_request", {
-          url: "https://github.com/T3Tools/Treyam/pull/123/files",
+          url: "https://github.com/Treyam/Treyam/pull/123/files",
         });
         expect(result).toEqual({
           host: "github.com",
           repository: "treyam/treyam",
           number: 123,
-          url: "https://github.com/T3Tools/Treyam/pull/123/files",
+          url: "https://github.com/Treyam/Treyam/pull/123/files",
           alreadyLinked: false,
         });
         expect(yield* Ref.get(harness.commands)).toMatchObject([
@@ -416,7 +416,7 @@ it.layer(layerBaseSupport)("pull requests toolkit", (it) => {
       Effect.gen(function* () {
         const harness = yield* makeHarness();
         const result = yield* harness.call("link_pull_request", {
-          url: "https://github.com/T3Tools/Treyam/pull/123",
+          url: "https://github.com/Treyam/Treyam/pull/123",
           host: "vcs.example.com",
           repository: "team/project",
           number: 456,

@@ -47,7 +47,7 @@ const defaultRealPath = (entry: string) =>
   });
 
 export const DirectoryWatchBackend = Context.Reference<DirectoryWatchBackendService>(
-  "t3/watchDirectoryReplacements/DirectoryWatchBackend",
+  "treyam/watchDirectoryReplacements/DirectoryWatchBackend",
   {
     defaultValue: () => ({
       watch: (directory, listener) => NodeFS.watch(directory, listener),

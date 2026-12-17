@@ -178,7 +178,7 @@ const formatSetup = (setup: Setup, hints: Hints) => {
       !service.supported
         ? "unavailable"
         : service.installed
-          ? `installed · t3@${service.installedVersion ?? packageJson.version}`
+          ? `installed · treyam@${service.installedVersion ?? packageJson.version}`
           : "not installed",
     ],
     ...(setup.connect === null
@@ -410,7 +410,7 @@ const setUp = Effect.fn("cli.up")(function* (flags: {
     yield* printServeCommand("Background service unavailable.");
   } else {
     if (newer) {
-      yield* Console.log(`Keeping installed service version t3@${installedVersion}.`);
+      yield* Console.log(`Keeping installed service version treyam@${installedVersion}.`);
     }
     if (update && !interactive) {
       yield* Console.log("Updating TREYAM. Running agent turns will stop.");
@@ -508,12 +508,12 @@ export const upCommand = Command.make("up", {
     "Set up remote access and the TREYAM background service. Access flags skip the question, and routes not named keep their settings. Without a terminal, a needed restart runs without asking and stops running agent turns.",
   ),
   Command.withExamples([
-    { command: "t3 up", description: "Choose remote access." },
-    { command: "t3 up --connect", description: "Turn on TREYAM Connect. Keep other settings." },
-    { command: "t3 up --lan", description: "Allow LAN access with pairing codes." },
-    { command: "t3 up --no-lan", description: "Stop LAN access." },
-    { command: "t3 up --yes", description: "Take the defaults with no questions." },
-    { command: "t3 status --json", description: "Read the settings from a script." },
+    { command: "treyam up", description: "Choose remote access." },
+    { command: "treyam up --connect", description: "Turn on TREYAM Connect. Keep other settings." },
+    { command: "treyam up --lan", description: "Allow LAN access with pairing codes." },
+    { command: "treyam up --no-lan", description: "Stop LAN access." },
+    { command: "treyam up --yes", description: "Take the defaults with no questions." },
+    { command: "treyam status --json", description: "Read the settings from a script." },
   ]),
   Command.withHandler((flags) => runCloudCommand(flags, setUp(flags), { quietLogs: true })),
 );
@@ -527,12 +527,12 @@ export const connectCommand = Command.make("connect", {
     "Set up TREYAM Connect for this machine. Same as `treyam up --connect`. With --for, ask a signed-in device to add it instead of signing in here.",
   ),
   Command.withExamples([
-    { command: "t3 connect", description: "Sign in here and turn on TREYAM Connect." },
+    { command: "treyam connect", description: "Sign in here and turn on TREYAM Connect." },
     {
-      command: "t3 connect --for you@example.com --json",
+      command: "treyam connect --for you@example.com --json",
       description: "Ask to join that account. Approve from a signed-in device, even hours later.",
     },
-    { command: "t3 connect request status", description: "Check that request." },
+    { command: "treyam connect request status", description: "Check that request." },
   ]),
   Command.withHandler((flags) =>
     runCloudCommand(
@@ -595,8 +595,8 @@ export const statusCommand = Command.make("status", {
 }).pipe(
   Command.withDescription("Show service setup and remote access settings."),
   Command.withExamples([
-    { command: "t3 status", description: "Show the settings." },
-    { command: "t3 status --json", description: "Print them for scripts and agents." },
+    { command: "treyam status", description: "Show the settings." },
+    { command: "treyam status --json", description: "Print them for scripts and agents." },
   ]),
   Command.withHandler(
     Effect.fn("cli.status")(function* (flags) {

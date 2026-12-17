@@ -408,8 +408,8 @@ describe("headlessServeOutput", () => {
 
   it.effect("names the service's TREYAM home in the pair command when it is not the default", () =>
     Effect.gen(function* () {
-      const { text } = yield* output(true, { baseDir: "/srv/t3 home" });
-      expect(text).toContain("Run `treyam pair --base-dir '/srv/t3 home'` on this machine");
+      const { text } = yield* output(true, { baseDir: "/srv/treyam home" });
+      expect(text).toContain("Run `treyam pair --base-dir '/srv/treyam home'` on this machine");
     }).pipe(Effect.provideService(HostProcess.HomeDirectory, "/home/tester")),
   );
 });

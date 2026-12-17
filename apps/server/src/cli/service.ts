@@ -167,9 +167,9 @@ export function formatServiceChange(
   result: Extract<ServiceReconcileResult, { readonly changed: true }>,
 ): string {
   if (result.plan.handedOff === true) {
-    return `Service update to t3@${packageJson.version} queued. This session will disconnect.\nLog: ${result.plan.logPath}`;
+    return `Service update to treyam@${packageJson.version} queued. This session will disconnect.\nLog: ${result.plan.logPath}`;
   }
-  return `Service ${result.previouslyInstalled ? "updated" : "installed"} · t3@${packageJson.version}\nLog: ${result.plan.logPath}`;
+  return `Service ${result.previouslyInstalled ? "updated" : "installed"} · treyam@${packageJson.version}\nLog: ${result.plan.logPath}`;
 }
 
 const MEMORY_CONTROLLER_DISABLED =
@@ -183,7 +183,7 @@ function formatProtection(
     !protection.memoryControllerAvailable
       ? `  Memory protection: unavailable, ${MEMORY_CONTROLLER_DISABLED}`
       : protection.unprotected === undefined
-        ? `  Memory protection: on${protection.setByProtect ? " (t3 service protect)" : ""}`
+        ? `  Memory protection: on${protection.setByProtect ? " (treyam service protect)" : ""}`
         : `  Memory protection: off, ${protection.unprotected} grants none. Run \`treyam service protect\`.`,
     ...(protection.oomScoreAdj === undefined ? [] : [`  OOM score: ${protection.oomScoreAdj}`]),
   ];
@@ -220,7 +220,7 @@ function formatServiceStatus(
   ) {
     return [
       "TREYAM service",
-      `  Status: installed · t3@${installedVersion} (newer than this t3@${cliVersion} CLI)`,
+      `  Status: installed · treyam@${installedVersion} (newer than this treyam@${cliVersion} CLI)`,
       `  Unit: ${status.unitPath}`,
       `  Logs: ${status.logPath}`,
       ...formatProtection(protection),
@@ -230,7 +230,7 @@ function formatServiceStatus(
   }
   return [
     "TREYAM service",
-    `  Status: ${status.current ? `installed · t3@${installedVersion}` : "needs an update or repair"}`,
+    `  Status: ${status.current ? `installed · treyam@${installedVersion}` : "needs an update or repair"}`,
     `  Unit: ${status.unitPath}`,
     `  Logs: ${status.logPath}`,
     ...formatProtection(protection),
@@ -271,7 +271,7 @@ const serviceInstallCommand = Command.make("install", serviceReconcileFlags).pip
         }).pipe(Effect.ensuring(Effect.sync(progress.finish)));
         if (!result.changed) {
           yield* Console.log(
-            `TREYAM service is already installed with t3@${packageJson.version} (${yield* resolveEntryPath}).`,
+            `TREYAM service is already installed with treyam@${packageJson.version} (${yield* resolveEntryPath}).`,
           );
           return;
         }
@@ -298,7 +298,7 @@ const serviceUpdateCommand = Command.make("update", serviceReconcileFlags).pipe(
         const result = yield* reconcileService({ allowDowngrade: flags.allowDowngrade });
         if (!result.changed) {
           yield* Console.log(
-            `TREYAM service is already using t3@${packageJson.version} (${yield* resolveEntryPath}).`,
+            `TREYAM service is already using treyam@${packageJson.version} (${yield* resolveEntryPath}).`,
           );
           return;
         }
@@ -320,7 +320,7 @@ const serviceRestartCommand = Command.make("restart", projectLocationFlags).pipe
         const status = yield* service.status;
         const outcome = yield* service.restart;
         const onVersion =
-          status.installedVersion === undefined ? "" : ` on t3@${status.installedVersion}`;
+          status.installedVersion === undefined ? "" : ` on treyam@${status.installedVersion}`;
         yield* Console.log(
           outcome === "restarted"
             ? `Restarted the TREYAM service${onVersion}.`

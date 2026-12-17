@@ -23,7 +23,7 @@ import * as Relay from "./relay.ts";
 import * as ConnectionStorage from "./storage.ts";
 
 const tracedConnectionRequests = new Map([
-  ["/.well-known/t3/environment", "Environment descriptor"],
+  ["/.well-known/treyam/environment", "Environment descriptor"],
   ["/api/auth/session", "Auth session"],
   ["/api/auth/websocket-ticket", "WebSocket ticket"],
   ["/api/auth/websocket-ticket/rpc", "WebSocket ticket"],

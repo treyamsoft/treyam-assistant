@@ -12,13 +12,13 @@ const project = (environmentId: string, id: string, canonicalKey: string) =>
   }) as unknown as EnvironmentProject;
 
 const projects = [
-  project("laptop", "t3", "github.com/treyamsoft/treyam-assistant"),
+  project("laptop", "treyam", "github.com/treyamsoft/treyam-assistant"),
   project("desktop", "other", "github.com/pingdotgg/other"),
   project("server", "t3-copy", "github.com/treyamsoft/treyam-assistant"),
 ];
 const target = {
   environmentId: "laptop",
-  projectId: "t3",
+  projectId: "treyam",
   repository: "treyamsoft/treyam-assistant",
   host: "github.com",
 };
