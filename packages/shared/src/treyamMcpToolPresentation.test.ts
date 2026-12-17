@@ -12,9 +12,7 @@ describe("resolveTreyamMcpToolPresentation", () => {
       const presentation = resolveTreyamMcpToolPresentation(tool);
       for (const prefix of [
         "mcp__treyam__",
-        "mcp__treyam__",
-        "mcp__treyam__",
-        "TREYAM-code.",
+        "TREYAM.",
         "treyam.",
         "treyam-direct.",
         "mcp__treyam_direct__",

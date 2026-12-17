@@ -7,7 +7,7 @@ import type { ProjectScopedServerSettingKey, ServerSettings } from "./settings.t
 
 export const TREYAM_PROJECT_FILE_NAME = "treyam.json";
 
-export const TREYAM_PROJECT_FILE_SCHEMA_URL = "https://treyam.in/schema/treyam.json";
+const TREYAM_PROJECT_FILE_SCHEMA_URL = "https://treyam.in/schema/treyam.json";
 
 const TREYAM_PROJECT_FILE_PATH_MAX_LENGTH = 512;
 const TREYAM_PROJECT_FILE_COMMAND_MAX_LENGTH = 4096;

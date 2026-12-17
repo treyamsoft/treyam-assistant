@@ -101,7 +101,7 @@ export async function loadMcpBridge(
       "async function",
     ),
   );
-  await NodeVM.runInNewContext(`${source}\nTreyamMcpExtension(pi)`, {
+  await NodeVM.runInNewContext(`${source}\ntreyamMcpExtension(pi)`, {
     process: {
       env: {
         TREYAM_MCP_BROWSER_TOOLS: options.browserToolsAvailable ? "1" : "0",

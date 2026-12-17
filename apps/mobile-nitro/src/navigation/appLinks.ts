@@ -119,7 +119,7 @@ export type SettingsLinkScreen =
 
 /** Custom schemes (`treyamnitro`, `treyamnitro-dev`, `treyam`, `treyam-dev`, `treyam-preview`) and hosted universal links. */
 const APP_SCHEME = /^(?:treyamnitro(?:-dev)?|treyam(?:-dev|-preview)?):\/*/i;
-const HOSTED_UNIVERSAL_LINK = /^https:\/\/app\.treyam\.codes(?:\/|$|\?|#)/i;
+const HOSTED_UNIVERSAL_LINK = /^https:\/\/app\.treyam\.in(?:\/|$|\?|#)/i;
 const IGNORED_LIFECYCLE_LINK =
   /:\/\/(?:expo-development-client|expo-sharing|incoming-share)(?:\/|$|\?|#)/i;
 
@@ -193,7 +193,7 @@ export function parseAppLink(href: string): AppLink | null {
   if (APP_SCHEME.test(trimmed)) {
     rest = trimmed.replace(APP_SCHEME, "");
   } else if (HOSTED_UNIVERSAL_LINK.test(trimmed)) {
-    rest = trimmed.replace(/^https:\/\/app\.treyam\.codes\/?/i, "");
+    rest = trimmed.replace(/^https:\/\/app\.treyam\.in\/?/i, "");
   } else if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
     rest = trimmed.slice(1);
   } else {

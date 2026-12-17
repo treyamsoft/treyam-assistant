@@ -325,7 +325,7 @@ it.effect.each([false, true])(
                   baseUrl: "https://bitbucket.org",
                 },
                 remoteName: "upstream",
-                remoteUrl: "git@bitbucket.org:PingDotGG/Treyam.git",
+                remoteUrl: "git@bitbucket.org:TreyamSoft/Treyam-Assistant.git",
               },
             }
           : {}),
@@ -594,7 +594,7 @@ it.effect("creates pull requests using the official REST payload shape", () => {
       description: "PR body",
       source: {
         branch: { name: "feature/provider" },
-        repository: { full_name: "owner/treyam" },
+        repository: { full_name: "owner/treyam-assistant" },
       },
       destination: {
         branch: { name: "main" },

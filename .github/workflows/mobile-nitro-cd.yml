@@ -53,7 +53,8 @@ permissions:
 jobs:
   ios-testflight:
     name: iOS TestFlight
-    if: github.repository == 'treyamsoft/treyam-assistant' && (github.event_name == 'push' || inputs.platform == 'ios' || inputs.platform == 'all')
+    # Pushes upload only once App Store Connect is set up (repository variable NITRO_TESTFLIGHT=true).
+    if: github.repository == 'treyamsoft/treyam-assistant' && ((github.event_name == 'push' && vars.NITRO_TESTFLIGHT == 'true') || inputs.platform == 'ios' || inputs.platform == 'all')
     runs-on: xcode-27
     timeout-minutes: 60
     permissions:

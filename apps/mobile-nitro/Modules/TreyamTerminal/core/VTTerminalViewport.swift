@@ -1,1 +1,1 @@
-../../../../mobile/modules/t3-terminal/ios/VTTerminalViewport.swift
+../../../../mobile/modules/treyam-terminal/ios/VTTerminalViewport.swift

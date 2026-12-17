@@ -27,7 +27,7 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   expect(reason).toContain("curl -fsSL https://treyam.in/install.sh | TREYAM_VERSION=9.8.7 sh");
   expect(reason).toContain("~/.local/bin/treyam service install");
   expect(reason).toContain("treyam --version");
-  expect(reason).toContain("which -a t3");
+  expect(reason).toContain("which -a treyam");
 });
 
 // regression: #34502 every installed launcher was protocol 3, so protocol 4 blocked every remote update

@@ -22,7 +22,7 @@ describe("sourceControlClients.parseChangeRequestUrl", () => {
 
   it("reads a GitCafe pull request at its canonical /pull/ path and the older /pulls/ path", () => {
     for (const path of ["pull", "pulls"]) {
-      const url = `https://git.cafe/PingDotGG/TreyamCode/${path}/23897`;
+      const url = `https://git.cafe/TreyamSoft/TreyamCode/${path}/23897`;
       expect(parse(url), path).toEqual({
         host: "git.cafe",
         repository: "treyamsoft/treyamcode",
@@ -160,7 +160,7 @@ describe("sourceControlClients.isSameChangeRequest", () => {
     expect(
       sourceControlClients.isSameChangeRequest(
         linked,
-        "https://github.com/PingDotGG/TreyamCode/pull/42/files",
+        "https://github.com/TreyamSoft/TreyamCode/pull/42/files",
       ),
     ).toBe(true);
   });

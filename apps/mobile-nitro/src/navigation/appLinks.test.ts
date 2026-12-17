@@ -159,7 +159,8 @@ describe("parseAppLink", () => {
       ),
     ).toEqual({
       kind: "new-chat",
-      promptSearch: "prompt=Fix+the+bug&repo=treyamsoft%2Ftreyam&provider=codex&model=gpt-5",
+      promptSearch:
+        "prompt=Fix+the+bug&repo=treyamsoft%2Ftreyam-assistant&provider=codex&model=gpt-5",
     });
     expect(parseAppLink("treyam://threads/env-1/thread-1?prompt=Follow+up")).toEqual({
       kind: "thread",
