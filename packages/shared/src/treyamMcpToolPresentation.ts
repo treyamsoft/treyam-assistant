@@ -496,6 +496,10 @@ const TREYAM_MCP_TOOL_DEFINITIONS = {
     ["Change", "Changing", "Changed", "library storage"],
     "library-write",
   ),
+  treyam_library_connect_google_drive: tool(
+    ["Connect", "Connecting", "Connected", "Google Drive"],
+    "library-write",
+  ),
   treyam_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   treyam_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
   treyam_widget_set: tool(["Set", "Setting", "Set", "a Home Screen widget"], "widget-set"),

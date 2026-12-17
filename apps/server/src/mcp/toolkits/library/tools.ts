@@ -5,6 +5,7 @@ import * as Schema from "effect/Schema";
 import { Tool, Toolkit } from "effect/ai";
 
 import * as ProjectService from "../../../project/ProjectService.ts";
+import * as GoogleDriveConnect from "../../../project/GoogleDriveConnect.ts";
 import * as ProjectLibrary from "../../../project/ProjectLibrary.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
 import * as SecretRequests from "../../../secrets/SecretRequests.ts";
@@ -145,6 +146,33 @@ const LibraryStorageSetTool = Tool.make("treyam_library_set_storage", {
   success: Schema.Struct({ storage: StorageSummary, moved: Schema.Number }),
 }).annotate(Tool.Destructive, true);
 
+const LibraryGoogleDriveConnectTool = Tool.make("treyam_library_connect_google_drive", {
+  ...shared,
+  dependencies: [
+    ...shared.dependencies,
+    SecretRequests.SecretRequests,
+    GoogleDriveConnect.GoogleDriveConnect,
+  ],
+  description:
+    "Move this project's library to the user's Google Drive by having them sign in to Google, only when the user asks. Needs the user's own Google OAuth client of type Desktop app (Google Cloud console, APIs & Services, Credentials, with the Google Drive API enabled). First call with `clientId` and `clientSecret` (from `request_secret`): send the user the returned `authorizationUrl` to open. Then call again with no client fields to wait for them to allow access; the files then move to Drive. If the user's browser is on another computer, the page after allowing access will not load: ask them to paste that page's whole address and pass it as `callbackUrl`.",
+  parameters: Schema.Struct({
+    projectId,
+    clientId: Schema.optionalKey(Schema.String),
+    clientSecret: Schema.optionalKey(secretField),
+    callbackUrl: Schema.optionalKey(
+      Schema.String.annotate({
+        description: "The address the user's browser showed after they allowed access.",
+      }),
+    ),
+  }),
+  success: Schema.Struct({
+    status: Schema.Literals(["open_link", "waiting", "connected"]),
+    authorizationUrl: Schema.optionalKey(Schema.String),
+    storage: Schema.optionalKey(StorageSummary),
+    moved: Schema.optionalKey(Schema.Number),
+  }),
+}).annotate(Tool.Destructive, true);
+
 export const LibraryToolkit = Toolkit.make(
   LibraryListTool,
   LibraryReadTool,
@@ -152,4 +180,5 @@ export const LibraryToolkit = Toolkit.make(
   LibrarySaveTool,
   LibraryDeleteTool,
   LibraryStorageSetTool,
+  LibraryGoogleDriveConnectTool,
 );

@@ -1,10 +1,12 @@
 import { OrchestratorMcpFailure, type ProjectId, type SecretRef } from "@treyam/contracts";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Redacted from "effect/Redacted";
 
+import * as GoogleDriveConnect from "../../../project/GoogleDriveConnect.ts";
 import * as ProjectLibrary from "../../../project/ProjectLibrary.ts";
 import * as ProjectService from "../../../project/ProjectService.ts";
 import * as SecretRequests from "../../../secrets/SecretRequests.ts";
@@ -13,6 +15,8 @@ import { loadCaller, resolveProjectId, unavailable } from "../../threadAccess.ts
 import { LibraryToolkit } from "./tools.ts";
 
 const TEXT_READ_MAX_BYTES = 256 * 1024;
+// Long enough for a sign-in, short enough that the tool call does not look hung.
+const CONSENT_WAIT = Duration.minutes(2);
 
 const invalid = (message: string) =>
   new OrchestratorMcpFailure({ code: "invalid_request", message });
@@ -204,6 +208,36 @@ export const layer = McpToolAccess.toLayer(LibraryToolkit, {
         return yield* context.library
           .setStorage(id, input, context.project.title)
           .pipe(Effect.mapError(failed));
+      }),
+    { linkedCallers },
+  ),
+  treyam_library_connect_google_drive: McpToolAccess.writes(
+    ({ projectId, clientId, clientSecret, callbackUrl }) =>
+      Effect.gen(function* () {
+        const context = yield* libraryOf(projectId);
+        const id = context.projectId;
+        const connect = yield* GoogleDriveConnect.GoogleDriveConnect;
+        const connectFailed = (error: GoogleDriveConnect.GoogleDriveConnectError) =>
+          invalid(error.message);
+        if (clientId !== undefined || clientSecret !== undefined) {
+          if (clientId === undefined || clientSecret === undefined) {
+            return yield* invalid("Pass both `clientId` and `clientSecret` to start.");
+          }
+          const started = yield* connect
+            .start(id, { clientId, clientSecret: yield* consumeSecret(clientSecret, id) })
+            .pipe(Effect.mapError(connectFailed));
+          return { status: "open_link", authorizationUrl: started.authorizationUrl } as const;
+        }
+        const result = yield* connect
+          .finish(id, { ...(callbackUrl === undefined ? {} : { callbackUrl }), wait: CONSENT_WAIT })
+          .pipe(Effect.mapError(connectFailed));
+        if (result._tag === "Waiting") {
+          return { status: "waiting", authorizationUrl: result.authorizationUrl } as const;
+        }
+        const switched = yield* context.library
+          .setStorage(id, { kind: "google_drive", ...result.grant }, context.project.title)
+          .pipe(Effect.mapError(failed));
+        return { status: "connected", ...switched } as const;
       }),
     { linkedCallers },
   ),

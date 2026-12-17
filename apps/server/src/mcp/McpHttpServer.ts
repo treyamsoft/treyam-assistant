@@ -96,6 +96,7 @@ import * as MemoryHandlers from "./toolkits/memory/handlers.ts";
 import * as ProjectMemory from "../project/ProjectMemory.ts";
 import { LibraryToolkit } from "./toolkits/library/tools.ts";
 import * as LibraryHandlers from "./toolkits/library/handlers.ts";
+import * as GoogleDriveConnect from "../project/GoogleDriveConnect.ts";
 import * as ProjectLibrary from "../project/ProjectLibrary.ts";
 import { HomeWidgetToolkit } from "./toolkits/homeWidgets/tools.ts";
 import * as HomeWidgetHandlers from "./toolkits/homeWidgets/handlers.ts";
@@ -1676,7 +1677,7 @@ const layerMemoryToolkit = servedToolkitRegistration(MemoryToolkit, MemoryHandle
 );
 
 const layerLibraryToolkit = servedToolkitRegistration(LibraryToolkit, LibraryHandlers.layer).pipe(
-  Layer.provide(ProjectLibrary.layer),
+  Layer.provide(Layer.merge(ProjectLibrary.layer, GoogleDriveConnect.layer)),
 );
 
 export const layerProjectRegistration = servedToolkitRegistration(
