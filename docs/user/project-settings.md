@@ -12,6 +12,12 @@ Use the **"Applying settings for …"** selector at the top of Settings (web/des
 - Click the **layers icon** beside a server setting to inspect its inheritance chain, jump to overriding projects, or **Reset all** back to the environment default.
 - **Per-project providers**: With a project selected in **Settings → Providers**, toggling a provider enables or disables it for that project only (in either direction). Running turns finish; no new turns start on a disabled provider.
 
+## Project instructions
+
+**Settings → Threads → Project instructions** holds what every agent in the project should know or follow, such as "answer in British English" or "open draft pull requests, never merge". Every new turn on every provider gets them, so a change applies to running threads from their next message. Set them for all projects at the environment level, or per project; a project's own instructions replace the environment's rather than adding to them. Agents receive about the first 3.5 KB.
+
+For facts agents learn while they work, use [project memory](./project-memory.md) instead.
+
 ## Pin and archive projects
 
 - **Pin**: Pinned projects sort first in project pickers, the command palette, the sidebar filter, and mobile (`mod+shift+p` on a highlighted row, or **Settings → Projects**).
