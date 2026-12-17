@@ -38,7 +38,7 @@ Use **one** source per machine (having both a native policy and a policy file pr
 | OS          | Native policy                                                                     | Policy file (admin-writable only)                 |
 | ----------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
 | **macOS**   | Device configuration profile for `com.treyam.assistant`                           | `/Library/Application Support/Treyam/policy.json` |
-| **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\T3Tools\Treyam` | `C:\Program Files\Treyam\policy.json`             |
+| **Windows** | GPO template or `Policy` (`REG_SZ`) under `HKLM\SOFTWARE\Policies\Treyam\Treyam` | `C:\Program Files\Treyam\policy.json`             |
 | **Linux**   | —                                                                                 | `/etc/treyam/policy.json`                         |
 
 - **macOS profile**: Generate `macos/treyam.mobileconfig` with `treyam policy templates <dir> --policy policy.json` (or `plutil -convert xml1 -o com.treyam.assistant.plist policy.json`). Deploy as a single device profile (profiles cannot represent `null`; use a policy file if needed).

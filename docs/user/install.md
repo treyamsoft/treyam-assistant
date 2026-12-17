@@ -51,7 +51,7 @@ Choose your installer on the [download page](https://treyam.in/download) or inst
 | Platform                | Command                                                          |
 | ----------------------- | ---------------------------------------------------------------- |
 | macOS                   | `brew install --cask t3-code`                                    |
-| Windows                 | `winget install T3Tools.Treyam` or `scoop install extras/treyam` |
+| Windows                 | `winget install Treyam.Treyam` or `scoop install extras/treyam` |
 | Debian / Ubuntu         | `sudo apt install ./T3-Code-*.deb`                               |
 | Arch Linux              | `yay -S treyam-bin` (or `yay -S treyam-nightly-bin`)             |
 | Nix (flakes, Nix 2.30+) | `nix profile add github:NixOS/nixpkgs/nixos-unstable#treyam`     |
