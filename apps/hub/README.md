@@ -13,11 +13,27 @@ Responsibilities, by milestone (see [phase 1 spec](../../docs/treyam/phase-1-spe
 | M4        | Coordinator in the project chat                                                      |
 | M5        | Instructions, memory (`MEMORY.md` + notes), library                                  |
 | M6        | Multiple GitHub repos per project, PR watching                                       |
-| M7        | Google Drive as storage backend                                                      |
+| M7        | Bring-your-own storage: Google Drive or an S3-compatible bucket                      |
 | M8        | Scheduler and MCP connectors                                                         |
 
-The data model lives in [`schema/0001_init.sql`](./schema/0001_init.sql). It is a draft for review
+The data model lives in [`schema/`](./schema/), applied in file order. It is a draft for review
 before M1 code is written.
+
+## Storage
+
+Memory and library files go through [`@treyam/artifact-storage`](../../packages/artifact-storage),
+one `ArtifactStore` per project, chosen by the project's `storage_backend` (or the account's):
+
+- `hub`: a directory on the Hub host. The default; nothing to set up.
+- `google_drive`: `My Drive/TREYAM/<project>` in the user's Drive. The grant uses the
+  `drive.file` scope, so TREYAM sees only the files it created. Deleting a file moves it to Drive's
+  trash. The Hub operator needs a Google OAuth client (web application) whose redirect URI points
+  at the Hub; the refresh token is stored encrypted in `storage_connections`.
+- `s3`: any S3-compatible bucket the user brings (AWS S3, Cloudflare R2, Backblaze B2, MinIO,
+  Wasabi), addressed path-style.
+
+Each `library_files` row keeps the backend and connection it was written to, so changing a
+project's backend only affects new files.
 
 ## Security rules
 
