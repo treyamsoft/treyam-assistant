@@ -35,6 +35,20 @@ one `ArtifactStore` per project, chosen by the project's `storage_backend` (or t
 Each `library_files` row keeps the backend and connection it was written to, so changing a
 project's backend only affects new files.
 
+## Devices
+
+A Node pairs with an account through a one-time code from the Hub (ten minutes, one use, only its
+hash stored) and the Ed25519 public key it generated; afterwards it signs each gateway handshake
+with that key ([`pairing.ts`](./src/pairing.ts)). A device serves nothing until it is bound:
+
+- An **account** binding serves every project of the device's owner.
+- A **project** binding serves that project, and wins over the account binding there, so one
+  project can get a narrower (or wider) permission or folder list.
+- Permission levels nest: read < write < run < full. An empty folder list allows any folder.
+
+The rules live in [`bindings.ts`](./src/bindings.ts) so the Node can apply the same ones, and
+[`DeviceRegistry.ts`](./src/DeviceRegistry.ts) holds pairing, binding and revoking.
+
 ## Security rules
 
 - Nodes dial out to the Hub; the Hub never needs inbound access to a user's machine.
