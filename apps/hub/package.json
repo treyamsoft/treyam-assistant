@@ -22,6 +22,10 @@
     "./PgDeviceStore": {
       "types": "./src/PgDeviceStore.ts",
       "import": "./src/PgDeviceStore.ts"
+    },
+    "./http": {
+      "types": "./src/http.ts",
+      "import": "./src/http.ts"
     }
   },
   "scripts": {
@@ -29,6 +33,7 @@
   },
   "dependencies": {
     "@effect/sql-pg": "catalog:",
+    "@treyam/contracts": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
