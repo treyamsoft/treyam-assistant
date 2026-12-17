@@ -14,16 +14,27 @@
     "./DeviceRegistry": {
       "types": "./src/DeviceRegistry.ts",
       "import": "./src/DeviceRegistry.ts"
+    },
+    "./HubSql": {
+      "types": "./src/HubSql.ts",
+      "import": "./src/HubSql.ts"
+    },
+    "./PgDeviceStore": {
+      "types": "./src/PgDeviceStore.ts",
+      "import": "./src/PgDeviceStore.ts"
     }
   },
   "scripts": {
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
+    "@effect/sql-pg": "catalog:",
     "effect": "catalog:"
   },
   "devDependencies": {
+    "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
+    "@electric-sql/pglite": "0.3.15",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }
