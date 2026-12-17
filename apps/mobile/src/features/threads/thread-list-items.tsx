@@ -121,6 +121,7 @@ import { ThreadSwipeable } from "../home/thread-swipe-actions";
 import { buildThreadTitleRegenerationMenuItems } from "./thread-title-regeneration-menu";
 import { useCanMoveThreadWorkspace } from "./useThreadWorkspace";
 import { canTurnThreadIntoProject, turnThreadIntoProject } from "./turnThreadIntoProject";
+import { projectChatState, setProjectChat } from "./projectChat";
 import {
   addThreadToNewGroup,
   joinThreadGroup,
@@ -1691,6 +1692,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     [gt, props.autoSettleOptOutSupported, thread.autoSettleDisabledAt],
   );
   const canTurnIntoProject = canTurnThreadIntoProject(thread);
+  const isProjectChat = projectChatState(thread);
   const groupMenuItems = useMemo<MenuAction[]>(() => {
     if (props.canGroupThreads !== true) return [];
     const joinable = (props.threadGroups ?? []).filter((group) => group.id !== thread.group?.id);
@@ -1790,6 +1792,21 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
             } satisfies MenuAction,
           ]
         : []),
+      ...(isProjectChat === undefined
+        ? []
+        : [
+            isProjectChat
+              ? ({
+                  id: "stop-project-chat",
+                  title: gt`Stop using as project chat`,
+                  image: "bubble.left.and.bubble.right",
+                } satisfies MenuAction)
+              : ({
+                  id: "project-chat",
+                  title: gt`Use as project chat`,
+                  image: "bubble.left.and.bubble.right",
+                } satisfies MenuAction),
+          ]),
       ...(thread.branch
         ? [
             {
@@ -1897,6 +1914,7 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
     canContinueElsewhere,
     canMoveWorkspace,
     canTurnIntoProject,
+    isProjectChat,
     groupMenuItems,
     onStartMultiSelect,
     thread.runtime,
@@ -1940,6 +1958,8 @@ export const ThreadListRow = memo(function ThreadListRow(props: {
       if (nativeEvent.event === "rename") handleRename();
       if (nativeEvent.event === "regenerate-title") handleRegenerateTitle();
       if (nativeEvent.event === "turn-into-project") void turnThreadIntoProject(thread);
+      if (nativeEvent.event === "project-chat") void setProjectChat(thread, true);
+      if (nativeEvent.event === "stop-project-chat") void setProjectChat(thread, false);
       if (nativeEvent.event === "mark-unread") {
         void markThreadUnread({
           environmentId: thread.environmentId,
