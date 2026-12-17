@@ -3,10 +3,6 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./bindings": {
-      "types": "./src/bindings.ts",
-      "import": "./src/bindings.ts"
-    },
     "./pairing": {
       "types": "./src/pairing.ts",
       "import": "./src/pairing.ts"
@@ -34,6 +30,10 @@
     "./ClerkIdentity": {
       "types": "./src/ClerkIdentity.ts",
       "import": "./src/ClerkIdentity.ts"
+    },
+    "./Gateway": {
+      "types": "./src/Gateway.ts",
+      "import": "./src/Gateway.ts"
     }
   },
   "scripts": {
@@ -45,6 +45,7 @@
     "@effect/platform-node": "catalog:",
     "@effect/sql-pg": "catalog:",
     "@treyam/contracts": "workspace:*",
+    "@treyam/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

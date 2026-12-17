@@ -5,7 +5,11 @@
  */
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import type { HubDeviceOs, HubPairingRequest } from "@treyam/contracts/hub";
+import {
+  type HubDeviceOs,
+  type HubPairingRequest,
+  hubHandshakeMessage,
+} from "@treyam/contracts/hub";
 
 export type DeviceOs = HubDeviceOs;
 export type PairingRequest = HubPairingRequest;
@@ -65,9 +69,7 @@ export function encodeBase64Url(bytes: Uint8Array): string {
 }
 
 /** What a Node signs to open its gateway connection. Names the device so a proof never transfers. */
-export function handshakeMessage(deviceId: string, nonce: string): Uint8Array<ArrayBuffer> {
-  return new TextEncoder().encode(`treyam-hub-handshake\n${deviceId}\n${nonce}`);
-}
+export const handshakeMessage = hubHandshakeMessage;
 
 /** Whether `signature` (base64url) is the device's signature over this handshake. */
 export const verifyHandshake = Effect.fn("Pairing.verifyHandshake")(function* (input: {

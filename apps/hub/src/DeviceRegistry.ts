@@ -8,10 +8,11 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as PubSub from "effect/PubSub";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
-import { type DeviceBinding, type ProjectAccess, projectAccess } from "./bindings.ts";
+import { type DeviceBinding, type ProjectAccess, projectAccess } from "@treyam/shared/hubBindings";
 import {
   type DeviceOs,
   hashPairingCode,
@@ -71,6 +72,16 @@ export class DeviceStore extends Context.Service<DeviceStore, DeviceStoreShape>(
   "@treyam/hub/DeviceRegistry/DeviceStore",
 ) {}
 
+/**
+ * Ids of devices whose bindings changed or that were revoked, for the gateway to push. In-process
+ * only: a Hub running several processes needs Postgres LISTEN/NOTIFY behind this.
+ */
+export class DeviceChanges extends Context.Service<DeviceChanges, PubSub.PubSub<string>>()(
+  "@treyam/hub/DeviceRegistry/DeviceChanges",
+) {}
+
+export const layerDeviceChanges = Layer.effect(DeviceChanges, PubSub.unbounded<string>());
+
 export interface DeviceWithBindings {
   readonly device: DeviceRow;
   readonly bindings: ReadonlyArray<DeviceBinding>;
@@ -125,6 +136,8 @@ export const layer = Layer.effect(
   Effect.gen(function* () {
     const store = yield* DeviceStore;
     const random = yield* SecureRandom.SecureRandom;
+    const changes = yield* DeviceChanges;
+    const changed = (deviceId: string) => PubSub.publish(changes, deviceId);
 
     const ownedDevice = Effect.fn("DeviceRegistry.ownedDevice")(function* (
       accountId: string,
@@ -182,14 +195,17 @@ export const layer = Layer.effect(
         yield* ownedDevice(accountId, deviceId);
         if (binding.projectId !== null) yield* ownedProject(accountId, binding.projectId);
         yield* store.putBinding(deviceId, binding);
+        yield* changed(deviceId);
       }),
       unbind: Effect.fn("DeviceRegistry.unbind")(function* (accountId, deviceId, projectId) {
         yield* ownedDevice(accountId, deviceId);
         yield* store.removeBinding(deviceId, projectId);
+        yield* changed(deviceId);
       }),
       revoke: Effect.fn("DeviceRegistry.revoke")(function* (accountId, deviceId) {
         yield* ownedDevice(accountId, deviceId);
         yield* store.revokeDevice(deviceId, yield* Clock.currentTimeMillis);
+        yield* changed(deviceId);
       }),
       listDevices: Effect.fn("DeviceRegistry.listDevices")(function* (accountId) {
         const result: Array<DeviceWithBindings> = [];

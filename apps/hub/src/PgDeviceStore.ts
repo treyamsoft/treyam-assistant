@@ -2,7 +2,7 @@
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
-import type { DeviceBinding, Permission } from "./bindings.ts";
+import type { DeviceBinding, Permission } from "@treyam/shared/hubBindings";
 import { type DeviceRow, DeviceStore } from "./DeviceRegistry.ts";
 import { HubSql } from "./HubSql.ts";
 import { type DeviceOs, decodeBase64Url, encodeBase64Url } from "./pairing.ts";

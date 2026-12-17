@@ -162,3 +162,29 @@ const HubPairingGroup = HttpApiGroup.make("pairing").add(
 );
 
 export class HubApi extends HttpApi.make("hub").add(HubDevicesGroup, HubPairingGroup) {}
+
+/**
+ * The gateway a paired Node keeps open to the Hub. The Hub sends a challenge; the Node answers with
+ * its device id and an Ed25519 signature over the handshake; the Hub then sends the device's
+ * bindings, again whenever they change, and `revoked` once the device is revoked.
+ */
+export const HUB_GATEWAY_PATH = "/v1/gateway";
+
+export const HubGatewayHubMessage = Schema.Union([
+  Schema.Struct({ type: Schema.Literal("challenge"), nonce: Schema.String }),
+  Schema.Struct({ type: Schema.Literal("bindings"), bindings: Schema.Array(HubDeviceBinding) }),
+  Schema.Struct({ type: Schema.Literal("revoked") }),
+]);
+export type HubGatewayHubMessage = typeof HubGatewayHubMessage.Type;
+
+export const HubGatewayNodeMessage = Schema.Struct({
+  type: Schema.Literal("hello"),
+  deviceId: Schema.String.check(Schema.isMaxLength(64)),
+  /** base64url Ed25519 signature over `treyam-hub-handshake\n{deviceId}\n{nonce}`. */
+  signature: Schema.String.check(Schema.isMaxLength(128)),
+});
+export type HubGatewayNodeMessage = typeof HubGatewayNodeMessage.Type;
+
+export function hubHandshakeMessage(deviceId: string, nonce: string): Uint8Array<ArrayBuffer> {
+  return new TextEncoder().encode(`treyam-hub-handshake\n${deviceId}\n${nonce}`);
+}
