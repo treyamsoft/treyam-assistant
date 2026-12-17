@@ -1,4 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -6,6 +7,9 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { folderAllowed, permits, projectAccess } from "./bindings.ts";
 import * as DeviceRegistry from "./DeviceRegistry.ts";
+import { HubSql, migrate } from "./HubSql.ts";
+import * as PgDeviceStore from "./PgDeviceStore.ts";
+import * as PgliteHubSql from "./testkit/PgliteHubSql.ts";
 import {
   encodeBase64Url,
   normalizePairingCode,
@@ -14,13 +18,46 @@ import {
   handshakeMessage,
 } from "./pairing.ts";
 
+const ids = {
+  alice: "00000000-0000-4000-8000-00000000a11c",
+  bob: "00000000-0000-4000-8000-000000000b0b",
+  aliceProject1: "00000000-0000-4000-8000-0000000000a1",
+  aliceProject2: "00000000-0000-4000-8000-0000000000a2",
+  bobProject: "00000000-0000-4000-8000-0000000000b1",
+};
 const projects = new Map([
-  ["p-alice-1", "alice"],
-  ["p-alice-2", "alice"],
-  ["p-bob", "bob"],
+  [ids.aliceProject1, ids.alice],
+  [ids.aliceProject2, ids.alice],
+  [ids.bobProject, ids.bob],
 ]);
-const registryLayer = DeviceRegistry.layer.pipe(
+const memoryLayer = DeviceRegistry.layer.pipe(
   Layer.provide([DeviceRegistry.layerMemoryStore(projects), SecureRandom.layerWebCrypto]),
+);
+
+const seedPostgres = Effect.gen(function* () {
+  yield* migrate();
+  const sql = yield* HubSql;
+  for (const [id, name] of [
+    [ids.alice, "alice"],
+    [ids.bob, "bob"],
+  ] as const) {
+    yield* sql.query("INSERT INTO accounts (id, email, display_name) VALUES ($1, $2, $3)", [
+      id,
+      `${name}@example.com`,
+      name,
+    ]);
+  }
+  for (const [projectId, ownerId] of projects) {
+    yield* sql.query("INSERT INTO projects (id, owner_id, name) VALUES ($1, $2, 'p')", [
+      projectId,
+      ownerId,
+    ]);
+  }
+});
+const postgresLayer = DeviceRegistry.layer.pipe(
+  Layer.provide([PgDeviceStore.layer, SecureRandom.layerWebCrypto]),
+  Layer.provideMerge(Layer.effectDiscard(seedPostgres)),
+  Layer.provide([PgliteHubSql.layer, NodeServices.layer]),
 );
 
 const generateKey = Effect.promise(async () => {
@@ -98,103 +135,119 @@ describe("pairing", () => {
   );
 });
 
-it.layer(registryLayer)("DeviceRegistry", (it) => {
-  it.effect("pairs once per code, binds per project, and stops serving once revoked", () =>
-    Effect.gen(function* () {
-      const registry = yield* DeviceRegistry.DeviceRegistry;
-      const key = yield* generateKey;
-      const request = (code: string) => ({
-        code,
-        name: "Build server",
-        os: "linux" as const,
-        publicKey: key.publicKey,
-        harnesses: ["codex", "claude-code", "codex"],
-      });
+const scenario = Effect.gen(function* () {
+  const registry = yield* DeviceRegistry.DeviceRegistry;
+  const key = yield* generateKey;
+  const request = (code: string) => ({
+    code,
+    name: "Build server",
+    os: "linux" as const,
+    publicKey: key.publicKey,
+    harnesses: ["codex", "claude-code", "codex"],
+  });
 
-      const { code } = yield* registry.issuePairingCode("alice");
-      const device = yield* registry.pair(request(code.toLowerCase()));
-      assert.strictEqual(device.ownerId, "alice");
-      assert.deepStrictEqual(device.harnesses, ["codex", "claude-code"]);
-      assert.strictEqual(yield* reasonOf(registry.pair(request(code))), "invalid_code");
+  const { code } = yield* registry.issuePairingCode(ids.alice);
+  const device = yield* registry.pair(request(code.toLowerCase()));
+  assert.strictEqual(device.ownerId, ids.alice);
+  assert.deepStrictEqual(device.harnesses, ["codex", "claude-code"]);
+  assert.strictEqual(yield* reasonOf(registry.pair(request(code))), "invalid_code");
 
-      const second = yield* registry.issuePairingCode("alice");
-      assert.strictEqual(yield* reasonOf(registry.pair(request(second.code))), "key_in_use");
-      const expired = yield* registry.issuePairingCode("alice");
-      yield* TestClock.adjust(PAIRING_CODE_TTL_MS);
-      const other = yield* generateKey;
-      assert.strictEqual(
-        yield* reasonOf(registry.pair({ ...request(expired.code), publicKey: other.publicKey })),
-        "invalid_code",
-      );
+  const second = yield* registry.issuePairingCode(ids.alice);
+  assert.strictEqual(yield* reasonOf(registry.pair(request(second.code))), "key_in_use");
+  const expired = yield* registry.issuePairingCode(ids.alice);
+  yield* TestClock.adjust(PAIRING_CODE_TTL_MS);
+  const other = yield* generateKey;
+  assert.strictEqual(
+    yield* reasonOf(registry.pair({ ...request(expired.code), publicKey: other.publicKey })),
+    "invalid_code",
+  );
 
-      // Unbound, the device serves nothing.
-      assert.isNull(yield* registry.accessFor(device.id, "p-alice-1"));
+  // Unbound, the device serves nothing.
+  assert.isNull(yield* registry.accessFor(device.id, ids.aliceProject1));
 
-      yield* registry.bind("alice", device.id, {
-        scope: "project",
-        projectId: "p-alice-1",
-        permission: "run",
-        allowedFolders: [],
-      });
-      assert.strictEqual((yield* registry.accessFor(device.id, "p-alice-1"))?.permission, "run");
-      assert.isNull(yield* registry.accessFor(device.id, "p-alice-2"));
-      assert.deepStrictEqual(
-        (yield* registry.devicesForProject("alice", "p-alice-2")).map((entry) => entry.device.id),
-        [],
-      );
+  yield* registry.bind(ids.alice, device.id, {
+    scope: "project",
+    projectId: ids.aliceProject1,
+    permission: "run",
+    allowedFolders: [],
+  });
+  assert.strictEqual((yield* registry.accessFor(device.id, ids.aliceProject1))?.permission, "run");
+  assert.isNull(yield* registry.accessFor(device.id, ids.aliceProject2));
+  assert.deepStrictEqual(
+    (yield* registry.devicesForProject(ids.alice, ids.aliceProject2)).map(
+      (entry) => entry.device.id,
+    ),
+    [],
+  );
 
-      yield* registry.bind("alice", device.id, {
+  yield* registry.bind(ids.alice, device.id, {
+    scope: "account",
+    projectId: null,
+    permission: "write",
+    allowedFolders: [],
+  });
+  assert.strictEqual(
+    (yield* registry.accessFor(device.id, ids.aliceProject2))?.permission,
+    "write",
+  );
+  assert.strictEqual((yield* registry.accessFor(device.id, ids.aliceProject1))?.permission, "run");
+  // An account binding never reaches another account's projects.
+  assert.isNull(yield* registry.accessFor(device.id, ids.bobProject));
+
+  assert.strictEqual(
+    yield* reasonOf(
+      registry.bind(ids.bob, device.id, {
         scope: "account",
         projectId: null,
-        permission: "write",
+        permission: "full",
         allowedFolders: [],
-      });
-      assert.strictEqual((yield* registry.accessFor(device.id, "p-alice-2"))?.permission, "write");
-      assert.strictEqual((yield* registry.accessFor(device.id, "p-alice-1"))?.permission, "run");
-      // An account binding never reaches another account's projects.
-      assert.isNull(yield* registry.accessFor(device.id, "p-bob"));
-
-      assert.strictEqual(
-        yield* reasonOf(
-          registry.bind("bob", device.id, {
-            scope: "account",
-            projectId: null,
-            permission: "full",
-            allowedFolders: [],
-          }),
-        ),
-        "forbidden",
-      );
-      assert.strictEqual(
-        yield* reasonOf(
-          registry.bind("alice", device.id, {
-            scope: "project",
-            projectId: "p-bob",
-            permission: "full",
-            allowedFolders: [],
-          }),
-        ),
-        "forbidden",
-      );
-      assert.strictEqual(
-        yield* reasonOf(
-          registry.bind("alice", device.id, {
-            scope: "account",
-            projectId: "p-alice-1",
-            permission: "full",
-            allowedFolders: [],
-          }),
-        ),
-        "invalid_binding",
-      );
-
-      yield* registry.unbind("alice", device.id, "p-alice-1");
-      assert.strictEqual((yield* registry.accessFor(device.id, "p-alice-1"))?.permission, "write");
-
-      yield* registry.revoke("alice", device.id);
-      assert.isNull(yield* registry.accessFor(device.id, "p-alice-2"));
-      assert.deepStrictEqual(yield* registry.devicesForProject("alice", "p-alice-2"), []);
-      assert.strictEqual(yield* reasonOf(registry.revoke("alice", device.id)), "not_found");
-    }),
+      }),
+    ),
+    "forbidden",
   );
+  assert.strictEqual(
+    yield* reasonOf(
+      registry.bind(ids.alice, device.id, {
+        scope: "project",
+        projectId: ids.bobProject,
+        permission: "full",
+        allowedFolders: [],
+      }),
+    ),
+    "forbidden",
+  );
+  assert.strictEqual(
+    yield* reasonOf(
+      registry.bind(ids.alice, device.id, {
+        scope: "account",
+        projectId: ids.aliceProject1,
+        permission: "full",
+        allowedFolders: [],
+      }),
+    ),
+    "invalid_binding",
+  );
+
+  yield* registry.unbind(ids.alice, device.id, ids.aliceProject1);
+  assert.strictEqual(
+    (yield* registry.accessFor(device.id, ids.aliceProject1))?.permission,
+    "write",
+  );
+
+  yield* registry.revoke(ids.alice, device.id);
+  assert.isNull(yield* registry.accessFor(device.id, ids.aliceProject2));
+  assert.deepStrictEqual(yield* registry.devicesForProject(ids.alice, ids.aliceProject2), []);
+  assert.strictEqual(yield* reasonOf(registry.revoke(ids.alice, device.id)), "not_found");
 });
+
+for (const [name, layer] of [
+  ["in memory", memoryLayer],
+  ["on Postgres", postgresLayer],
+] as const) {
+  it.layer(layer)(`DeviceRegistry ${name}`, (it) => {
+    it.effect(
+      "pairs once per code, binds per project, and stops serving once revoked",
+      () => scenario,
+    );
+  });
+}
