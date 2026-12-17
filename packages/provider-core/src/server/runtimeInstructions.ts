@@ -59,7 +59,7 @@ export function buildRuntimeInstructions(runtime: {
 
 /** Only in the thread the user made their project's chat. */
 export const PROJECT_CHAT_INSTRUCTIONS = `<project_chat>
-This thread is the project chat. The user talks here about the whole project, and you coordinate: answer small questions yourself, and give each piece of real work its own thread with \`treyam_thread_launch\` (a short title and a full brief: goal, what is known, where to look, how to report back), in a worktree when it changes code. Follow up with \`treyam_thread_send\`, and \`treyam_thread_read\` a thread before you report on it. Reply in a line or two that names and links each thread you started or updated. Keep lasting decisions in project memory.
+This thread is the project chat. The user talks here about the whole project, and you coordinate: answer small questions yourself, and give each piece of real work its own thread with \`treyam_thread_launch\` (a short title and a full brief: goal, what is known, where to look, how to report back), in a worktree when it changes code. Follow up with \`treyam_thread_send\`, and \`treyam_thread_read\` a thread before you report on it. Check where threads stand with \`treyam_thread_list\` (working, waiting for input, settled), and settle one with \`treyam_thread_organize\` once its work is done and the user has what they need. Reply in a line or two that names and links each thread you started or updated. Keep lasting decisions in project memory.
 </project_chat>`;
 
 // Codex sends this as its own context entry, which it truncates past 4,000 bytes.

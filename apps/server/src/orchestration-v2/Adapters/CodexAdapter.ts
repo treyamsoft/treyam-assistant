@@ -1033,14 +1033,10 @@ export const buildCodexTurnStartParams = Effect.fn("CodexAdapter.buildCodexTurnS
         : undefined;
     // Its own entry, so the folder list reaches the model without TREYAM's MCP tools too.
     const workspaceInstructions = buildWorkspaceInstructions(input.runtimePolicy);
-    const projectInstructions = [
-      buildProjectInstructions(input.runtimePolicy),
-      input.runtimePolicy.projectChat === true ? PROJECT_CHAT_INSTRUCTIONS : "",
-    ]
-      .filter((part) => part !== "")
-      .join("\n\n");
+    const projectInstructions = buildProjectInstructions(input.runtimePolicy);
+    const projectChat = input.runtimePolicy.projectChat === true;
     const workspaceContext =
-      workspaceInstructions === "" && projectInstructions === ""
+      workspaceInstructions === "" && projectInstructions === "" && !projectChat
         ? undefined
         : {
             ...(workspaceInstructions === ""
@@ -1051,6 +1047,15 @@ export const buildCodexTurnStartParams = Effect.fn("CodexAdapter.buildCodexTurnS
             ...(projectInstructions === ""
               ? {}
               : { treyam_project: { kind: "application" as const, value: projectInstructions } }),
+            // Its own entry: each entry is capped, and project instructions can fill theirs.
+            ...(projectChat
+              ? {
+                  treyam_project_chat: {
+                    kind: "application" as const,
+                    value: PROJECT_CHAT_INSTRUCTIONS,
+                  },
+                }
+              : {}),
           };
     const additionalContext =
       treyamContext === undefined &&
