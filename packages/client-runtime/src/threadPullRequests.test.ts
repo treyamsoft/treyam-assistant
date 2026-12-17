@@ -220,7 +220,7 @@ describe("chain selection and badge state", () => {
 describe("threadSearchPullRequests", () => {
   const branchPullRequest = {
     projectId: ProjectId.make("project"),
-    repository: "PingDotGG/TreyamCode",
+    repository: "TreyamSoft/TreyamCode",
     number: 42,
     url: "https://github.com/treyamsoft/treyamcode/pull/42",
   };
