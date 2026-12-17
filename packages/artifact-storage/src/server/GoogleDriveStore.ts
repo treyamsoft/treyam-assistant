@@ -6,6 +6,7 @@ import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -55,46 +56,201 @@ const multipart = (metadata: unknown, bytes: Uint8Array, contentType: string) =>
   return { body, contentType: `multipart/related; boundary=${boundary}` };
 };
 
+const MULTIPART_LIMIT = 5 * 1024 * 1024;
+// Resumable chunks must be multiples of 256 KiB.
+const CHUNK_BYTES = 32 * 256 * 1024;
+const RETRY_DELAYS = [
+  Duration.seconds(1),
+  Duration.seconds(2),
+  Duration.seconds(4),
+  Duration.seconds(8),
+];
+const NO_REDIRECT: RequestInit = { redirect: "manual" };
+
+const DriveErrorBody = Schema.Struct({
+  error: Schema.Struct({
+    errors: Schema.optionalKey(
+      Schema.Array(Schema.Struct({ reason: Schema.optionalKey(Schema.String) })),
+    ),
+  }),
+});
+const decodeDriveError = Schema.decodeUnknownOption(Schema.fromJsonString(DriveErrorBody));
+const RATE_LIMIT_REASONS = new Set(["rateLimitExceeded", "userRateLimitExceeded"]);
+
+const driveFailure = (operation: string, status: number, body: string) => {
+  const reasons = decodeDriveError(body)
+    .pipe((option) => (option._tag === "Some" ? (option.value.error.errors ?? []) : []))
+    .map((error) => error.reason);
+  if (reasons.some((reason) => reason !== undefined && RATE_LIMIT_REASONS.has(reason))) {
+    return fail(operation, {
+      reason: "rate-limited",
+      status,
+      detail: "Google Drive is rate limiting TREYAM. Try again in a minute.",
+    });
+  }
+  if (reasons.includes("storageQuotaExceeded")) {
+    return fail(operation, {
+      reason: "forbidden",
+      status,
+      detail: "Google Drive is full. Free up space or pick another storage backend.",
+    });
+  }
+  const reason = failureForStatus(status);
+  return fail(operation, {
+    reason,
+    status,
+    detail:
+      reason === "unauthenticated"
+        ? "Google Drive access expired. Connect Google Drive again."
+        : reason === "forbidden"
+          ? "Google Drive refused access. TREYAM can only use files it created."
+          : reason === "not-found"
+            ? "That file is no longer in Google Drive."
+            : `Google Drive answered HTTP ${status}.`,
+  });
+};
+
+// Google asks clients to back off on these; the request was refused, so repeating it is safe.
+const isRetryable = (error: ArtifactStorageError) =>
+  error.reason === "rate-limited" || (error.status !== null && error.status >= 500);
+
+interface CallOptions {
+  readonly okStatuses?: ReadonlyArray<number>;
+  /** Resumable session URIs carry their own authorization; the token stays at home. */
+  readonly authorized?: boolean;
+}
+
 const makeClient = Effect.fn("GoogleDriveStore.makeClient")(function* (accessToken: AccessToken) {
   const httpClient = yield* HttpClient.HttpClient;
-  return Effect.fn("GoogleDrive.call")(function* (
+  const once = Effect.fn("GoogleDrive.attempt")(function* (
     operation: string,
-    build: HttpClientRequest.HttpClientRequest,
-    okStatuses: ReadonlyArray<number> = [],
+    request: HttpClientRequest.HttpClientRequest,
+    options: CallOptions,
   ) {
-    const token = yield* accessToken;
-    const response = yield* httpClient
-      .execute(build.pipe(HttpClientRequest.bearerToken(Redacted.value(token))))
-      .pipe(
-        // Drive queries hold file names; keep them out of client spans.
-        Effect.provideService(HttpClient.TracerDisabledWhen, () => true),
-        Effect.timeout(TIMEOUT),
-        Effect.mapError((cause) =>
-          fail(operation, {
-            reason: "failed",
-            status: null,
-            detail: "Could not reach Google Drive.",
-            cause,
-          }),
-        ),
-      );
-    if ((response.status >= 200 && response.status < 300) || okStatuses.includes(response.status)) {
+    const authorized =
+      options.authorized === false
+        ? request
+        : request.pipe(HttpClientRequest.bearerToken(Redacted.value(yield* accessToken)));
+    const response = yield* httpClient.execute(authorized).pipe(
+      // Drive queries hold file names; keep them out of client spans.
+      Effect.provideService(HttpClient.TracerDisabledWhen, () => true),
+      // Resumable uploads answer 308 without a Location; fetch must hand that back as is.
+      Effect.provideService(FetchHttpClient.RequestInit, NO_REDIRECT),
+      Effect.timeout(TIMEOUT),
+      Effect.mapError((cause) =>
+        fail(operation, {
+          reason: "failed",
+          status: null,
+          detail: "Could not reach Google Drive.",
+          cause,
+        }),
+      ),
+    );
+    if (
+      (response.status >= 200 && response.status < 300) ||
+      (options.okStatuses ?? []).includes(response.status)
+    ) {
       return response;
     }
-    const reason = failureForStatus(response.status);
-    return yield* fail(operation, {
-      reason,
-      status: response.status,
-      detail:
-        reason === "unauthenticated"
-          ? "Google Drive access expired. Connect Google Drive again."
-          : reason === "forbidden"
-            ? "Google Drive refused access. TREYAM can only use files it created."
-            : reason === "not-found"
-              ? "That file is no longer in Google Drive."
-              : `Google Drive answered HTTP ${response.status}.`,
-    });
+    const body = yield* response.text.pipe(Effect.orElseSucceed(() => ""));
+    return yield* driveFailure(operation, response.status, body);
   });
+  return Effect.fn("GoogleDrive.call")(function* (
+    operation: string,
+    request: HttpClientRequest.HttpClientRequest,
+    options: CallOptions = {},
+  ) {
+    for (const delay of RETRY_DELAYS) {
+      const result = yield* Effect.result(once(operation, request, options));
+      if (result._tag === "Success") return result.success;
+      if (!isRetryable(result.failure)) return yield* result.failure;
+      yield* Effect.sleep(delay);
+    }
+    return yield* once(operation, request, options);
+  });
+});
+
+type DriveCall = Effect.Success<ReturnType<typeof makeClient>>;
+
+const SESSION_ORIGIN = "https://www.googleapis.com";
+
+/**
+ * Files up to 5 MB go in one multipart request, which is all Drive accepts for that upload
+ * type; larger ones go through a resumable session, chunk by chunk.
+ */
+const upload = Effect.fn("GoogleDriveStore.upload")(function* (
+  call: DriveCall,
+  input: {
+    readonly operation: string;
+    readonly method: "POST" | "PATCH";
+    readonly url: string;
+    readonly metadata: unknown;
+    readonly bytes: Uint8Array;
+    readonly contentType: string;
+  },
+) {
+  const { operation, bytes } = input;
+  if (bytes.byteLength <= MULTIPART_LIMIT) {
+    const body = multipart(input.metadata, bytes, input.contentType);
+    const response = yield* call(
+      operation,
+      HttpClientRequest.make(input.method)(input.url).pipe(
+        HttpClientRequest.setUrlParams({ uploadType: "multipart", fields: "id" }),
+        HttpClientRequest.bodyUint8Array(body.body, body.contentType),
+      ),
+    );
+    return yield* readId(operation, response.text);
+  }
+  const started = yield* call(
+    operation,
+    HttpClientRequest.make(input.method)(input.url).pipe(
+      HttpClientRequest.setUrlParams({ uploadType: "resumable", fields: "id" }),
+      HttpClientRequest.setHeaders({
+        "x-upload-content-type": input.contentType,
+        "x-upload-content-length": String(bytes.byteLength),
+      }),
+      HttpClientRequest.bodyJsonUnsafe(input.metadata),
+    ),
+  );
+  const session = URL.parse(started.headers.location ?? "");
+  if (
+    session === null ||
+    session.origin !== SESSION_ORIGIN ||
+    !session.pathname.startsWith("/upload/drive/v3/")
+  ) {
+    return yield* fail(operation, {
+      reason: "failed",
+      status: started.status,
+      detail: "Google Drive did not start the upload.",
+    });
+  }
+  let offset = 0;
+  while (true) {
+    const end = Math.min(offset + CHUNK_BYTES, bytes.byteLength);
+    const response = yield* call(
+      operation,
+      HttpClientRequest.put(session.href).pipe(
+        HttpClientRequest.setHeader(
+          "content-range",
+          `bytes ${offset}-${end - 1}/${bytes.byteLength}`,
+        ),
+        HttpClientRequest.bodyUint8Array(bytes.subarray(offset, end), input.contentType),
+      ),
+      { okStatuses: [308], authorized: false },
+    );
+    if (response.status !== 308) return yield* readId(operation, response.text);
+    // Drive says how much it kept; it may be less than was sent.
+    const received = /^bytes=0-(\d+)$/u.exec(response.headers.range ?? "")?.[1];
+    const next = received === undefined ? 0 : Number(received) + 1;
+    if (next <= offset && next !== end) {
+      return yield* fail(operation, {
+        reason: "failed",
+        status: 308,
+        detail: "Google Drive stopped accepting the upload.",
+      });
+    }
+    offset = next;
+  }
 });
 
 const readId = (operation: string, text: Effect.Effect<string, HttpClientError.HttpClientError>) =>
@@ -112,7 +268,7 @@ const readId = (operation: string, text: Effect.Effect<string, HttpClientError.H
   );
 
 const findOrCreateFolder = Effect.fn("GoogleDriveStore.findOrCreateFolder")(function* (
-  call: Effect.Success<ReturnType<typeof makeClient>>,
+  call: DriveCall,
   input: {
     readonly name: string;
     readonly parentId: string;
@@ -241,32 +397,27 @@ export const make = Effect.fn("GoogleDriveStore.make")(function* (input: {
     const metadata = { name, appProperties: { treyamPath: normalized } };
     let ref: string;
     if (artifact.existingRef !== undefined) {
-      if (!DRIVE_ID.test(artifact.existingRef))
+      if (!DRIVE_ID.test(artifact.existingRef)) {
         return yield* refusedRef("put", artifact.existingRef);
-      const upload = multipart(metadata, artifact.bytes, artifact.contentType);
-      const response = yield* call(
-        "update file",
-        HttpClientRequest.patch(`${UPLOAD_API}/files/${artifact.existingRef}`).pipe(
-          HttpClientRequest.setUrlParams({ uploadType: "multipart", fields: "id" }),
-          HttpClientRequest.bodyUint8Array(upload.body, upload.contentType),
-        ),
-      );
-      ref = yield* readId("update file", response.text);
+      }
+      ref = yield* upload(call, {
+        operation: "update file",
+        method: "PATCH",
+        url: `${UPLOAD_API}/files/${artifact.existingRef}`,
+        metadata,
+        bytes: artifact.bytes,
+        contentType: artifact.contentType,
+      });
     } else {
       const parentId = yield* folderFor(segments.slice(0, -1));
-      const upload = multipart(
-        { ...metadata, parents: [parentId] },
-        artifact.bytes,
-        artifact.contentType,
-      );
-      const response = yield* call(
-        "upload file",
-        HttpClientRequest.post(`${UPLOAD_API}/files`).pipe(
-          HttpClientRequest.setUrlParams({ uploadType: "multipart", fields: "id" }),
-          HttpClientRequest.bodyUint8Array(upload.body, upload.contentType),
-        ),
-      );
-      ref = yield* readId("upload file", response.text);
+      ref = yield* upload(call, {
+        operation: "upload file",
+        method: "POST",
+        url: `${UPLOAD_API}/files`,
+        metadata: { ...metadata, parents: [parentId] },
+        bytes: artifact.bytes,
+        contentType: artifact.contentType,
+      });
     }
     return { ref, sizeBytes: artifact.bytes.byteLength, sha256: sha256Hex(artifact.bytes) };
   });
@@ -301,7 +452,7 @@ export const make = Effect.fn("GoogleDriveStore.make")(function* (input: {
         HttpClientRequest.setUrlParams({ fields: "id" }),
         HttpClientRequest.bodyJsonUnsafe({ trashed: true }),
       ),
-      [404],
+      { okStatuses: [404] },
     );
   });
 

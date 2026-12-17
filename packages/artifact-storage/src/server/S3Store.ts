@@ -11,6 +11,7 @@ import type { S3StorageConfig } from "../shared/definition.ts";
 import {
   type ArtifactStore,
   ArtifactStorageError,
+  type ArtifactStorageFailure,
   failureForStatus,
   normalizeArtifactPath,
   sha256Hex,
@@ -19,6 +20,35 @@ import { encodeRfc3986, signV4, toAmzDate } from "./sigv4.ts";
 
 const TIMEOUT = Duration.minutes(2);
 const NO_REDIRECT: RequestInit = { redirect: "manual" };
+
+/** S3 error codes a user can act on, shared by AWS, R2, B2 and MinIO. */
+const S3_ERRORS: Record<
+  string,
+  { readonly reason: ArtifactStorageFailure; readonly detail: (bucket: string) => string }
+> = {
+  InvalidAccessKeyId: {
+    reason: "unauthenticated",
+    detail: () => "The access key ID is not known to this storage provider.",
+  },
+  SignatureDoesNotMatch: {
+    reason: "unauthenticated",
+    detail: () => "The secret access key does not match the access key ID.",
+  },
+  AccessDenied: {
+    reason: "forbidden",
+    detail: (bucket) => `The access key may not read and write bucket '${bucket}'.`,
+  },
+  NoSuchBucket: {
+    reason: "not-found",
+    detail: (bucket) => `Bucket '${bucket}' does not exist at this endpoint.`,
+  },
+  NoSuchKey: { reason: "not-found", detail: () => "That file is no longer in the bucket." },
+  SlowDown: { reason: "rate-limited", detail: () => "The bucket is rate limiting TREYAM." },
+  RequestTimeTooSkewed: {
+    reason: "failed",
+    detail: () => "The Hub's clock is too far off for the storage provider. Sync the clock.",
+  },
+};
 
 /**
  * Any S3-compatible bucket, addressed path-style (`<endpoint>/<bucket>/<key>`), which AWS S3,
@@ -106,11 +136,14 @@ export const make = Effect.fn("S3Store.make")(function* (input: {
       Effect.orElseSucceed(() => ""),
       Effect.flatMap((text) => {
         const code = /<Code>([^<]{1,100})<\/Code>/u.exec(text)?.[1];
+        const known = code === undefined ? undefined : S3_ERRORS[code];
         return Effect.fail(
           fail(operation, {
-            reason: failureForStatus(response.status),
+            reason: known?.reason ?? failureForStatus(response.status),
             status: response.status,
-            detail: `${endpoint.host} answered HTTP ${response.status}${code ? ` (${code})` : ""}.`,
+            detail:
+              known?.detail(config.bucket) ??
+              `${endpoint.host} answered HTTP ${response.status}${code ? ` (${code})` : ""}.`,
           }),
         );
       }),
