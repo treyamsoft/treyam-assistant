@@ -737,6 +737,8 @@
   "a63790d180d14271": "Generera om titel",
   "9d28d58651b90271": "Markera som oläst",
   "be9c6f9e4e9bd781": "Gör om till projekt",
+  "a4919aa0510aa87e": "Sluta använda som projektchatt",
+  "5509f22c9205a7a3": "Använd som projektchatt",
   "b4ed06cfd051c3f4": "Väck tråd",
   "3bcac46e6636e88c": [
     [
@@ -802,6 +804,7 @@
   "b96257e741d2d341": "Trådtiteln får inte vara tom.",
   "b6131c15e4f95d82": "Tråden kunde inte byta namn.",
   "34a59f5a86403a52": "Kunde inte göra om tråden till ett projekt",
+  "e3dfd2bf1826f15e": "Det gick inte att ändra projektchatten",
   "97be0bc26acbaf9b": "Kunde inte flytta tråden",
   "81e765a9d8205e0d": "Miljöns server stöder inte omordning av de här trådarna. Uppdatera servern för att ordna dem.",
   "a43197fc01c3931b": "Tråden kunde inte flyttas.",

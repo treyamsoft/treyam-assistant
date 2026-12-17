@@ -5,7 +5,7 @@ A project chat is one thread where you talk about the whole project. Its agent a
 ## Start one
 
 1. Open any thread in a project, or start a new one.
-2. Open the thread's menu, in the sidebar or the thread header, and choose **Use as project chat**. The command palette offers it too.
+2. Open the thread's menu, in the sidebar or the thread header (on mobile, long-press it in the list), and choose **Use as project chat**. The command palette offers it too.
 
 The thread is pinned so it stays at the top. A project has one chat: choosing a new one stops the old one. To go back to an ordinary thread, choose **Stop using as project chat**.
 
@@ -13,4 +13,3 @@ The thread is pinned so it stays at the top. A project has one chat: choosing a 
 
 - The coordinator reads [project memory](./project-memory.md) and the project's [instructions](./project-settings.md#project-instructions), so lasting decisions you make in the chat carry over to every thread.
 - Threads it starts for code changes get their own worktree, so they can run side by side.
-- Switching on mobile is not available yet. Once set, the chat works from every device.

@@ -752,6 +752,8 @@
   "a63790d180d14271": "Titel neu erzeugen",
   "9d28d58651b90271": "Als ungelesen markieren",
   "be9c6f9e4e9bd781": "In Projekt umwandeln",
+  "a4919aa0510aa87e": "Nicht mehr als Projekt-Chat verwenden",
+  "5509f22c9205a7a3": "Als Projekt-Chat verwenden",
   "b4ed06cfd051c3f4": "Thread wecken",
   "3bcac46e6636e88c": [
     [
@@ -821,6 +823,7 @@
   "b96257e741d2d341": "Der Thread-Titel darf nicht leer sein.",
   "b6131c15e4f95d82": "Der Thread konnte nicht umbenannt werden.",
   "34a59f5a86403a52": "Thread konnte nicht in ein Projekt umgewandelt werden",
+  "e3dfd2bf1826f15e": "Projekt-Chat konnte nicht geändert werden",
   "97be0bc26acbaf9b": "Thread konnte nicht verschoben werden",
   "81e765a9d8205e0d": "Der Server dieser Umgebung unterstützt das Neuordnen dieser Threads nicht. Aktualisiere den Server, um sie anzuordnen.",
   "a43197fc01c3931b": "Der Thread konnte nicht verschoben werden.",

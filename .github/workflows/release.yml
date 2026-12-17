@@ -48,12 +48,13 @@ jobs:
   # triggering commit. Manual stable releases build the commit of the latest
   # published nightly, so stable only ever ships a build that nightly users
   # have already run. Scheduled runs also decide here whether a nightly is due.
-  # The PAUSE_NIGHTLY repository variable skips scheduled runs only; every later
-  # job needs this one, so a skip here skips the whole run. `update_feed` runs
-  # without it and checks the variable itself.
+  # Scheduled runs need the NIGHTLY_RELEASES=true repository variable (set it once
+  # the release secrets exist), and PAUSE_NIGHTLY=true skips them again. Every
+  # later job needs this one, so a skip here skips the whole run. `update_feed`
+  # runs without it and checks the variables itself.
   resolve_commit:
     name: Resolve release commit
-    if: github.repository == 'treyamsoft/treyam-assistant' && (github.event_name != 'schedule' || vars.PAUSE_NIGHTLY != 'true')
+    if: github.repository == 'treyamsoft/treyam-assistant' && (github.event_name != 'schedule' || (vars.NIGHTLY_RELEASES == 'true' && vars.PAUSE_NIGHTLY != 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -1166,7 +1167,7 @@ jobs:
   update_feed:
     name: Check the update feed
     needs: [preflight, release]
-    if: ${{ !cancelled() && github.repository == 'treyamsoft/treyam-assistant' && ((github.event_name == 'schedule' && vars.PAUSE_NIGHTLY != 'true') || needs.preflight.outputs.release_channel == 'nightly') }}
+    if: ${{ !cancelled() && github.repository == 'treyamsoft/treyam-assistant' && ((github.event_name == 'schedule' && vars.NIGHTLY_RELEASES == 'true' && vars.PAUSE_NIGHTLY != 'true') || needs.preflight.outputs.release_channel == 'nightly') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

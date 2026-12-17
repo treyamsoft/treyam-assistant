@@ -745,6 +745,8 @@
   "a63790d180d14271": "Régénérer le titre",
   "9d28d58651b90271": "Marquer comme non lu",
   "be9c6f9e4e9bd781": "Transformer en projet",
+  "a4919aa0510aa87e": "Ne plus utiliser comme chat du projet",
+  "5509f22c9205a7a3": "Utiliser comme chat du projet",
   "b4ed06cfd051c3f4": "Réveiller le fil",
   "3bcac46e6636e88c": [
     [
@@ -814,6 +816,7 @@
   "b96257e741d2d341": "Le titre du fil ne peut pas être vide.",
   "b6131c15e4f95d82": "Le fil n’a pas pu être renommé.",
   "34a59f5a86403a52": "Impossible de transformer le fil en projet",
+  "e3dfd2bf1826f15e": "Impossible de changer le chat du projet",
   "97be0bc26acbaf9b": "Impossible de déplacer le fil",
   "81e765a9d8205e0d": "Le serveur de cet environnement ne permet pas de réordonner ces fils. Mettez à jour le serveur pour les organiser.",
   "a43197fc01c3931b": "Le fil n’a pas pu être déplacé.",

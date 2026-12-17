@@ -738,6 +738,8 @@
   "a63790d180d14271": "Gerar título novamente",
   "9d28d58651b90271": "Marcar como não lida",
   "be9c6f9e4e9bd781": "Transformar em projeto",
+  "a4919aa0510aa87e": "Parar de usar como chat do projeto",
+  "5509f22c9205a7a3": "Usar como chat do projeto",
   "b4ed06cfd051c3f4": "Despertar thread",
   "3bcac46e6636e88c": [
     [
@@ -807,6 +809,7 @@
   "b96257e741d2d341": "O título da thread não pode ficar vazio.",
   "b6131c15e4f95d82": "Não foi possível renomear a thread.",
   "34a59f5a86403a52": "Não foi possível transformar a thread em projeto",
+  "e3dfd2bf1826f15e": "Não foi possível alterar o chat do projeto",
   "97be0bc26acbaf9b": "Não foi possível mover a thread",
   "81e765a9d8205e0d": "O servidor deste ambiente não suporta reordenar estas threads. Atualize o servidor para organizá-las.",
   "a43197fc01c3931b": "Não foi possível mover a thread.",
