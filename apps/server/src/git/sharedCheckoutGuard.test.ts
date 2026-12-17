@@ -9,7 +9,7 @@ import {
   ThreadId,
   VcsUnsupportedOperationError,
   type ProjectTrackedFolder,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -516,7 +516,7 @@ describe("assertCheckoutIdle", () => {
         yield* fileSystem.makeDirectory(dir, { recursive: true });
       }
       yield* fileSystem.writeFileString(
-        path.join(workspace, "t3.json"),
+        path.join(workspace, "treyam.json"),
         JSON.stringify({ ignoreRepositories: ["ignored-repo"] }),
       );
 

@@ -17,11 +17,11 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@treyam/contracts";
+import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@treyam/provider-core/server/McpProviderSessions";
+import type * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
+import * as HostProcess from "@treyam/shared/HostProcess";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -799,7 +799,7 @@ it.effect("lists a server's saved address, never one its variables expanded", ()
           enabled: true,
           transport: {
             type: "http",
-            url: "https://keyed.example/mcp?key=${T3_TEST_MCP_KEY}",
+            url: "https://keyed.example/mcp?key=${TREYAM_TEST_MCP_KEY}",
             headers: [],
           },
         },
@@ -809,9 +809,11 @@ it.effect("lists a server's saved address, never one its variables expanded", ()
       Effect.gen(function* () {
         const listed = yield* service
           .gatewayServers({})
-          .pipe(Effect.provideService(HostProcess.Environment, { T3_TEST_MCP_KEY: "key-secret" }));
+          .pipe(
+            Effect.provideService(HostProcess.Environment, { TREYAM_TEST_MCP_KEY: "key-secret" }),
+          );
         const keyed = listed.servers.find((server) => server.name === "keyed");
-        assert.strictEqual(keyed?.summary, "https://keyed.example/mcp?key=${T3_TEST_MCP_KEY}");
+        assert.strictEqual(keyed?.summary, "https://keyed.example/mcp?key=${TREYAM_TEST_MCP_KEY}");
         assert.notInclude(JSON.stringify(listed), "key-secret");
       }),
   ),
@@ -936,7 +938,7 @@ it.effect(
             mcpServers: {
               shared: {
                 enabled: true,
-                transport: { type: "http", url: "${T3_TEST_SHARED_URL}", headers: [] },
+                transport: { type: "http", url: "${TREYAM_TEST_SHARED_URL}", headers: [] },
               },
             },
           },
@@ -953,7 +955,7 @@ it.effect(
             (s) => s.name === "shared",
           );
           assert.strictEqual(listed?.signIn, "signed-in");
-        }).pipe(Effect.provideService(HostProcess.Environment, { T3_TEST_SHARED_URL: url })),
+        }).pipe(Effect.provideService(HostProcess.Environment, { TREYAM_TEST_SHARED_URL: url })),
     );
   },
 );
@@ -971,12 +973,12 @@ it.effect("keeps the sign-in when a server's address is saved as the variable na
         name,
         config: {
           enabled: true,
-          transport: { type: "http", url: "${T3_TEST_NAMED_URL}", headers: [] },
+          transport: { type: "http", url: "${TREYAM_TEST_NAMED_URL}", headers: [] },
         },
       });
       const listed = (yield* service.gatewayServers({})).servers.find((s) => s.name === "named");
       assert.strictEqual(listed?.signIn, "signed-in");
-    }).pipe(Effect.provideService(HostProcess.Environment, { T3_TEST_NAMED_URL: url })),
+    }).pipe(Effect.provideService(HostProcess.Environment, { TREYAM_TEST_NAMED_URL: url })),
   );
 });
 

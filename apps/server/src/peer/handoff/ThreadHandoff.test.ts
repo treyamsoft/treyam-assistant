@@ -16,7 +16,7 @@ import {
   ProjectId,
   ProviderInstanceId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import { expect, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Fiber from "effect/Fiber";
@@ -776,7 +776,7 @@ it.live("a thread whose subagents were stopped moves with their task and their w
       );
       expect(reports?.role).toBe("assistant");
       expect(reports?.text).toContain("(interrupted)");
-      const branch = `t3code/moved/${moved.handoffId.slice(0, 8)}/1-sub-bisect`;
+      const branch = `treyam/moved/${moved.handoffId.slice(0, 8)}/1-sub-bisect`;
       expect(there.thread.movedSubagentBranches).toEqual([branch]);
       const first = (yield* Ref.get(turns)).find((turn) => turn.threadId === moved.threadId);
       expect(first?.text).toContain(`${branch} (Git LFS pointers)`);

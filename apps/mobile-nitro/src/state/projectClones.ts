@@ -1,5 +1,5 @@
-import { parseScopedProjectKey, scopedProjectKey } from "@t3tools/client-runtime/environment";
-import type { EnvironmentId, ProjectCloneSnapshot, ProjectId } from "@t3tools/contracts";
+import { parseScopedProjectKey, scopedProjectKey } from "@treyam/client-runtime/environment";
+import type { EnvironmentId, ProjectCloneSnapshot, ProjectId } from "@treyam/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 
 import { appAtomRegistry } from "./registry.ts";

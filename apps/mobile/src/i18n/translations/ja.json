@@ -193,6 +193,7 @@
   "f5d52ecc6e4e824d": ["エージェントを表示するには ", ["product"], " にサインインしてください"],
   "48e19f09d546191b": [["product"], " に接続できませんでした"],
   "46031a631d8ffd36": "エージェントを読み込んでいます…",
+  "404bf37d83d368dc": "Ask an agent in TREYAM to make a widget",
   "715f10c75e69c6df": "アカウント",
   "018f9e5edf0f7b0a": ["更新するには ", ["app"], " を開いてください"],
   "b41df0905d0e909e": "報告されたセッションの上限はありません",
@@ -276,12 +277,12 @@
   "82bcca755b3375da": "そちらではプレビュートンネルがオフのため、ローカルサーバーはストリーミングブラウザでのみ開けます。",
   "02149a5e94cf92b9": "このデバイスでは localhost のページを開けません",
   "01e9eeba94f16e47": [["reason"], " このタブではストリーミングブラウザを引き続き使えます。"],
-  "dfeb121b3d5b58c6": [["environment"], " の T3 Code を更新してください"],
+  "756ce2c4282d1aa4": ["Update TREYAM on ", ["environment"]],
   "75468727bc97f171": [["environment"], " に接続されていません"],
   "ef0966762e0bc8a2": [["host"], " に到達できません"],
-  "af5b12bdf2165f3d": [
+  "698ebd7ec3bc7629": [
     ["environment"],
-    " で実行中の T3 Code は、この端末で localhost ページを開けないバージョンです。そちらで更新してから、もう一度お試しください。"
+    " runs a version of TREYAM that can't open its localhost pages on this device. Update it there, then try again."
   ],
   "e0024a2eaf9b5531": [
     ["environment"],
@@ -335,41 +336,43 @@
     ],
     "に新しいデバイスがサインインしました"
   ],
-  "dc169b011b0738a6": [
+  "4841628abdbb8a8f": [
     ["device"],
-    " が ",
+    " connected through ",
     ["product"],
-    " 経由で接続しました。心当たりがない場合は、そのコンピューターの T3 Code で 設定 → アクセス から削除してください。"
+    ". If this was not you, remove it in Settings → Access in TREYAM on that computer."
   ],
-  "c8b9648b261cadc6": [
+  "18f00c4d82310a13": [
     [
       "count",
       "plural",
       {
-        "other": [["count"], " 台のデバイス"]
+        "one": [["count"], " device"],
+        "other": [["count"], " devices"]
       }
     ],
-    "が ",
+    " connected through ",
     ["product"],
-    " 経由で接続しました。心当たりがない場合は、そのコンピューターの T3 Code で 設定 → アクセス から削除してください。"
+    ". If this was not you, remove them in Settings → Access in TREYAM on that computer."
   ],
-  "264a434905bff2fe": [
+  "11e56ce4bfb14b5c": [
     ["device"],
-    " が ",
+    " connected through ",
     ["product"],
-    " 経由で接続しました。心当たりがない場合は、各コンピューターの T3 Code で 設定 → アクセス から削除してください。"
+    ". If this was not you, remove it in Settings → Access in TREYAM on each computer."
   ],
-  "6d9f3fb9c7f97392": [
+  "5c189650d92fcd5d": [
     [
       "count",
       "plural",
       {
-        "other": [["count"], " 台のデバイス"]
+        "one": [["count"], " device"],
+        "other": [["count"], " devices"]
       }
     ],
-    "が ",
+    " connected through ",
     ["product"],
-    " 経由で接続しました。心当たりがない場合は、各コンピューターの T3 Code で 設定 → アクセス から削除してください。"
+    ". If this was not you, remove them in Settings → Access in TREYAM on each computer."
   ],
   "1b724aa461039271": "拒否",
   "24cb27df6ff1c9fc": "承認",
@@ -446,6 +449,7 @@
   "803b8be95bc84f86": [["folder"], "に保存しました"],
   "adf5b34fa8c2558e": "動画を保存できませんでした",
   "5d9ec13a4496fad2": "画像を保存できませんでした",
+  "40b7db518ec032d4": "Allow TREYAM to add photos in Settings.",
   "02a856cd05be1a3a": "共有",
   "a2abf7c762846f68": "画像",
   "0b303b3ba7026e1f": "ファイル",
@@ -622,10 +626,9 @@
   "20de429f218cecde": [["name"], " が過負荷です"],
   "cc68f10e6c5a1150": "システムがメモリを解放する間、エージェントが待たされ続けるため、応答しなくなる可能性があります。最も大きいエージェントを停止すると、他のエージェントが楽になります。",
   "86bfd4007360f1b2": "ディスクがいっぱいになるとエージェントは失敗します。不要になったワークツリーを削除してください。",
-  "54088d2b7b56b87b": [
-    "T3 Code がデータとワークツリーを保存している場所の残りは ",
+  "9161836b53cca7cd": [
     ["free"],
-    " です。いっぱいになるとエージェントは失敗します。不要になったワークツリーを削除してください。"
+    " left where TREYAM keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
   "79c1175191d93fb9": "ほとんどの時間、処理が空き CPU を待っているため、エージェントとビルドの動作が遅くなっています。",
   "a6932d527b6e3772": "ほとんどの時間、処理がディスクの読み書きを待っているため、エージェントの動作が遅くなっています。",
@@ -795,6 +798,7 @@
   "a8fc51f0b2663813": "スレッドをスヌーズしました",
   "01d4c303ea0528cd": "スレッドのピン留めを解除しました",
   "c9d86f68f5e2e61f": "元に戻す",
+  "dbf951dab99d3310": "That took too long, so TREYAM didn't do it. Try again.",
   "dd633616606eb095": "ラベルを検索",
   "fc859072a76ba3d6": "ユーザーを検索",
   "07c70cd83e3aa30c": "ラベルを読み込めませんでした",
@@ -871,7 +875,7 @@
   "06f372b474ad4cc7": "環境はオフラインです",
   "d499607681259951": "Issue を読み込むには再接続してください。",
   "9d4dd7d1d3c2c1bf": "Issue を利用できません",
-  "129754340233135d": "Issue を参照するには、環境の T3 Code サーバーを更新してください。",
+  "37ea57dab6a36846": "Update the environment's TREYAM server to browse issues.",
   "a20baba0c6f9c47f": "環境を接続",
   "6302509a41c43566": "Issue を参照するには、設定で環境を追加してください。",
   "ee07a37a7d4fa36f": "次のページを読み込めませんでした。",
@@ -2327,12 +2331,13 @@
   "8a8ff278f0e01f14": "クラウド環境を更新",
   "27c4ea0622dd8d08": "まだ接続されている環境はありません。",
   "20fb17df3ae85930": "+ をタップして追加します。",
+  "3ea4c21bbab393d9": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the TREYAM widget to your Home Screen and pick it.",
   "30744965b7824336": "オフ",
   "a0027242afc82925": "エージェントは T3 チームにフィードバックを送信しません。",
   "67b629d0f2dcabdb": "依頼したとき",
   "0c642bfe7530bfda": "依頼すると短いレポートが表示され、承認した場合に送信します。",
   "7649181bd2173f19": "自動",
-  "1c3550ca6f3e631a": "エージェントが自ら遭遇した T3 Code の問題も報告します。",
+  "5d0354f9c6ceb4fe": "Agents also report TREYAM problems they hit on their own.",
   "7f4410b72f4ab572": ["ベータ: ", ["feature"]],
   "eaa192350a5a77de": "高速ワークツリーチェックアウト",
   "852caba091be79ab": "Mac では、すべてのファイルを書き込む代わりに、T3 ホームフォルダーにキャッシュしたチェックアウトから新しいワークツリーを複製します。できない場合は Git の通常のチェックアウトを使います。オフにするとキャッシュは削除されます。",
@@ -2653,7 +2658,7 @@
   "643ce90b70e3e880": "ワークツリー",
   "bc8eac5a8919c85d": "メンテナンス",
   "e6535d88f90039cc": "継承",
-  "750644884d474a34": "リポジトリの t3.json、または現在のチェックアウトを使用します。",
+  "41f5c596db2fc45f": "Use the repository's treyam.json, or the current checkout.",
   "5d846b3658d199c0": "新しいスレッドを既存のワークスペースで開始します。",
   "8026905e4e0749c4": "新しいスレッドごとに別のチェックアウトを用意します。",
   "112aa42155af0019": "コマンドとファイルの変更の前に確認します。",
@@ -2664,7 +2669,7 @@
   "5289ecdc32c9f73d": "エージェントが終わったら回答を表示します。",
   "edb858c509e59378": "完成した段落",
   "4049cded13bd35e9": "段落やコードブロックが完成するたびに表示します。",
-  "daf7725a67ee91fe": "リポジトリの t3.json を使用するか、再帰的に初期化します。",
+  "dd6d0a06dacd5243": "Use the repository's treyam.json, or initialize recursively.",
   "4f2415e4e64f745b": "再帰的",
   "ce56f2b3158d3b23": "入れ子になったサブモジュールも初期化します。",
   "6da640c1bb806b85": "最上位のみ",
@@ -3534,7 +3539,6 @@
   "08ace06c89b1257e": "サインインを完了",
   "702686f194689cec": "今後表示しない",
   "688280f8a1e75025": "オフにする",
-  "6a8ce5846e51d3bd": ["T3 Code のエージェントで ", ["server"], " をオフにする"],
   "2f534072153fe558": "オフ",
   "a10f79215faceff5": [["preview"], "、オフ"],
   "9fe86c1eda93d28b": ["画像を利用できません。", ["detail"]],
@@ -3555,7 +3559,7 @@
   "6d49600afc9dede2": "このキューで待機中のメッセージはありません。",
   "509a461bc24d0107": "添付ファイル",
   "7ac271fd763812bc": "キュー内のメッセージ",
-  "202218c66cf95127": "T3 Code から送信",
+  "4d81aeaabce47f62": "Sent by TREYAM",
   "79dc8f0e03d92a29": "編集中",
   "a4a5a4c55a65e00d": ["キュー内のメッセージ ", ["number"], " の操作"],
   "30acc752519ca54c": "今すぐ送信",
@@ -4367,11 +4371,10 @@
   "ece7c59acc26a52f": "差分を解決しています",
   "72ff7998c0bc5796": "ファイルをチェックアウトしています",
   "f999afca00c8768e": "停滞中",
-  "1c0b60942485e277": ["T3 Code の更新は ", ["organization"], " が管理しています。"],
-  "3790963245580be2": [
-    "T3 Code の更新は ",
+  "d0b12a88d6dac6a4": [["organization"], " manages TREYAM updates."],
+  "c11e1e2fa4167b84": [
     ["organization"],
-    " が管理しています。インストールできるのは安定版のみです。"
+    " manages TREYAM updates. Only stable releases can be installed."
   ],
   "78f24f0bffc911e5": [["organization"], " により、スレッドは「要承認」に制限されています。"],
   "3d01047596ba4f86": [
@@ -4388,7 +4391,7 @@
     ["organization"],
     " のポリシーでは、他のデバイスからの接続は許可されていません。"
   ],
-  "9f63780fba436eaf": [["organization"], " のポリシーでは、T3 Connect は許可されていません。"],
+  "4ea98bf960a16709": [["organization"], "'s policy does not allow TREYAM Connect."],
   "ce3cd163937e0408": [["organization"], " のポリシーでは、Webhook タスクは許可されていません。"],
   "dd55ffa14363ed2b": [
     ["organization"],
@@ -4402,12 +4405,12 @@
     ["organization"],
     " のポリシーでは、プロジェクトのワークツリーレイアウトコマンドは許可されていません。"
   ],
-  "b13dfb8a465528df": [
-    "エージェントが ",
+  "711876a31dd84d9d": [
+    "Prepare context while the agent works with ",
     ["providers"],
-    " で作業中にコンテキストを準備します。",
+    ". For ",
     ["openCode"],
-    " では、次に T3 Code がサーバーを起動したときに変更が反映されます。Codex のテストでは待ち時間が 7～8 秒から 約 20 ミリ秒に短縮されました。Codex にはリモート圧縮 v2 が必要で、変更は次のターンで反映されます。"
+    ", changes apply the next time TREYAM starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
   ],
   "5d32a2f2dc3fa825": "デフォルトを使用",
   "9166fb07e13f1ba7": "戻ってきたとき",
@@ -4416,7 +4419,7 @@
   "173fdc5b4643db9d": "このマシンにはインストールされていません。",
   "844111bf06abda7b": "Cookie を読み取るにはキーチェーンへのアクセスが必要です。",
   "5200d1e06ba2b6af": "キーチェーンに暗号化キーがありません。そのブラウザーに一度サインインしてから、再試行してください。",
-  "5ca851d41763ed6e": "システム設定 → プライバシーとセキュリティで T3 Code にフルディスクアクセスを許可してから、再試行してください。",
+  "5b6ac9eeb3a8e100": "Give TREYAM Full Disk Access in System Settings → Privacy & Security, then retry.",
   "0014fd338f658c7e": "Cookie データベースを読み取れるように、先にブラウザーを終了してください。",
   "a9c9b92f663fa340": "このプラットフォームでは、このブラウザーからインポートできません。",
   "d8429a8868b599d8": "システムのキーリングにアクセスできませんでした。デスクトップのキーリングが実行中でロック解除されていることを確認してから、再試行してください。",
@@ -4564,11 +4567,11 @@
   "883d489d2c10e9c0": [["machine"], " への移動を承認"],
   "9438f05ee269d191": "拒否しました",
   "d507ee6caf81d7fd": "終了",
-  "127f416f5b8ac336": "macOS では、ローカルエージェントとそのツールのメモリ使用量が T3 Code の合計に含まれることがあります。",
-  "0720c6a62e83b5b4": [
-    "ローカルエージェントとそのツールは約 ",
+  "48e78b985a58a3c7": "macOS can include local agents and their tools in TREYAM’s memory total.",
+  "43faa8612d1e7632": [
+    "Local agents and their tools use about ",
     ["usage"],
-    " を使用しています。macOS では、この使用量が T3 Code の合計に含まれることがあります。"
+    ". macOS can include this in TREYAM’s memory total."
   ],
   "cd1f04ec5213bc69": [["reason"], " としてクローズしました"],
   "37e7b53aa3d58048": "クローズしました",
@@ -6730,9 +6733,9 @@
   "01072a167f10eb08": "圧縮しています…",
   "cd7b04b6cf312a8e": "キャッシュの期限切れ前に自動圧縮しました",
   "29996e99c60908c9": "送信前にコンテキストを圧縮しました",
-  "b4dc01021faf4127": "公開 URL を使うには、この環境を T3 Connect にリンクしてください。",
-  "c197c95f5ed66584": "このアドレスを呼び出せるのはこのコンピューターだけです。公開 URL を使うには T3 Connect をリンクしてください。",
-  "656bc2938fa43ab7": "この環境のアドレスに到達できる場所ならどこでも動作します (Tailscale や独自のプロキシ経由など)。公開 URL を使うには T3 Connect をリンクしてください。",
+  "a24efb92f95e45a5": "Link this environment to TREYAM Connect for a public URL.",
+  "af831d9aba3efbe7": "Only this computer can call this address. Link TREYAM Connect for a public URL.",
+  "b01367830f6fba2e": "Works wherever this environment's address is reachable, for example over Tailscale or your own proxy. Link TREYAM Connect for a public URL.",
   "50bf2c8a1914d74d": "このサーバーにはもう登録されていません",
   "ff740b9a85183f7a": "他のワークフローの一部として実行",
   "3a22d6e521b377c5": "手動で開始",
@@ -6775,7 +6778,7 @@
   ],
   "f2364cf2e915fb11": "WebSocket の認可証明を作成できませんでした。",
   "fa218ed09d743bea": "クラウドのサインインが変更されました。環境を認可するには、もう一度サインインしてください。",
-  "b333695edbedd54d": "T3 Connect のサインインが読み込まれるのを待っています。",
+  "5d5d655d76cd5fa6": "Waiting for the TREYAM Connect sign-in to load.",
   "84d2e00915e85ac4": "環境の認可証明を作成できませんでした。",
   "bb92b468263bf828": "環境の認可キーを読み込めませんでした。",
   "10a08bee0ec77b65": "環境の資格情報の更新がタイムアウトしました。",
@@ -6784,45 +6787,30 @@
     ["host"],
     " に接続するには、アプリを更新するか、互換性のあるリリースを使用してください。"
   ],
-  "c74f5d4944999841": [
-    "このクライアントには新しいサーバーが必要です。接続するには ",
+  "0fd0670fda5c0591": [
+    "This client requires a newer server. Update TREYAM on ",
     ["host"],
-    " の T3 Code を更新してください。"
+    " to connect."
   ],
   "061db4286660c980": "このデバイスはオフラインです",
-  "7ada273df5553bca": "このデバイスは T3 Connect のサインイン情報を読み込み中です",
+  "70b3b7f9fd0caf07": "This device is still loading its TREYAM Connect sign-in",
   "bc1e9f13486ec3a5": [["host"], " はこのデバイスの承認を待っています"],
-  "48914c27b7c236c1": [["host"], " の T3 Code は古いバージョンです"],
+  "a03ec80f7d0cd6f9": [["host"], " runs an older TREYAM"],
   "1264a8595d7f54c0": "このデバイスの時計がずれています",
-  "7f1fbbeca06af652": [["host"], " はあなたの T3 Connect アカウントにリンクされていません"],
-  "a74cb03733de05dd": "T3 Connect がエラーを返しました",
   "9cb566bb725d2984": [["host"], " のトンネルはまだ設定中です"],
-  "57dea97fc7fb406f": [["host"], " で T3 Connect が有効になっていません"],
+  "554ef52a045a26fa": ["TREYAM Connect is not turned on for ", ["host"]],
   "ec84381209552a7a": [["host"], " のトンネルはオフラインです"],
-  "ff7dd3aab2eb7853": [
-    "トンネルは動作していますが、",
-    ["host"],
-    " の T3 Code が応答しませんでした"
-  ],
-  "d5e292bd317ce0f5": [["host"], " の T3 Code から予期しない応答がありました"],
+  "404094536f5cce56": ["Tunnel works, but TREYAM on ", ["host"], " did not answer"],
+  "7ea4af83c43693cf": ["TREYAM on ", ["host"], " sent an unexpected answer"],
   "1eaee247ae41504e": [["host"], " のトンネルアドレスを解決できませんでした"],
   "e10f24b8aaffb6cc": [["host"], " のトンネルへの安全な接続に失敗しました"],
   "89afd6fd3f7e1da0": [["host"], " のトンネルが接続を拒否しました"],
   "b55a208cde6310e5": [["host"], " が時間内に応答しませんでした"],
   "0e7c41f9168ff3d4": "このデバイスは接続を準備できませんでした",
-  "232d79ff914c910d": "T3 Connect がこのデバイスのサインインを受け付けませんでした",
-  "c987a6d0235cc6c4": "このデバイスから T3 Connect に接続できません",
+  "1c94baf4ac2b8dee": "TREYAM Connect did not accept this device's sign-in",
+  "56ed96a1c796c19e": "This device can't reach TREYAM Connect",
   "8f820ec6dbabefd2": ["このデバイスから ", ["host"], " のトンネルに接続できません"],
-  "5ec39810fe974f5c": ["T3 Connect が ", ["host"], " のトンネルに接続できませんでした"],
-  "51ae508ed80acee6": [["host"], " の T3 Code がこのデバイスを受け付けませんでした"],
-  "0bdc021cb93821d7": [["host"], " の T3 Code が応答しませんでした"],
-  "bb54c41bcdcd711b": [
-    ["host"],
-    " で [設定] > [共有とアクセス] を確認するか、`t3 connect status` を実行してください。"
-  ],
-  "b3fb340aca1c3cf1": "このデバイスをインターネットに接続してください。T3 Code は自動的に再接続します。",
-  "6c121f1343c70355": "しばらくお待ちください。T3 Code は自動的に再試行します。",
-  "50aa3d832d08ed63": "待機が続く場合は、このデバイスで T3 Code を再読み込みまたは再起動してください。",
+  "6be98ab90b11e968": ["TREYAM Connect could not reach ", ["host"], "'s tunnel"],
   "d8acbd125d2486c5": [
     ["host"],
     " に接続済みのデバイスで [設定] > [共有とアクセス] を開き、",
@@ -6833,48 +6821,48 @@
     ["host"],
     " に接続済みのデバイスで [設定] > [共有とアクセス] を開き、このデバイスを承認してください。"
   ],
-  "f3e316ff9ac84c8f": [
-    "または ",
-    ["host"],
-    " で `t3 auth connect-device approve ",
+  "d2a9c1eb99340ac0": [
+    "Or run `treyam auth connect-device approve ",
     ["code"],
-    "` を実行してください。"
+    "` on ",
+    ["host"],
+    "."
   ],
-  "2cdb53a074eaf3e2": [["host"], " の T3 Code を更新してください。"],
+  "3135e481e0bb1001": ["Update TREYAM on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "このデバイスと ",
     ["host"],
     " で日付と時刻の自動設定をオンにしてから、再試行してください。"
   ],
-  "959db46811a67482": "このデバイスがホストと同じ T3 Connect アカウントにサインインしているか確認してください。",
-  "08623649139481e8": [
+  "821cff2b4ed6bd7b": [
+    "This device's session on ",
     ["host"],
-    " で [設定] > [共有とアクセス] を開き、T3 Connect をオンにしてください。"
+    " expired. Retry, or sign out of TREYAM Connect and sign in again."
   ],
-  "5aa542d96a0586e4": "1 分ほどお待ちください。T3 Code は自動的に再試行します。",
-  "da20a85d67fc4a71": "数分お待ちください。T3 Code は自動的に再試行します。",
   "e3f82d69d5f4af68": "失敗が続く場合は、診断情報をコピーして報告してください。",
-  "22c061bbf746d551": [
-    ["host"],
-    " がスリープしておらず、T3 Code が実行中であることを確認してください。"
-  ],
+  "67c51a406f06d0a0": ["Make sure ", ["host"], " is awake and TREYAM is running on it."],
   "39eb7a38b5f05efa": [
     ["host"],
     " の VPN や Tailscale の出口ノードがトンネル (ポート 7844) をブロックしている可能性があります。オフにするか、トンネルを許可してください。"
   ],
-  "3819e28f9f4791d8": [["host"], " で T3 Code を開くか再起動してください。"],
+  "879b16af04d1833f": ["Open or restart TREYAM on ", ["host"], "."],
   "9bf7e48e6694d2cf": [["host"], " がスリープしておらず、オンラインであることを確認してください。"],
-  "66be29976146fa46": "このデバイスで T3 Code を再起動してください。",
+  "e7dc7bd9f35d52be": "Restart TREYAM on this device.",
   "a06bdd94d9a766d7": [
     "失敗が続く場合は、このデバイスから ",
     ["host"],
     " を削除して追加し直してください。"
   ],
-  "a300aff809415eee": "T3 Connect からサインアウトして、もう一度サインインしてください。",
+  "23264c465aa876a5": "Sign out of TREYAM Connect and sign in again.",
   "e074b845dd506894": "このデバイスのインターネット接続を確認してください。",
-  "886730f4461ac81a": "このデバイスの VPN、ファイアウォール、広告ブロッカーが T3 Connect をブロックしている可能性があります。",
+  "3d3ea2abae955139": "A VPN, firewall, or ad blocker on this device can block TREYAM Connect.",
   "78e71c35396e1200": "このデバイスの VPN、ファイアウォール、DNS フィルターがトンネルをブロックしている可能性があります。",
   "1a91e028fcc66d25": "別のネットワークを試すか、Tailscale アドレスなどの直接ルートを追加してください。",
+  "fad4de39c10d0623": [
+    "This device's sign-in to ",
+    ["host"],
+    " does not grant the required access. Retry, or sign out of TREYAM Connect and sign in again."
+  ],
   "a13e24621d73dee1": [
     "このデバイスの ",
     ["host"],
@@ -6882,10 +6870,10 @@
     ["host"],
     " の新しいペアリングリンクでもう一度ペアリングしてください。"
   ],
-  "af6e26f55b8534f4": [["host"], " で T3 Code が実行中であることを確認してください。"],
+  "0a155711264f7467": ["Make sure TREYAM is running on ", ["host"], "."],
   "908211dc25baaa25": "再試行してください。失敗が続く場合は、診断情報をコピーしてください。",
   "febd60fc49e52e52": [["host"], " のトンネル"],
-  "77cf0dd437e97fc8": [["host"], " の T3 Code"],
+  "ffd54f65de928c71": ["TREYAM on ", ["host"]],
   "19525502f7f9d83d": "原因",
   "142615b813f083e3": "HTTP ステータス",
   "5097e97ca9105f0b": "試行回数",
@@ -6899,12 +6887,12 @@
   "1a0b465bc6ae14a6": [["host"], " は保存されたどのルートでも応答しませんでした。"],
   "f5ab5f07f6647836": ["接続プロファイル ", ["connectionId"], " は利用できません。"],
   "1b71a62f4551088c": ["接続の資格情報 ", ["connectionId"], " は利用できません。"],
-  "14c3786a3f156c23": [
-    "このアドレスでは別の T3 Code が動作しています（",
-    ["expected"],
-    " ではなく ",
+  "bc196019a690501b": [
+    "This address now runs a different TREYAM install (",
     ["actual"],
-    "）。この接続を削除して、もう一度追加してください。"
+    ", not ",
+    ["expected"],
+    "). Remove this connection and add it again."
   ],
   "6a7eefcdebd51956": "環境の資格情報が無効です。",
   "0a923bdf389555ac": "環境の資格情報に必要なアクセス権がありません。",
@@ -6914,18 +6902,19 @@
   "c168c9fffdde7ad8": "環境が接続を認可できませんでした。",
   "306dc7a7b3d1ea18": [["host"], " が ", ["seconds"], " 秒間フリーズしました"],
   "3fefb8cc98706b0e": ["CPU が過負荷です (", ["cpuCount"], " コアで負荷 ", ["load"], ")。"],
-  "c8b5aa11f271a13f": [["host"], " の T3 Code はビジー状態で応答できませんでした。"],
+  "a88d70cb66f9f215": ["TREYAM on ", ["host"], " was too busy to answer."],
   "8abbb805af80b2a5": "ペアリングの詳細が無効です。",
   "f0d1a3ad1f6a872f": [
     "そのアドレスは別のマシンである ",
     ["host"],
     " につながります。代わりに独立した環境として追加してください。"
   ],
+  "e81936d8248db09e": "Only an address TREYAM Connect found can be paired directly.",
   "9e0bfb0117e752dd": "環境の URL が無効です。",
   "78b74c9039fcde9a": "編集できるのは保存済みのベアラー環境のみです。",
   "3aebd53b885b54da": "保存済みのベアラー資格情報は利用できません。",
-  "b621c5f18bf15dbe": [["host"], " の T3 Code は自動で更新できないため、手動で更新してください。"],
-  "eb5348123c451d7e": [["host"], " は互換性のある T3 Code のバージョンで復帰しませんでした。"],
+  "a1c9a68345ce7ad4": ["Update TREYAM on ", ["host"], " manually; it cannot update itself."],
+  "afd2ddae77e0e014": [["host"], " did not come back on a compatible TREYAM version."],
   "967e098b5f1cd486": "利用可能",
   "e5178e2feb17b236": "接続しています...",
   "fc6c336587b4276a": "ホストでの承認を待っています",
@@ -6993,7 +6982,7 @@
   "4f334daae8d6f5fd": "このブラウザーはデバイスの WebRTC ストリームを受信できません。",
   "f1b60a28c714227b": "このブラウザーは Android のストリームをデコードできません (WebCodecs が利用できません)。",
   "65dacd78e64ee408": "このブラウザーはこのデバイスのストリームをデコードできません (WebCodecs が利用できません)。",
-  "d3136d981487784d": "DNS またはファイアウォールが T3 Connect をブロックしている可能性があります。別の Wi-Fi やモバイルデータなど、別のネットワークをお試しください。",
+  "5105e4fdf37606fb": "Your DNS or firewall may be blocking TREYAM Connect. Try another network, such as a different Wi-Fi or mobile data.",
   "6fe2a1d2cdd2b639": "過負荷、スリープ中、またはネットワークから切断されている可能性があります。",
   "94bf1f38fc8b649e": [["host"], " は 60 秒以内にメッセージを確認しませんでした。"],
   "43f8b64a91308514": "Git URL",
@@ -7028,9 +7017,9 @@
   "c0f95819f7b40c4a": "リレーが認証済みリクエストを拒否しました。",
   "d97bd3895f42af39": "リレーが期限切れの環境リンク証明を拒否しました。",
   "ef1c3cc4ca798ef0": ["リレーが環境リンク証明を拒否しました (", ["reason"], ")。"],
-  "f1d9007e232392b0": "リレーにこの環境の有効なリンクがありません。T3 Connect から登録解除された場合は、そのマシンで再度リンクしてください。",
-  "8589743dd6d95593": "この環境の T3 Connect トンネルはまだ設定中です。",
-  "7ce2293d65777d54": "この環境はエージェントのアクティビティを公開するためだけにリンクされているため、接続を受け付けられません。そのコンピューターで [設定] > [共有とアクセス] を開き、T3 Connect をオンにしてください。",
+  "3d0c5e3901c21435": "Relay has no active link for this environment. If it was deregistered from TREYAM Connect, link it again on that machine.",
+  "8dfedaff338c3732": "The environment's TREYAM Connect tunnel is still being set up.",
+  "35fe15a36636770f": "This environment is linked only to publish agent activity, so it cannot accept connections. On that computer, open Settings > Sharing & access and turn TREYAM Connect on.",
   "0185144978496216": ["リレーが環境への接続リクエストを拒否しました (", ["reason"], ")。"],
   "7862e9408c2e2094": "リレーが環境への接続リクエストを拒否しました。",
   "a7ae4d73f8f95762": ["リレーが環境のエンドポイントに到達できませんでした (", ["reason"], ")。"],
@@ -7048,14 +7037,14 @@
     ["reason"],
     ")。"
   ],
-  "9d908d3bc33e3492": [
-    "リレーがリンクを拒否しました: このアカウントのマネージドトンネルはすでに上限の ",
+  "bfcb0d0a6d5bda98": [
+    "Relay refused the link: this account already has its maximum of ",
     ["maxTunnels"],
-    " 個に達しています。環境のリンクを解除するか、Web 版またはデスクトップ版の T3 Connect アカウント設定で有料の T3 Chat アカウントをリンクしてください。Pro ではデフォルトの上限が ",
+    " managed tunnels. Unlink an environment, or link a paid T3 Chat account in your TREYAM Connect account settings on web or desktop. Pro raises the default limit to ",
     ["pro"],
-    " 個、Premier では ",
+    " and Premier to ",
     ["premier"],
-    " 個に増えます。"
+    "."
   ],
   "393dd3ea657c1ffd": [
     "リレーがリンクを拒否しました: このアカウントのマネージドトンネルはすでに上限の ",
@@ -7071,7 +7060,7 @@
   "95690dfe04bff138": ["リレーで内部エラーが発生しました (", ["reason"], ")。"],
   "451052f59781a678": "リレーがリクエストを完了する前にタイムアウトしました (HTTP 504)。数分後にもう一度お試しください。失敗が続く場合は、報告時にトレース ID をコピーしてください。",
   "cd1b7f7fe4209f60": ["リレーが予期しない HTTP ", ["status"], " を返しました。"],
-  "9aaa21da01497d8d": "しばらくオフラインだったため、T3 Connect トンネルが削除されました。再接続するには、そのコンピューターで T3 Code を起動し、最新バージョンに更新してください。",
+  "1828e9d3165d4ecc": "Offline for a while, so its TREYAM Connect tunnel was removed. Start TREYAM on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "リレーの DPoP 証明キーを読み込めませんでした。",
   "9516251633488486": "リレーの DPoP アクセストークンの交換がタイムアウトしました。",
   "1860144bdea16f13": "リレーの環境一覧の取得がタイムアウトしました。",
@@ -7122,14 +7111,15 @@
   "732a89aba392f0e2": "リレーが予期しない DPoP アクセストークンのスコープを付与しました。",
   "5f452876d6f22e93": "リレートークンの DPoP 証明を作成できませんでした。",
   "5ccb5d6ac62fb4c4": "リレーリクエストの DPoP 証明を作成できませんでした。",
-  "6901989f53524711": "T3 Connect のセッショントークンを取得できませんでした。",
-  "33a1468c910c1c59": "T3 Connect のセッショントークンの取得がタイムアウトしました。",
-  "8d8c6560ae7c6983": "T3 Connect のセッショントークンは利用できません。",
-  "5dcd1920bf4390e5": "環境の登録を解除する前に T3 Connect にサインインしてください。",
-  "90eecee7de5a621f": "T3 Chat をリンクする前に T3 Connect にサインインしてください。",
-  "165d0f587b040a74": "T3 Chat のリンクを解除する前に T3 Connect にサインインしてください。",
-  "4ab74e5b04bcbbdb": "リレーのデータを読み込む前に T3 Connect にサインインしてください。",
-  "f50c2c167df8c59e": "T3 Connect のデータを読み込めませんでした。",
+  "065def41a83dbff1": "Could not obtain the TREYAM Connect session token.",
+  "894fc17dd22992c8": "Timed out obtaining the TREYAM Connect session token.",
+  "681e413f4b318296": "The TREYAM Connect session token is unavailable.",
+  "f6ae221837fa45bf": "Sign in to TREYAM Connect before deregistering an environment.",
+  "cc830f9079a2adf6": "Sign in to TREYAM Connect before linking T3 Chat.",
+  "714e669b7947a948": "Sign in to TREYAM Connect before unlinking T3 Chat.",
+  "030370e6d76cc5fd": "Sign in to TREYAM Connect before adding or rejecting a machine.",
+  "5ba83fa92c896080": "Sign in to TREYAM Connect before loading relay data.",
+  "dcf4d7348c93687c": "Could not load TREYAM Connect data.",
   "3d04fa76db44a4c8": ["この接続には ", ["scope"], " が必要です。"],
   "849d98121b8e81c5": [["host"], " は接続されていません。"],
   "0521142bfed308ba": [
@@ -7183,7 +7173,7 @@
     ]
   ],
   "5906e2d9c2a37c35": ["「", ["name"], "」は添付ファイルの上限 ", ["size"], " を超えています。"],
-  "7a852a806bf97a90": "このアカウントでは T3 Connect 経由でその環境に到達できませんでした。",
+  "c1ebb93593b37d4c": "Could not reach that environment through TREYAM Connect with this account.",
   "2cab5cc58b8bf952": "デバイスツールのバージョンはまだ確認されていません。",
   "faf9a54c3da0cfa0": "デバイスハブ",
   "dd60f32ec278b01d": "エージェントツール",
@@ -7470,12 +7460,11 @@
   "94e485621988ab44": ["パス: ", ["path"]],
   "ff56417bdb195448": ["環境: ", ["environment"]],
   "d4c2ae84e841347e": ["グループ化された ", ["count"], " 件のプロジェクトエントリを削除します。"],
-  "883dcb0264d65bf1": "それらのスレッドとアーカイブ済みのスレッドは T3 Code から削除されます。プロバイダーのセッションは保持されます。",
-  "f8991a490732b907": "アーカイブ済みのスレッドは T3 Code から削除されます。プロバイダーのセッションは保持されます。",
+  "8ab00ccde32fc8fd": "Those threads and any archived threads are deleted from TREYAM. Provider sessions are kept.",
+  "daefe7ed96c1fa3d": "Any archived threads are deleted from TREYAM. Provider sessions are kept.",
   "bebcd316dae945d9": "削除されるのはプロジェクトのエントリだけで、ディスク上のファイルは削除されません。",
   "35dbd4fa0d95b57e": "このグループ化されたプロジェクト内の他のエントリには影響しません。",
   "0e54bead1984a4c7": "この操作は元に戻せません。",
-  "fc2ffe5f298d89fa": "この環境のセッションは無効になりました (invalid_credential)。ページを再読み込みするか、T3 Code を終了して開き直してください。",
   "f35ed412353e4761": "環境が PR のリクエストに応答しませんでした。",
   "fbd8f6c6e68baa18": "環境が削除されました。",
   "d08ccb18ce9f350f": "環境の HTTP 接続の準備ができていません。",
@@ -7537,7 +7526,7 @@
     " への切り替えを再試行してください。"
   ],
   "bea831d808c58a30": "サーバーの更新に失敗しました：",
-  "806f44c2bf6a1aa6": "T3 Code ツール",
+  "d80d5b4ca0af6350": "TREYAM tools",
   "4794fd5ae2302a97": ["常に許可：", ["count"], " 件"],
   "7d58eea9b7b3617b": "環境のデータを同期できませんでした。",
   "1f18ce565b54190e": [
@@ -7646,7 +7635,13 @@
   "82aeb2358dc16045": [["groups"], " を待っています"],
   "1bd9dfcadea4c554": [["groups"], " を実行中"],
   "5caab9cd43475707": ["あなたの操作待ち · ", ["kind"]],
-  "ece450a743ee54dc": ["あなたの操作待ち · ", { "i": 1, "v": "v" }],
+  "ece450a743ee54dc": [
+    "あなたの操作待ち · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3e1325a7c4923f84": "対応待ち",
   "94d9357656f20c22": ["あなたの操作待ち · ", ["tasks"]],
   "d0a56145cb89b208": "サブエージェントを待っています",
@@ -7709,7 +7704,7 @@
   "86fd5e56fce46f08": "設定されたフック",
   "983f531acc51c3c2": "なぜこれを尋ねられているのですか？",
   "2f74dfe54d8347e3": "フルアクセスでは承認がスキップされますが、エージェント自身の設定にある確認ルールがこの操作に一致するため、確認が求められます。このプロンプトを止めるには、そのルールを削除するか対象を絞ってください。",
-  "ec72bcb7a2beb08b": "フルアクセスでは承認がスキップされますが、エージェントには設定でスキップできない独自の安全確認がいくつかあります (パスを検証できない削除など)。T3 Code ではオフにできないため、リクエスト内容を確認し、想定どおりであれば承認してください。",
+  "9d977a404e3c1c71": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. TREYAM can't turn these off, so check the request and approve it if it's what you expect.",
   "1c7d050a23500052": [
     [
       "count",
@@ -9697,9 +9692,9 @@
   "db5c97ba37b447fc": "リレーの表示",
   "ab1791be94df42b5": "マネージドリレーの接続状態を確認します。",
   "c4753af3e09f2b90": "リレーの管理",
-  "33b60e0f1fb5dd0a": "リレー設定を更新するか、T3 Connect のリンクを解除します。",
+  "786332e6729290aa": "Update relay preferences or unlink TREYAM Connect.",
   "131302c65dab486f": "リレーを設定（管理者）",
-  "e1b7c11173f4c01a": "T3 Connect と、信頼できるペアリング認証情報の発行元を設定または変更します。",
+  "fb187b2cd5b19c24": "Set up or replace TREYAM Connect, including its trusted pairing credential issuer.",
   "b71c623f6b725126": "このセッションの権限を表示するには、この環境に接続してください。",
   "e15223b5e89cdd51": "この環境はセッションを受け付けませんでした。再接続してもう一度お試しください。",
   "599f8a0035749616": "権限を確認できませんでした。自動的に再試行しています。",
@@ -9724,15 +9719,15 @@
   "b6696b946a92478c": [["name"], " (セットアップ、対応済み時)"],
   "28876a1af0f91aaf": [["name"], " (セットアップ)"],
   "88cabe9d3d76aa3c": [["name"], " (対応済み時)"],
-  "1d532ae8b2574e59": [
-    "このプロンプトは ",
+  "b59843cce14cffff": [
+    "This prompt is longer than ",
     ["maxLength"],
-    " 文字を超えているため、T3 Code は開きませんでした。"
+    " characters, so TREYAM did not open it."
   ],
-  "6c259b0d84925fb1": "このプロンプトには非表示の文字しか含まれていないため、悪意のあるものである可能性があります。T3 Code は開きませんでした。",
-  "5ce2e1997e265e92": "このリンクは T3 Code が読み取れないプルリクエストを指しています。",
+  "1a85113834fa5d36": "This prompt had only hidden characters, so it may be malicious. TREYAM did not open it.",
+  "b4bf56e79adbf2ff": "This link names a pull request TREYAM cannot read.",
   "7e2a2a42f64ae9aa": "このリンクにはプロンプトがありません。",
-  "a1c2c8fb58478ef7": "このリンクは T3 Code が読み取れないリポジトリを指しています。",
+  "28b171c9ad591f89": "This link names a repository TREYAM cannot read.",
   "f6dd82054d2c8b75": [
     "停止すると、",
     ["environment"],
@@ -9977,7 +9972,7 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "プレビュー",
   "72204cfcf2944f48": "稼働中のコーディング環境を操作するモバイルコントロール",
-  "4dff75c6cde64b6e": "T3 Code、スレッド",
+  "71c7446266646b3f": "TREYAM, Threads",
   "fef8fba3d31d6e90": [["name"], " のアップロードを再試行"],
   "c487d01b5d9e8bf4": [["name"], " をアップロード中、", ["percent"], "%"],
   "b7fc3c8b11777d62": [["name"], " を開く"],
@@ -10570,7 +10565,7 @@
       "t": "s"
     }
   },
-  "bb42e5259b4a0da4": "T3 Code チームが接続の問題を修正するのに役立ちます。トレースには所要時間、エラーの種類、このアプリセッションの ID、アプリのバージョンが含まれ、スレッド、プロンプト、コードは含まれません。設定 > T3 Code について > 診断 で変更できます。",
+  "77dc56f157986095": "Helps the TREYAM team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About TREYAM > Diagnostics.",
   "303f9e0e53a6ce33": [["environment"], " の操作"],
   "380ac33a4ff9f22e": "環境を読み込んでいます",
   "5db99c0d6e154509": "このデバイスの接続は設定で管理します。",
@@ -10616,9 +10611,10 @@
   "ce40c21be0818962": "トレース ID をコピーします",
   "c084c4ddc415080e": ["トレース ID ", ["traceId"], " をコピー"],
   "5cfe84c84ebab779": [["environment"], " に接続"],
-  "063bcb497a48e505": [
+  "a9b3bf6cedb65cfb": [
+    "Create a pairing code on ",
     ["environment"],
-    " の設定 → 共有とアクセス、または `t3 auth pairing create` でペアリングコードを作成し、ここに入力してください。"
+    ", in its Settings → Sharing & access or with `treyam auth pairing create`, and enter it here."
   ],
   "7faad0b047fe4aa9": "QR コードをスキャン",
   "5aecefdf7630f733": "タップしてスキャン",
@@ -10723,14 +10719,14 @@
   "7464b878a45eda77": "起動時のクラッシュの記録は、ストア版と TestFlight 版のビルドでのみ保存されます。",
   "b769ecfb64585798": "クラッシュレポート",
   "dc7bb245682702c3": "クラッシュレポートを送信",
-  "e98d7b1583b5057c": [
-    "アプリが ",
+  "23903edb1bb2ee55": [
+    "When the app connects to a computer through ",
     ["product"],
-    " 経由でコンピューターに接続すると、各ステップの所要時間、エラーの種類、このアプリセッションの ID、アプリのバージョンを T3 Code チームに送信します。トレースにスレッド、プロンプト、コードは含まれません。"
+    ", it sends the TREYAM team how long each step took, any error type, an ID for this app session, and the app version. Traces never include your threads, prompts, or code."
   ],
   "93eb8ae0bf209025": "クラッシュログを読み込んでいます…",
   "4429ccae147b2b2f": "レポートを GitHub の Issue に貼り付けてください。アプリのバージョン、JavaScript のエラーメッセージ、コンポーネントスタックが含まれます。エラーメッセージにはアプリ内の値が含まれる場合があるため、共有する前に内容を確認してください。",
-  "58df920ec2681250": "アプリがクラッシュしたりエラーが発生したりすると、エラーメッセージ、スタックトレース、アプリのバージョン、デバイスのモデルと OS のバージョンを T3 Code チームに送信します。起動のたびに起動時間も送信します。レポートにはこのインストール固有のランダムな ID が含まれます。",
+  "63243266339b3d36": "When the app crashes or hits an error, it sends the error message, the stack trace, the app version, and the device model and OS version to the TREYAM team. Each launch also sends startup timings. Reports carry a random ID for this install.",
   "1dd993097b000338": "差分を表示できませんでした",
   "9f5803fbf9c4c9f2": "差分ビューをもう一度読み込んでください。",
   "6303d25312581389": "差分を再試行",
@@ -11915,6 +11911,7 @@
     " アプリを読み込めません"
   ],
   "22061afc7cad5f74": "ブラウザーが開いたページのアドレス",
+  "da720d9ece091749": ["Turn off ", ["server"], " for agents in TREYAM"],
   "8aecbd38f1facf71": "ブラウザーでアクセスを許可してください。その後、読み込まれない場合があるページが開きます。そのページのアドレスをコピーして、ここに貼り付けてください。",
   "4740c38b2edd194d": "読み取り専用です。これらのサブエージェントはメッセージを受け付けません。",
   "5a0125dd9241cdec": "読み込んでいます…",
@@ -12484,7 +12481,7 @@
   ],
   "1f8486f9b5a75976": "使用状況へのアクセスを保存できませんでした",
   "411d9136c9e0dae3": "エージェントの使用状況を表示しますか？",
-  "b8621dc367f22530": "T3 Code はシステム全体から各エージェントのこれらの情報を読み取ります。許可するエージェントを選んでください。",
+  "80b45239635ae095": "TREYAM reads these from each agent, system-wide. Pick which agents to allow.",
   "16d1331d666983ae": "エージェントごとに、Web 版またはデスクトップ版の「設定」→「プロバイダー」で変更できます。",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "許可",
@@ -12626,7 +12623,7 @@
   "7b24d6356be51736": "音声入力を開始",
   "6cd19936ba9f9f89": "音声入力を再試行",
   "136e886dfbe5951a": "ボイスレコーダーの準備ができていません。もう一度お試しください。",
-  "8aa3e3ac3bbc5255": "環境で文字起こしするには T3 Code を更新してください。",
+  "aeb0c2bebbb81cb6": "Update TREYAM to transcribe on an environment.",
   "60fbd9ca94b40a70": [["title"], " の理由"],
   "5609160185fd6322": [
     {
@@ -12892,7 +12889,6 @@
   "d94081fe7365f85b": "マシンを追加できませんでした:",
   "a91876ba6f77c9da": "マシンを拒否できませんでした。",
   "9d4f6d521e23b390": "マシンを拒否できませんでした:",
-  "92ec6fee3f2afee1": "マシンを追加または拒否する前に T3 Connect にサインインしてください。",
   "53d86c6c1d6bd54c": "マシンにこのコードが表示されている場合のみ追加してください。",
   "ed5a32eddd489a9d": "マシンの接続を待っています",
   "60886391b6fa0380": "このリクエストのキーが一致しません。拒否してください。",
@@ -12910,7 +12906,13 @@
   "e94e473de6830d10": "グループ",
   "a65290b28738cfdc": "グループを更新できませんでした",
   "fd27cb192580730f": [
-    ["count", "plural", { "other": [["count"], " 件のスレッドを更新できませんでした"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件のスレッドを更新できませんでした"]
+      }
+    ]
   ],
   "c2cb29128044e0d2": "新しいグループ",
   "2cec26b48868bb17": "作成",
@@ -12918,7 +12920,15 @@
   "3399ff8d8652ca56": "スレッドは現在の一覧に残ります。",
   "9f93cd2411723c4a": "スレッドを長押しし、「その他」→「グループに追加」を選びます。グループ内なら「その他」→「グループ」を選びます。フォークとエージェントが開始したスレッドは自動で加わります。サブエージェントは別扱いです。",
   "3842b7c563d94e76": "スレッドを長押しし、「その他」（「整理」があればその中）で「グループに追加」か「グループに移動」を選びます。フォークとエージェントが開始したスレッドは自動で加わります。サブエージェントは別扱いです。",
-  "47cd1f3aafc890ef": [["count", "plural", { "other": ["スレッド ", ["shown"], " 件"] }]],
+  "47cd1f3aafc890ef": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["スレッド ", ["shown"], " 件"]
+      }
+    ]
+  ],
   "5ca008b1629ffacb": ["プルリクエスト：", ["count"]],
   "3e9a8eef15d24479": "グループのスレッドを表示します。",
   "5de57696f3ecc2e5": "グループのスレッドを隠します。",
@@ -12944,15 +12954,22 @@
   "d026e4c5624bd14c": [["title"], " をピン留め"],
   "4b3c32488aeb6888": ["このデバイスの ", ["host"], " でのセッションが期限切れになりました"],
   "4f999b756625e3c9": ["このデバイスの ", ["host"], " へのアクセスが取り消されました"],
-  "2c0262f6931c8c4d": [["host"], " の T3 Code がこのデバイスのサインインを受け取れませんでした"],
-  "96b19540d3b0d48b": "T3 Connect がこのデバイスのサインイン証明を拒否しました",
-  "133b5b6c6db541b9": [["host"], " の T3 Code がこのデバイスのサインイン証明を拒否しました"],
+  "ea7671001853a7b1": ["TREYAM on ", ["host"], " did not receive this device's sign-in"],
+  "aeadd626c6da49a6": "TREYAM Connect rejected this device's sign-in proof",
+  "051c0c117c9d9af1": ["TREYAM on ", ["host"], " rejected this device's sign-in proof"],
+  "3b739b17ae4b94f1": [["host"], " is not linked to your TREYAM Connect account"],
+  "54f285a8c32cbab7": "TREYAM Connect returned an error",
   "99764ff16fb386f2": ["このデバイスには ", ["host"], " にアクセスする権限がありません"],
-  "f121312ffb55e385": [
-    "このデバイスの ",
+  "30933f56356e1959": ["TREYAM on ", ["host"], " did not accept this device"],
+  "6630bda872a22cd3": ["TREYAM on ", ["host"], " did not answer"],
+  "83c0030f72d5c910": [
+    "On ",
     ["host"],
-    " でのセッションが期限切れになりました。再試行するか、T3 Connect からサインアウトして再度サインインしてください。"
+    ", check Settings > Sharing & access or run `treyam connect status`."
   ],
+  "69471fef271f612c": "Connect this device to the internet. TREYAM reconnects on its own.",
+  "ba69167574bdd5d2": "Wait a moment. TREYAM retries on its own.",
+  "b38776bd55b09445": "If it keeps waiting, reload or restart TREYAM on this device.",
   "296de0abdaad2844": [
     "このデバイスの ",
     ["host"],
@@ -12974,23 +12991,26 @@
     ["host"],
     " の新しいペアリングリンクでもう一度ペアリングしてください。"
   ],
+  "401b21891b29c93c": "Retry. If it keeps failing, sign out of TREYAM Connect and sign in again.",
   "16c7db717f07a9cc": [
     ["host"],
     " の前にあるリバースプロキシが Authorization ヘッダーを削除していないか確認するか、",
     ["host"],
     " の新しいペアリングリンクでこのデバイスをもう一度ペアリングしてください。"
   ],
-  "2e7dc4607c528a79": "再試行してください。失敗が続く場合は、T3 Connect からサインアウトして再度サインインしてください。",
   "f6b8265f592c9ff9": [
     "再試行してください。失敗が続く場合は、このデバイスと ",
     ["host"],
     " の間にあるプロキシを確認するか、このデバイスをもう一度ペアリングしてください。"
   ],
-  "cfce15ec99663778": [
-    "このデバイスの ",
+  "c50a255006d36cbc": "Check that this device is signed in to the same TREYAM Connect account as the host.",
+  "b0f45dfe2c8beda8": [
+    "On ",
     ["host"],
-    " へのサインインに必要なアクセス権がありません。再試行するか、T3 Connect からサインアウトして再度サインインしてください。"
+    ", open Settings > Sharing & access and turn TREYAM Connect on."
   ],
+  "b3e2cf5ff44c6077": "Wait a minute. TREYAM retries on its own.",
+  "4b7ac942ea0b09aa": "Wait a few minutes. TREYAM retries on its own.",
   "be9c037310085460": [
     "このデバイスの ",
     ["host"],
@@ -12998,15 +13018,17 @@
     ["host"],
     " のペアリングリンクでもう一度ペアリングしてください。"
   ],
-  "a424fe10a4cfed9d": [
+  "acf6237d75e3b171": [
+    "TREYAM on ",
     ["host"],
-    " の T3 Code がこのデバイスのサインインを受け付けませんでした。再試行するか、T3 Connect からサインアウトして再度サインインしてください。"
+    " did not accept this device's sign-in. Retry, or sign out of TREYAM Connect and sign in again."
   ],
   "57b997ea239b01eb": "環境はこのリクエストの資格情報を受け取りませんでした。",
   "4e35f20768655e8d": "環境のセッションが期限切れになりました。",
   "3db2fe8775c0c11c": "環境のセッションが取り消されました。",
   "dfed99393c514126": "この環境のセッションは期限切れになりました。ページを再読み込みするか、このデバイスをもう一度ペアリングしてください。",
   "e86e515f1ecc08b7": "この環境のセッションは取り消されました。アクセスを復元するには、このデバイスをもう一度ペアリングしてください。",
+  "07d99c1c60609681": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen TREYAM.",
   "efe351f7ec99eea8": "この応答を読み上げられませんでした。",
   "15dd6ee655517763": "読み上げを再開できませんでした。",
   "a64fc1719e73c34e": "ここから読み上げ",
@@ -13076,7 +13098,7 @@
   "06159fe223ae0433": "コードブロックをスキップ",
   "95be9183d2878d55": "プレビューを停止",
   "92d17671e6a4dff8": "プレビューを再生",
-  "184c28e16922152d": "T3 Code です。エージェントの応答を読み上げる準備ができました。",
+  "73846c5f9815ae13": "This is TREYAM. Your agent’s response is ready to read aloud.",
   "8ed56457c94b3078": "選択した環境で実行されるため、返信は環境の外に出ずに読み上げられます。",
   "635dac88b4f0e978": [["name"], " のダウンロードをキャンセル"],
   "f3df412f1662e110": [["percent"], "% ダウンロード済み"],
@@ -13288,23 +13310,21 @@
   "3191668c53a48a74": "録画を停止",
   "b3e9819921187846": "カメラを開けませんでした。",
   "ee904ce2d9eb12e8": "この画像を読み込めませんでした。",
-  "3b4425712658dc07": "設定で T3 Code に写真の追加を許可してください。",
   "9cbfb8fc9be6b579": ["プルリクエスト ", ["references"], " を監視中"],
   "8aa9ad39cfb09049": "リレーがこの環境からのエージェントアクティビティの更新を制限しています。",
-  "a00650204a67f954": "直接ペアリングできるのは T3 Connect が見つけたアドレスだけです。",
   "3706b4712aa54731": "直接ペアリングする前に、この環境に接続してください。",
-  "19ec7f443ee94399": "直接ペアリングするには、この環境の T3 Code を更新してください。",
+  "3e28a57d851fab77": "Connect to this environment through TREYAM Connect before pairing directly.",
+  "595746ea615f7c11": "Update TREYAM on this environment to pair directly.",
   "2f27f3ecb9bf8c15": ["環境がペアリングコードを発行できませんでした: ", ["cause"]],
   "fdf05ae83a79abfe": "この環境はもう保存されていません。",
   "515cd49a93147b17": "このデバイスはペアリング要求に署名できませんでした。",
+  "33c5898931c31dbb": "You signed out of TREYAM Connect while pairing.",
   "e0714695efb14842": "自動検出",
   "ef47854ab3206640": "ペアリング中…",
   "38d7dab5d4d934bd": "直接ペアリング",
-  "4d46008614db6682": "直接ペアリングする前に、T3 Connect 経由でこの環境に接続してください。",
-  "392aee0f679754d8": "ペアリング中に T3 Connect からサインアウトしました。",
   "7277ba8fdbec9bf4": "直接ペアリング済み",
   "e5b172ccc7d67441": "直接ペアリング済み",
-  "58e50732a57c3e94": "T3 Connect からサインアウトするか、アカウントを切り替えると削除されます。",
+  "5993bfc77d943a36": "Removed when you sign out of TREYAM Connect or switch accounts.",
   "5a6ecd53c23f1ef1": [["address"], " · 直接ペアリング済み"],
   "d26940b4c84bc412": "直接ペアリングできませんでした",
   "cf60d69dc03bf548": "ペアリング中にこのルートが変更または削除されました。",
@@ -13424,8 +13444,8 @@
   "36f90da0385c22bf": [["target"], " に接続中…"],
   "a225a064cdcfc41a": [["target"], " はまだこのデバイスを承認していません。"],
   "9a0dec0467a9d35e": [["target"], " に接続できませんでした。"],
-  "308d0f4d21435be5": [["target"], " は T3 Code でオンラインではありません。"],
-  "8b02d3cdb4d6ac64": "そちらで T3 Code を起動して再接続すると、ペアリングコードなしでリンクできます。",
+  "ac7dc72993dbe4f2": [["target"], " is not online in TREYAM."],
+  "47dfc851d253c460": "Start TREYAM there, then reconnect to link without a pairing code.",
   "652e3e4292197762": "スレッドが対応を求めるときだけ",
   "c484a6192b725afd": "承認、質問、失敗のみ。完了したターンは通知しません。",
   "733b1f24386eec96": "通知を更新できませんでした",
@@ -13480,10 +13500,22 @@
   "3b2d9ef9d4799c03": "スレッドを開くとき",
   "a4b4399b75cd2179": "末尾に移動する代わりに、最後に送ったメッセージを上部に表示し、その下に返信を表示します。",
   "d181b3bad4079daa": [
-    ["count", "plural", { "other": [["count"], " 件の T3 フィードバックを作成しました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の T3 フィードバックを作成しました"]
+      }
+    ]
   ],
   "e7c9da1231bedb7a": [
-    ["count", "plural", { "other": [["count"], " 件の T3 フィードバックの作成を試みました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の T3 フィードバックの作成を試みました"]
+      }
+    ]
   ],
   "99d5c1ebf7b55fa5": [
     [
@@ -13500,10 +13532,22 @@
     ]
   ],
   "7691b8f075264bbf": [
-    ["count", "plural", { "other": ["T3 ツールを ", ["count"], " 回検索しました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 ツールを ", ["count"], " 回検索しました"]
+      }
+    ]
   ],
   "8da6d26f2524bdc3": [
-    ["count", "plural", { "other": ["T3 ツールの検索を ", ["count"], " 回試みました"] }]
+    [
+      "count",
+      "plural",
+      {
+        "other": ["T3 ツールの検索を ", ["count"], " 回試みました"]
+      }
+    ]
   ],
   "0bbbf11cb77ddc50": [
     [
@@ -13519,11 +13563,9 @@
       }
     ]
   ],
-  "5743338afcf5b9ca": "T3 Code でエージェントにウィジェットの作成を依頼してください",
   "16c8e9fab922a117": "このウィジェットは削除されました",
   "78ec8705c8d14b46": "更新: {time}",
   "90edb9eecfedfd91": "ホーム画面ウィジェット",
-  "ae51556a21bc11d2": "「自分のオープンな PR を表示するウィジェット」のように、エージェントにウィジェットを依頼してください。その後、T3 Code ウィジェットをホーム画面に追加して選択します。",
   "c543325e531ea56f": "ウィジェットの読み込み前に接続が切れました。",
   "4d7489f5c0d58939": "この環境のサーバーはまだホーム画面ウィジェットに対応していません。",
   "1a6d5148c6afc7b2": "ウィジェットを読み込んでいます…",
@@ -13589,29 +13631,28 @@
   "25bccb6a4e3571f5": "そのスレッドを読み込めませんでした。環境が接続されているか確認してください。",
   "159da61a487ae4d0": [["title"], "に送信しました。"],
   "200b4b8a0e780bff": "そのプロジェクトを読み込めませんでした。環境が接続されているか確認してください。",
+  "15cd3d50901ef5ec": "TREYAM couldn't read the project's branches. Try again.",
   "bde35a67a94a3e42": [["project"], "にチャットを保存しました。環境が接続されると開始します。"],
   "6310de4b0aa9e385": [["project"], "でチャットを開始しました。"],
   "af14d98ea14638ce": [["title"], "を開始しました。"],
-  "96443cf98fb8d972": "T3 Code ではそれを実行できませんでした。",
-  "d1ff4e050cceab22": "時間がかかりすぎたため、T3 Code は実行しませんでした。もう一度お試しください。",
-  "62fbb03140bb2a52": "T3 Code がプロジェクトのブランチを読み込めませんでした。もう一度お試しください。",
+  "f8701d0910c0d89f": "TREYAM couldn't do that.",
   "f4b11cba3f95acdb": "ホーム画面ウィジェット",
   "3de27c47288a73e8": "ウィジェットを読み込み中…",
   "79660b93d914e497": "このウィジェットは削除されました。",
   "c9dfe145a351c5d0": "ホーム画面ウィジェット",
   "2c8c9a369371dbc7": "このアプリではホーム画面ウィジェットに対応していません。",
   "6759f4c70136add9": "ホーム画面に追加",
-  "24efeff49e81ac53": [
-    "ホーム画面の空いている場所を長押しし、「編集」→「ウィジェットを追加」をタップします。T3 Code を検索して Custom Widget を追加します。追加したウィジェットを長押しし、「ウィジェットを編集」をタップして「",
+  "685c7c0fc08ef242": [
+    "Touch and hold an empty spot on your Home Screen, tap Widgets, and add Custom Widget from TREYAM. Then choose “",
     ["title"],
-    "」を選びます。"
+    "”."
+  ],
+  "376b3c2eebf91342": [
+    "Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget. Search for TREYAM and add Custom Widget. Then touch and hold it, tap Edit Widget, and choose “",
+    ["title"],
+    "”."
   ],
   "4db0f99622091c2c": "このウィジェットを読み込めませんでした。環境が接続されているか確認してください。",
-  "443675ffe9650859": [
-    "ホーム画面の空いている場所を長押しし、「ウィジェット」をタップして T3 Code の Custom Widget を追加します。次に「",
-    ["title"],
-    "」を選びます。"
-  ],
   "1d39176684bf17b3": "スキルの指示を挿入できませんでした。読み取り可能な完全なローカルスキルファイルを選択してください。",
   "184a922d82984a2b": "このスキルの指示を挿入すると、メッセージが長すぎて送信できなくなります。下書きを短くするか、短いスキルを選んでください。",
   "0a0aefcbfebac904": [["hop"], " · 失敗"],

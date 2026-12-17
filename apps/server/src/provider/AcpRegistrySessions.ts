@@ -12,10 +12,10 @@ import {
   type ProjectId,
   type ProviderDriverKind,
   type ProviderInstanceId,
-} from "@t3tools/contracts";
-import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
+} from "@treyam/contracts";
+import * as AcpRegistryRuntimeCoordinator from "@treyam/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
+import type { ProviderInstance } from "@treyam/provider-core/server/driver";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -72,7 +72,7 @@ export class AcpRegistrySessions extends Context.Service<
       input: AcpRegistryImportSessionInput,
     ) => Effect.Effect<AcpRegistryImportSessionResult, AcpRegistryOperationError>;
   }
->()("t3/provider/AcpRegistrySessions") {}
+>()("treyam/provider/AcpRegistrySessions") {}
 
 const make = Effect.gen(function* () {
   const projectService = yield* ProjectService.ProjectService;

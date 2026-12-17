@@ -17,8 +17,8 @@ import {
   type ProviderInstanceId,
   type ThreadId,
   TurnItemId,
-} from "@t3tools/contracts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@treyam/contracts";
+import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 

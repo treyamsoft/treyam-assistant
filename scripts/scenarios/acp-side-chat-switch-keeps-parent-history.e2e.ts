@@ -6,7 +6,7 @@ import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 import * as Stream from "effect/Stream";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { TREYAM_HOME } from "../e2e.config.ts";
 import { makeState, rpcClient, runPromise, test, WEB } from "./t3.ts";
 
 const PARENT_TOKEN = "PARENT_DECISION_ALPHA";
@@ -128,7 +128,7 @@ test(
     const project = await t3.project("demo");
     const forkScript = NodePath.join(project, "fork-acp.mjs");
     const targetScript = NodePath.join(project, "target-acp.mjs");
-    const settingsPath = NodePath.join(T3_HOME, "userdata/settings.json");
+    const settingsPath = NodePath.join(TREYAM_HOME, "userdata/settings.json");
     const originalSettings = await NodeFSP.readFile(settingsPath, "utf8");
     const settings = JSON.parse(originalSettings);
     await NodeFSP.writeFile(forkScript, FORK_ACP);
@@ -149,7 +149,7 @@ test(
       await NodeFSP.writeFile(settingsPath, JSON.stringify(settings));
       await runPromise(
         Effect.gen(function* () {
-          const client = yield* rpcClient(T3_HOME, app.baseUrl ?? "");
+          const client = yield* rpcClient(TREYAM_HOME, app.baseUrl ?? "");
           yield* client.subscribeServerConfig({}).pipe(
             Stream.filter((event) => {
               const providers =
@@ -175,7 +175,7 @@ test(
         }).pipe(Effect.scoped),
       );
 
-      const { cli } = makeState(T3_HOME);
+      const { cli } = makeState(TREYAM_HOME);
       const started = await runPromise(
         cli(
           [

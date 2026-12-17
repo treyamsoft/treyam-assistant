@@ -6,11 +6,8 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpSchemaV1 from "effect-acp/schema-v1";
-import {
-  deriveToolActivityPresentation,
-  mergeToolActivityData,
-} from "@t3tools/shared/toolActivity";
-import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
+import { deriveToolActivityPresentation, mergeToolActivityData } from "@treyam/shared/toolActivity";
+import { TREYAM_MCP_TOOL_NAMES } from "@treyam/shared/t3McpToolPresentation";
 import {
   acpChangedPathsOfToolCall,
   mergeAcpChangedPaths,
@@ -20,7 +17,7 @@ import type {
   OrchestrationV2ProviderThreadNativeMetadata,
   ThreadTokenUsageSnapshot,
   ToolLifecycleItemType,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -1074,12 +1071,12 @@ function acpMcpFallbackInput(value: string | undefined): Record<string, unknown>
 }
 
 // Known T3 inventory gates matches, so server-name separators can stay loose. Kiro titles "@t3-code/<tool>".
-const T3_MCP_TITLE_CALL =
+const TREYAM_MCP_TITLE_CALL =
   /^(?:@|mcp[-_]{1,2})?t3[-_ ]?code[-_.:/ ]{1,3}(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*)(?::.*)?$/i;
 
-const T3_MCP_COMMAND_CALL = /^\s*(?<program>mcp__[A-Za-z0-9_.-]+)(?<args>(?:\s[\s\S]*)?)$/;
+const TREYAM_MCP_COMMAND_CALL = /^\s*(?<program>mcp__[A-Za-z0-9_.-]+)(?<args>(?:\s[\s\S]*)?)$/;
 
-const T3_MCP_TITLE_SUFFIX_CALL =
+const TREYAM_MCP_TITLE_SUFFIX_CALL =
   /^(?<tool>[A-Za-z0-9][A-Za-z0-9_.-]*?)(?: \(t3[-_ ]?code MCP Server\)(?::|$)|[-_.]t3[-_ ]?code$)/i;
 
 /**
@@ -1087,18 +1084,18 @@ const T3_MCP_TITLE_SUFFIX_CALL =
  * name or JSON opening brace so built-ins titled "<tool>: <description>" cannot
  * impersonate an inventory entry.
  */
-const T3_MCP_BARE_TITLE_CALL = /^(?<tool>[A-Za-z0-9_]+)(?::\s*\{|$)/;
+const TREYAM_MCP_BARE_TITLE_CALL = /^(?<tool>[A-Za-z0-9_]+)(?::\s*\{|$)/;
 
 // Antigravity titles calls "Running <tool>" or, from agy 1.5.8, "Run mcp_<server>_<tool>"; prompts end in "?".
 const ANTIGRAVITY_TOOL_TITLE = /^Run(?:ning)? (?<name>[^\s?]+)\??$/;
 
-const T3_MCP_TOOL_CALL_PROXY = "tool_call";
+const TREYAM_MCP_TOOL_CALL_PROXY = "tool_call";
 
 function unwrapT3ToolCallProxy(
   identity: AcpMcpToolCallIdentity,
   rawInput: Record<string, unknown> | undefined,
 ): AcpMcpToolCallIdentity {
-  if (!/^t3[-_ ]?code$/i.test(identity.server) || identity.tool !== T3_MCP_TOOL_CALL_PROXY) {
+  if (!/^t3[-_ ]?code$/i.test(identity.server) || identity.tool !== TREYAM_MCP_TOOL_CALL_PROXY) {
     return identity;
   }
   // Native MCP wrappers pass `{ name, arguments }` directly; `is_mcp_tool_call` nests them under `arguments`.
@@ -1113,7 +1110,7 @@ function unwrapT3ToolCallProxy(
   const delegated = typeof innerRaw?.name === "string" ? innerRaw.name.trim() : "";
   if (
     delegated.length === 0 ||
-    delegated === T3_MCP_TOOL_CALL_PROXY ||
+    delegated === TREYAM_MCP_TOOL_CALL_PROXY ||
     delegated === "tool_search"
   ) {
     return identity;
@@ -1173,13 +1170,16 @@ export function extractMcpToolCallIdentity(
   const metaToolName = typeof meta?.toolName === "string" ? meta.toolName.trim() : "";
   if (/^t3[-_ ]?code$/i.test(metaServerId) && metaToolName.length > 0) {
     if (
-      metaToolName === T3_MCP_TOOL_CALL_PROXY ||
-      metaToolName.endsWith(`_${T3_MCP_TOOL_CALL_PROXY}`) ||
-      metaToolName.endsWith(`.${T3_MCP_TOOL_CALL_PROXY}`)
+      metaToolName === TREYAM_MCP_TOOL_CALL_PROXY ||
+      metaToolName.endsWith(`_${TREYAM_MCP_TOOL_CALL_PROXY}`) ||
+      metaToolName.endsWith(`.${TREYAM_MCP_TOOL_CALL_PROXY}`)
     ) {
-      return unwrapT3ToolCallProxy({ server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY }, rawInput);
+      return unwrapT3ToolCallProxy(
+        { server: "t3-code", tool: TREYAM_MCP_TOOL_CALL_PROXY },
+        rawInput,
+      );
     }
-    for (const knownTool of T3_MCP_TOOL_NAMES) {
+    for (const knownTool of TREYAM_MCP_TOOL_NAMES) {
       const boundary = metaToolName.length - knownTool.length - 1;
       if (
         metaToolName === knownTool ||
@@ -1209,18 +1209,18 @@ export function extractMcpToolCallIdentity(
   // args; a read of the same path only fetches the tool's docs.
   const devicePath = typeof rawInput?.path === "string" ? rawInput.path : "";
   if (devicePath.startsWith("xd://") && typeof rawInput?.content === "string") {
-    const deviceTool = T3_MCP_TITLE_CALL.exec(devicePath.slice("xd://".length))?.groups?.tool;
-    if (deviceTool !== undefined && T3_MCP_TOOL_NAMES.has(deviceTool)) {
+    const deviceTool = TREYAM_MCP_TITLE_CALL.exec(devicePath.slice("xd://".length))?.groups?.tool;
+    if (deviceTool !== undefined && TREYAM_MCP_TOOL_NAMES.has(deviceTool)) {
       const input = acpMcpFallbackInput(rawInput.content);
       return { server: "t3-code", tool: deviceTool, ...(input === undefined ? {} : { input }) };
     }
   }
   // Agents may expose MCP tools as shell commands named after the tool (`mcp__t3_code_<tool> args`);
   // checked before titles so a `__` inside an argument cannot pass for a foreign server name.
-  const commandCall = T3_MCP_COMMAND_CALL.exec(toolCall.command ?? "")?.groups;
+  const commandCall = TREYAM_MCP_COMMAND_CALL.exec(toolCall.command ?? "")?.groups;
   if (commandCall?.program !== undefined && !/^\s*(?:--help|-h)\s*$/.test(commandCall.args ?? "")) {
-    const commandTool = T3_MCP_TITLE_CALL.exec(commandCall.program)?.groups?.tool;
-    if (commandTool !== undefined && T3_MCP_TOOL_NAMES.has(commandTool)) {
+    const commandTool = TREYAM_MCP_TITLE_CALL.exec(commandCall.program)?.groups?.tool;
+    if (commandTool !== undefined && TREYAM_MCP_TOOL_NAMES.has(commandTool)) {
       return { server: "t3-code", tool: commandTool };
     }
   }
@@ -1239,20 +1239,24 @@ export function extractMcpToolCallIdentity(
       qualified?.[1] &&
       qualified[2] &&
       /^editor_t3_?code_[0-9a-f]{8}$/.test(qualified[1]) &&
-      T3_MCP_TOOL_NAMES.has(qualified[2])
+      TREYAM_MCP_TOOL_NAMES.has(qualified[2])
     ) {
       return { server: "t3-code", tool: qualified[2] };
     }
     if (qualified?.[1] && qualified[2] && !/^t3[-_ ]?code$/i.test(qualified[1]))
       return { server: qualified[1], tool: qualified[2] };
     const name = ANTIGRAVITY_TOOL_TITLE.exec(trimmed)?.groups?.name ?? trimmed;
-    const qualifiedMatch = T3_MCP_TITLE_CALL.exec(name) ?? T3_MCP_TITLE_SUFFIX_CALL.exec(name);
-    if (qualifiedMatch?.groups?.tool === T3_MCP_TOOL_CALL_PROXY) {
-      return unwrapT3ToolCallProxy({ server: "t3-code", tool: T3_MCP_TOOL_CALL_PROXY }, rawInput);
+    const qualifiedMatch =
+      TREYAM_MCP_TITLE_CALL.exec(name) ?? TREYAM_MCP_TITLE_SUFFIX_CALL.exec(name);
+    if (qualifiedMatch?.groups?.tool === TREYAM_MCP_TOOL_CALL_PROXY) {
+      return unwrapT3ToolCallProxy(
+        { server: "t3-code", tool: TREYAM_MCP_TOOL_CALL_PROXY },
+        rawInput,
+      );
     }
-    const match = qualifiedMatch ?? T3_MCP_BARE_TITLE_CALL.exec(name);
+    const match = qualifiedMatch ?? TREYAM_MCP_BARE_TITLE_CALL.exec(name);
     const candidateTool = match?.groups?.tool;
-    if (candidateTool !== undefined && T3_MCP_TOOL_NAMES.has(candidateTool)) {
+    if (candidateTool !== undefined && TREYAM_MCP_TOOL_NAMES.has(candidateTool)) {
       return { server: "t3-code", tool: candidateTool };
     }
   }
@@ -1285,7 +1289,10 @@ function acpMcpFallbackCall(command: string): AcpMcpToolCallIdentity | undefined
     heredocEnd = SHELL_HEREDOC_START.exec(line)?.[1];
     for (const match of line.matchAll(ACP_MCP_FALLBACK_CALL)) {
       const tool = match[1];
-      if (tool === undefined || !(T3_MCP_TOOL_NAMES.has(tool) || tool === T3_MCP_TOOL_CALL_PROXY)) {
+      if (
+        tool === undefined ||
+        !(TREYAM_MCP_TOOL_NAMES.has(tool) || tool === TREYAM_MCP_TOOL_CALL_PROXY)
+      ) {
         continue;
       }
       // Arguments may span lines (multi-line JSON), end at the line (a following command), or come

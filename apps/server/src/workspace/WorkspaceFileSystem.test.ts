@@ -11,15 +11,15 @@ import * as KnownWorkspaces from "./KnownWorkspaces.ts";
 import * as WorkspaceEntries from "./WorkspaceEntries.ts";
 import * as WorkspaceFileSystem from "./WorkspaceFileSystem.ts";
 import * as WorkspacePaths from "./WorkspacePaths.ts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
+import * as HostProcess from "@treyam/shared/HostProcess";
+import { symlinksSupported } from "@treyam/shared/testing/symlinks";
 
 const whitespaceFilePaths =
   HostProcess.Platform.defaultValue() === "win32"
     ? [" report.txt"]
     : [" report.txt", "report.txt ", "\treport.txt\t", " "];
 
-const UNKNOWN_WORKSPACE_PREFIX = "t3code-unknown-workspace-";
+const UNKNOWN_WORKSPACE_PREFIX = "treyam-unknown-workspace-";
 const layerKnownWorkspacesTest = Layer.succeed(
   KnownWorkspaces.KnownWorkspaces,
   KnownWorkspaces.KnownWorkspaces.of({
@@ -46,7 +46,7 @@ const layerTest = WorkspaceFileSystem.layer.pipe(
 const makeTempDir = Effect.gen(function* () {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* fileSystem.makeTempDirectoryScoped({
-    prefix: "t3code-workspace-files-",
+    prefix: "treyam-workspace-files-",
   });
 });
 
@@ -337,7 +337,7 @@ it.layer(layerTest, { excludeTestServices: true })("WorkspaceFileSystemLive", (i
 
           const missing = yield* workspaceFileSystem.readFile({
             cwd,
-            relativePath: "_files/missing/t3.json",
+            relativePath: "_files/missing/treyam.json",
             allowMissing: true,
           });
           expect(missing.exists).toBe(false);

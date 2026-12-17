@@ -4,7 +4,7 @@ import {
   EventId,
   type OrchestrationMessageContext,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import * as Arr from "effect/Array";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -325,7 +325,7 @@ it.layer(layerTest)("LegacyV1ThreadImporter", (it) => {
           '2026-01-04T00:00:00.000Z',
           '2026-01-02T00:00:00.000Z',
           'm',
-          '{"projectId":"project:legacy-import","repository":"pingdotgg/t3code","number":9000,"url":"https://github.com/pingdotgg/t3code/pull/9000"}',
+          '{"projectId":"project:legacy-import","repository":"treyamsoft/treyam-assistant","number":9000,"url":"https://github.com/treyamsoft/treyam-assistant/pull/9000"}',
           NULL
         )
       `;
@@ -416,12 +416,12 @@ it.layer(layerTest)("LegacyV1ThreadImporter", (it) => {
         INSERT INTO projection_thread_pull_requests (
           thread_id, host, repository, number, url, source, linked_at, snapshot_json
         ) VALUES
-          (${threadId}, 'github.com', 'pingdotgg/t3code', 9002,
-            'https://github.com/pingdotgg/t3code/pull/9002', 'created',
+          (${threadId}, 'github.com', 'treyamsoft/treyam-assistant', 9002,
+            'https://github.com/treyamsoft/treyam-assistant/pull/9002', 'created',
             '2026-01-03T00:00:00.000Z',
             '{"state":"open","title":"Second PR","headBranch":"feature-two","baseBranch":"main","isDraft":false,"updatedAt":"2026-01-03T00:00:00.000Z","syncedAt":"2026-01-03T00:00:00.000Z"}'),
-          (${threadId}, 'github.com', 'pingdotgg/t3code', 9003,
-            'https://github.com/pingdotgg/t3code/pull/9003', 'manual',
+          (${threadId}, 'github.com', 'treyamsoft/treyam-assistant', 9003,
+            'https://github.com/treyamsoft/treyam-assistant/pull/9003', 'manual',
             '2026-01-04T00:00:00.000Z', NULL)
       `;
 
@@ -468,7 +468,7 @@ it.layer(layerTest)("LegacyV1ThreadImporter", (it) => {
       assert.deepStrictEqual(
         (yield* listLinkedPullRequestThreads({
           host: "github.com",
-          repository: "pingdotgg/t3code",
+          repository: "treyamsoft/treyam-assistant",
           number: 9002,
         })).threads.map((thread) => thread.id),
         [threadId],
@@ -675,8 +675,8 @@ it.layer(layerTest)("LegacyV1ThreadImporter", (it) => {
           '2026-01-01T00:00:00.000Z',
           '2026-01-02T00:00:00.000Z',
           'm',
-          '{"projectId":"project:legacy-metadata-upgrade","repository":"pingdotgg/t3code","number":9000,"url":"https://github.com/pingdotgg/t3code/pull/9000"}',
-          '{"projectId":"project:legacy-metadata-upgrade","repository":"pingdotgg/t3code","number":9001,"url":"https://github.com/pingdotgg/t3code/pull/9001"}',
+          '{"projectId":"project:legacy-metadata-upgrade","repository":"treyamsoft/treyam-assistant","number":9000,"url":"https://github.com/treyamsoft/treyam-assistant/pull/9000"}',
+          '{"projectId":"project:legacy-metadata-upgrade","repository":"treyamsoft/treyam-assistant","number":9001,"url":"https://github.com/treyamsoft/treyam-assistant/pull/9001"}',
           'az'
         )
       `;

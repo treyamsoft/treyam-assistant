@@ -3,9 +3,9 @@ import {
   deviceToolUpdateOwnership,
   deviceToolUpdatePolicy,
   deviceToolVersionLabels,
-} from "@t3tools/client-runtime/state/device";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@t3tools/contracts";
+} from "@treyam/client-runtime/state/device";
+import { runAtomCommand } from "@treyam/client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@treyam/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-i18n";

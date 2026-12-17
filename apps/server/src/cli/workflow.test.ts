@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { WorkflowRun } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as NetService from "@t3tools/shared/Net";
+import type { WorkflowRun } from "@treyam/contracts";
+import * as HostProcess from "@treyam/shared/HostProcess";
+import * as NetService from "@treyam/shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -38,7 +38,7 @@ const makeRun = (status: WorkflowRun["status"]): WorkflowRun => ({
   endedAt: ["running", "waiting", "paused"].includes(status) ? null : "2026-11-20T00:00:00.000Z",
 });
 
-/** Runs `t3 workflow <args>` against a live-looking server whose t3_workflow is `call`. */
+/** Runs `treyam workflow <args>` against a live-looking server whose t3_workflow is `call`. */
 const runCli = (args: ReadonlyArray<string>, call: McpToolSession["call"]) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
@@ -78,7 +78,7 @@ const runCli = (args: ReadonlyArray<string>, call: McpToolSession["call"]) =>
         NodeServices.layer,
         NodeCrypto.layer,
         NetService.layer,
-        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { T3CODE_PORT: "3773" } })),
+        ConfigProvider.layer(ConfigProvider.fromEnv({ env: { TREYAM_PORT: "3773" } })),
       ),
     ),
   );

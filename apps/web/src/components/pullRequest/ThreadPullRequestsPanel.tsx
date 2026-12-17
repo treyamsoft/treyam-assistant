@@ -6,11 +6,11 @@ import type {
   PullRequestSummary,
   ScopedThreadRef,
   ThreadPullRequestLink,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import {
   sourceControlClients,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@t3tools/client-runtime/source-control-clients";
+} from "@treyam/client-runtime/source-control-clients";
 import {
   LINKED_PULL_REQUEST_SORTS,
   type LinkedPullRequestSort,
@@ -20,8 +20,8 @@ import {
   resolveThreadPullRequestChains,
   sortPullRequestListLines,
   visibleThreadPullRequests,
-} from "@t3tools/client-runtime/thread-pull-requests";
-import { canStartThreadPullRequestWatch } from "@t3tools/client-runtime/thread-pull-request-compatibility";
+} from "@treyam/client-runtime/thread-pull-requests";
+import { canStartThreadPullRequestWatch } from "@treyam/client-runtime/thread-pull-request-compatibility";
 import * as Schema from "effect/Schema";
 import {
   ArrowDownUpIcon,
@@ -98,7 +98,7 @@ const SOURCE_LABELS: Record<ThreadPullRequestLink["source"], string | Msg> = {
   "stack-dismissed": msg({ context: "pull request link source" })`Dismissed`,
 };
 
-const SORT_STORAGE_KEY = "t3code.linkedPullRequestsSort";
+const SORT_STORAGE_KEY = "treyam.linkedPullRequestsSort";
 const SortSchema = Schema.Literals(LINKED_PULL_REQUEST_SORTS);
 const [readySort, blockedSort, updatedSort] = SORT_OPTIONS;
 const LINKED_SORT_OPTIONS = [

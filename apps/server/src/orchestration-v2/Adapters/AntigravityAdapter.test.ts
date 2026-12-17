@@ -18,9 +18,9 @@ import {
   RunId,
   type RuntimeMode,
   ThreadId,
-} from "@t3tools/contracts";
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
-import { makeAcpAdapter, type AcpAdapterFlavor } from "@t3tools/provider-acp/server/adapter";
+} from "@treyam/contracts";
+import type * as AcpSessionRuntime from "@treyam/provider-acp/server/AcpSessionRuntime";
+import { makeAcpAdapter, type AcpAdapterFlavor } from "@treyam/provider-acp/server/adapter";
 import {
   acpRequestError,
   acpTransportError,
@@ -29,21 +29,21 @@ import {
   type FakeAcpRuntimeAttachment,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@t3tools/provider-acp/testing";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";
+} from "@treyam/provider-acp/testing";
+import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@treyam/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@treyam/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@treyam/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@treyam/provider-testing/adapterHarness";
+import { resolveSelfInvocation } from "@treyam/shared/nodeRuntime";
 import {
   compactDynamicToolOutput,
   htmlRenderFromToolItem,
   previewRecordingIdFromToolItem,
   sentMessageFromToolItem,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
+} from "@treyam/shared/toolOutput";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -1341,10 +1341,10 @@ describe("AntigravityAdapter silent prompts", () => {
             yield* ctrl.emitSessionUpdate(
               normalizeAntigravitySessionUpdate({
                 sessionId: SESSION_ID,
-                update: u.msg("The README describes T3 Code."),
+                update: u.msg("The README describes TREYAM."),
               }).update,
             );
-            yield* profile.appendStep(15, 3, "The README describes T3 Code.");
+            yield* profile.appendStep(15, 3, "The README describes TREYAM.");
             yield* Deferred.succeed(replied, undefined);
             return yield* Effect.never;
           }),
@@ -1523,7 +1523,9 @@ describe("AntigravityAdapter html_render pages", () => {
           ? attached.httpMcpServers[0].headers
           : [];
       assert.isTrue(
-        stdioEnv.some((e) => e.name === "T3_ACP_MCP_TOOL_EXPOSURE" && e.value === "deferred-proxy"),
+        stdioEnv.some(
+          (e) => e.name === "TREYAM_ACP_MCP_TOOL_EXPOSURE" && e.value === "deferred-proxy",
+        ),
       );
       assert.isTrue(
         httpHeaders.some(

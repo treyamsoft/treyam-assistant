@@ -7,17 +7,17 @@ import {
   type UsageProviderKind,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import {
   refreshUsage,
   usageSummaryInput,
   withoutUsageProviders,
-} from "@t3tools/client-runtime/state/usage";
+} from "@treyam/client-runtime/state/usage";
 import {
   resolveUsageAccess,
   unansweredUsageAccessRequests,
-} from "@t3tools/client-runtime/state/usage-access";
-import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@t3tools/shared/usageMerge";
+} from "@treyam/client-runtime/state/usage-access";
+import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@treyam/shared/usageMerge";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { mSource, msg, useMessages } from "gt-react-native";
 import { use, useCallback, useMemo } from "react";

@@ -6,8 +6,8 @@ import * as NodePath from "node:path";
 import * as NodeURL from "node:url";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { AGENT_OOM_SCORE_ADJ } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { AGENT_OOM_SCORE_ADJ } from "@treyam/shared/AgentScope";
+import * as HostProcess from "@treyam/shared/HostProcess";
 import { assert, it, describe } from "@effect/vitest";
 import { afterAll, vi } from "vite-plus/test";
 import * as Cause from "effect/Cause";
@@ -43,8 +43,8 @@ import {
   type ReviewDiffFileContentsInput,
   type ReviewDiffPreviewResult,
   type WorktreeSubmodules,
-} from "@t3tools/contracts";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
+} from "@treyam/contracts";
+import { symlinksSupported } from "@treyam/shared/testing/symlinks";
 import * as ServerConfig from "../config.ts";
 import { isNonRepositoryGitStderr, makeGitVcsDriverCore } from "./GitVcsDriverCore.ts";
 import * as GitVcsDriver from "./GitVcsDriver.ts";
@@ -6569,7 +6569,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
 
           let snapshot = yield* readPoll();
           const digest = yield* driver.readRefSnapshot(linked);
-          yield* git(cwd, ["update-ref", "refs/t3/checkpoints/thread/turn", next]);
+          yield* git(cwd, ["update-ref", "refs/treyam/checkpoints/thread/turn", next]);
           assert.notEqual(yield* driver.readRefSnapshot(linked), digest);
           assert.equal(yield* readPoll(), snapshot);
           assert.notEqual(
@@ -6634,7 +6634,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           const local = yield* pollLocal;
           assert.isNotNull(local);
           assert.equal(local?.details.aheadCount, 1);
-          yield* git(cwd, ["update-ref", "refs/t3/checkpoints/thread/unrelated", initial]);
+          yield* git(cwd, ["update-ref", "refs/treyam/checkpoints/thread/unrelated", initial]);
           assert.equal((yield* pollLocal)?.inputStamp, local?.inputStamp);
           const featureHead = yield* git(localWorktree, ["rev-parse", "HEAD"]);
           yield* git(cwd, ["update-ref", "refs/heads/local-base", featureHead]);
@@ -6680,7 +6680,11 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           }),
         );
         assert.equal(traced, initial);
-        yield* git(cwd, ["update-ref", "refs/t3/orchestration-v2/checkpoints/thread/turn", "HEAD"]);
+        yield* git(cwd, [
+          "update-ref",
+          "refs/treyam/orchestration-v2/checkpoints/thread/turn",
+          "HEAD",
+        ]);
         assert.equal(yield* snapshot, initial);
         yield* git(cwd, ["fetch", "origin"]);
         assert.equal(yield* snapshot, initial);
@@ -7229,8 +7233,8 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
               GIT_TERMINAL_PROMPT: "1",
               SSH_ASKPASS: "ssh-askpass",
               SSH_ASKPASS_REQUIRE: "force",
-              T3_TEST_SSH_ASKPASS_LOG: sshLogPath,
-              T3CODE_GIT_PRESERVE_ASKPASS: preserveAskpass ? "1" : "0",
+              TREYAM_TEST_SSH_ASKPASS_LOG: sshLogPath,
+              TREYAM_GIT_PRESERVE_ASKPASS: preserveAskpass ? "1" : "0",
             }),
           );
         }),
@@ -8387,7 +8391,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         }),
     );
 
-    it.effect("resolves the submodule mode from the option, then t3.json", () =>
+    it.effect("resolves the submodule mode from the option, then treyam.json", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const pathService = yield* Path.Path;
@@ -8416,11 +8420,11 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           branch: string,
           submodules: WorktreeSubmodules | null = null,
         ) {
-          yield* writeTextFile(cwd, "t3.json", `{ "worktreeSubmodules": "${fileMode}" }`);
-          yield* git(cwd, ["add", "t3.json"]);
+          yield* writeTextFile(cwd, "treyam.json", `{ "worktreeSubmodules": "${fileMode}" }`);
+          yield* git(cwd, ["add", "treyam.json"]);
           yield* git(cwd, ["commit", "--allow-empty", "-m", `submodules: ${fileMode}`]);
           const worktreePath = pathService.join(worktreesDir, branch);
-          const disabled = yield* Ref.make<"settings" | "t3.json" | false>(false);
+          const disabled = yield* Ref.make<"settings" | "treyam.json" | false>(false);
           yield* driver.createWorktree(
             { cwd, path: worktreePath, refName: initialBranch, newRefName: branch },
             {
@@ -8458,14 +8462,14 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           nested: false,
         });
         assert.deepEqual(yield* createWithMode("none", "none"), {
-          disabled: "t3.json",
+          disabled: "treyam.json",
           inner: false,
           nested: false,
         });
       }).pipe(withGitFileProtocol),
     );
 
-    it.effect("checks out only the t3.json sparse patterns in a new worktree", () =>
+    it.effect("checks out only the treyam.json sparse patterns in a new worktree", () =>
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const pathService = yield* Path.Path;
@@ -8476,7 +8480,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* writeTextFile(repo, "sparse-patterns.txt", "/*\n!/assets/\n");
         yield* writeTextFile(
           repo,
-          "t3.json",
+          "treyam.json",
           `{ "worktreeSparsePatternsPath": "./sparse-patterns.txt" }`,
         );
         yield* git(repo, ["add", "."]);
@@ -9013,47 +9017,52 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
         yield* initRepoWithCommit(cwd);
         const driver = yield* GitVcsDriver.GitVcsDriver;
 
-        yield* git(cwd, ["remote", "add", "origin", "https://github.com/pingdotgg/t3code.git"]);
+        yield* git(cwd, [
+          "remote",
+          "add",
+          "origin",
+          "https://github.com/treyamsoft/treyam-assistant.git",
+        ]);
 
         const reusedForSsh = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "git@github.com:pingdotgg/t3code.git",
+          url: "git@github.com:treyamsoft/treyam-assistant.git",
         });
         assert.equal(reusedForSsh, "origin");
 
         const reusedForSshScheme = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "ssh://git@github.com/pingdotgg/t3code",
+          url: "ssh://git@github.com/treyamsoft/treyam-assistant",
         });
         assert.equal(reusedForSshScheme, "origin");
 
         const reusedForBareSshScheme = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "ssh://github.com/pingdotgg/t3code",
+          url: "ssh://github.com/treyamsoft/treyam-assistant",
         });
         assert.equal(reusedForBareSshScheme, "origin");
 
         const reusedForSshPort = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "ssh://git@github.com:22/pingdotgg/t3code",
+          url: "ssh://git@github.com:22/treyamsoft/treyam-assistant",
         });
         assert.equal(reusedForSshPort, "origin");
 
         const reusedForSshWithPort = yield* driver.ensureRemote({
           cwd,
           preferredName: "pingdotgg",
-          url: "ssh://git@github.com:22/pingdotgg/t3code.git",
+          url: "ssh://git@github.com:22/treyamsoft/treyam-assistant.git",
         });
         assert.equal(reusedForSshWithPort, "origin");
 
         const addedForFork = yield* driver.ensureRemote({
           cwd,
           preferredName: "octocat",
-          url: "git@github.com:octocat/t3code.git",
+          url: "git@github.com:octocat/treyam.git",
         });
         assert.equal(addedForFork, "octocat");
         assert.equal(yield* git(cwd, ["remote"]), "octocat\norigin");
@@ -9801,7 +9810,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           cwd,
           path: worktreePath,
           refName: resolvedBase.commitSha,
-          newRefName: "t3code/fetched-origin",
+          newRefName: "treyam/fetched-origin",
           baseRefName: resolvedBase.remoteRefName,
         });
 
@@ -9815,7 +9824,7 @@ it.layer(layerTest)("GitVcsDriver core integration", (it) => {
           remoteHead,
         );
         assert.equal(
-          yield* driver.readConfigValue(worktreePath, "branch.t3code/fetched-origin.remote"),
+          yield* driver.readConfigValue(worktreePath, "branch.treyam/fetched-origin.remote"),
           null,
         );
         const status = yield* driver.statusDetails(worktreePath);

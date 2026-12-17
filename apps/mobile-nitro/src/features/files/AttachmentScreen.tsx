@@ -1,14 +1,14 @@
-import { threadErrorText } from "@t3tools/client-runtime/state/threads";
+import { threadErrorText } from "@treyam/client-runtime/state/threads";
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
+import { scopedThreadKey } from "@treyam/client-runtime/environment";
+import { formatAttachmentSize } from "@treyam/client-runtime/state/attachments";
+import { voiceMessageDuration } from "@treyam/shared/speech";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@treyam/shared/delimitedPreview";
 import {
   decodeFilePreviewText,
   FILE_TEXT_PREVIEW_MAX_BYTES,
   filePreviewKind,
-} from "@t3tools/shared/filePreview";
+} from "@treyam/shared/filePreview";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";

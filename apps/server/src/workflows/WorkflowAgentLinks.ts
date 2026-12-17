@@ -6,12 +6,12 @@ import {
   OrchestratorMcpThreadReadResult,
   OrchestratorMcpThreadSendResult,
   OrchestratorMcpThreadWaitResult,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import {
   fileBasename,
   isWindowsDrivePath,
   normalizeProjectPathForComparison,
-} from "@t3tools/shared/path";
+} from "@treyam/shared/path";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -35,7 +35,7 @@ import {
 // only ceiling on what it starts there is the access the link was paired with.
 const LIMITS = { runtimeMode: "full-access", interactionMode: "default" } as const;
 
-// T3 Connect's edge drops a request that is idle for about 100 s, and t3_thread_wait caps at 45 s.
+// TREYAM Connect's edge drops a request that is idle for about 100 s, and t3_thread_wait caps at 45 s.
 const WAIT_PIECE = Duration.seconds(45);
 
 /** The link is gone or the thread is: asking again cannot help. */

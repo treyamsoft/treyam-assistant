@@ -1,10 +1,10 @@
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@treyam/contracts";
 
 import ChatMarkdown from "~/components/ChatMarkdown";
 import type { MarkdownExtensions } from "~/markdown/wordsHast";
-import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
-import { isWindowsAbsolutePath } from "@t3tools/shared/path";
-import { maskMarkdownFrontmatter } from "@t3tools/shared/markdownFrontmatter";
+import { resolvePathLinkTarget } from "@treyam/shared/fileLinks";
+import { isWindowsAbsolutePath } from "@treyam/shared/path";
+import { maskMarkdownFrontmatter } from "@treyam/shared/markdownFrontmatter";
 
 /** The folder a Markdown file's relative links and images resolve from. */
 export function fileMarkdownBaseDir(cwd: string, relativePath: string): string {

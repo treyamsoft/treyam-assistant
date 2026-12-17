@@ -33,7 +33,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@github.com:T3Tools/t3code.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@github.com:T3Tools/treyam.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
@@ -43,12 +43,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolvedCwd = NodeFS.realpathSync.native(cwd);
 
       expect(identity).not.toBeNull();
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/t3code");
+      expect(identity?.canonicalKey).toBe("github.com/treyam/treyam");
       expect(normalizeResolvedPath(resolvedIdentityRoot)).toBe(normalizeResolvedPath(resolvedCwd));
-      expect(identity?.displayName).toBe("T3Tools/t3code");
+      expect(identity?.displayName).toBe("T3Tools/treyam");
       expect(identity?.provider).toBe("github");
       expect(identity?.owner).toBe("T3Tools");
-      expect(identity?.name).toBe("t3code");
+      expect(identity?.name).toBe("treyam");
       expect(yield* resolver.resolve(path.join(cwd, ".git"))).toBeNull();
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -111,19 +111,19 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         "remote",
         "add",
         "origin",
-        "https://me:origin-secret@github.com/me/t3code.git",
+        "https://me:origin-secret@github.com/me/treyam.git",
       ]);
       yield* git(cwd, [
         "remote",
         "add",
         "upstream",
-        "https://x-access-token:upstream-secret@github.com/T3Tools/t3code.git?token=query-secret",
+        "https://x-access-token:upstream-secret@github.com/T3Tools/treyam.git?token=query-secret",
       ]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
-      expect(identity?.locator.remoteUrl).toBe("https://github.com/T3Tools/t3code.git");
-      expect(identity?.origin?.remoteUrl).toBe("https://github.com/me/t3code.git");
+      expect(identity?.locator.remoteUrl).toBe("https://github.com/T3Tools/treyam.git");
+      expect(identity?.origin?.remoteUrl).toBe("https://github.com/me/treyam.git");
       expect(JSON.stringify(identity)).not.toContain("secret");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -142,7 +142,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         "config",
         "--add",
         "remote.origin.url",
-        "https://github.com/T3Tools/t3code.git",
+        "https://github.com/T3Tools/treyam.git",
       ]);
       yield* git(cwd, ["config", "url.https://mirror.example/.insteadOf", "https://github.com/"]);
       // Git 2.46+ treats the empty value as a reset; older Git still fetches from the first URL.
@@ -153,7 +153,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       expect(identity?.canonicalKey).toBe(
         fetchUrl.includes("/old-owner/")
           ? "github.com/old-owner/old-repo"
-          : "github.com/t3tools/t3code",
+          : "github.com/treyam/treyam",
       );
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -170,7 +170,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
 
       yield* fileSystem.makeDirectory(nestedWorkspace, { recursive: true });
       yield* git(repoRoot, ["init"]);
-      yield* git(repoRoot, ["remote", "add", "origin", "git@github.com:T3Tools/t3code.git"]);
+      yield* git(repoRoot, ["remote", "add", "origin", "git@github.com:T3Tools/treyam.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(nestedWorkspace);
@@ -179,7 +179,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       const resolvedRepoRoot = NodeFS.realpathSync.native(repoRoot);
 
       expect(identity).not.toBeNull();
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/t3code");
+      expect(identity?.canonicalKey).toBe("github.com/treyam/treyam");
       expect(normalizeResolvedPath(resolvedIdentityRoot)).toBe(
         normalizeResolvedPath(resolvedRepoRoot),
       );
@@ -296,10 +296,10 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       ]);
       yield* TestClock.adjust("2 minutes");
       expect((yield* sweep).map((identity) => identity?.canonicalKey)).toEqual([
-        "github.com/t3tools/local",
-        "github.com/t3tools/worktree",
-        "github.com/t3tools/included",
-        "github.com/t3tools/included",
+        "github.com/treyam/local",
+        "github.com/treyam/worktree",
+        "github.com/treyam/included",
+        "github.com/treyam/included",
       ]);
     }).pipe(Effect.provide(ProcessRunner.layer)),
   );
@@ -330,12 +330,12 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
           "config",
           "--global",
           "remote.origin.url",
-          "git@github.com:T3Tools/t3code.git",
+          "git@github.com:T3Tools/treyam.git",
         ],
         env: { ...process.env, ...env },
       });
       yield* TestClock.adjust("2 minutes");
-      expect((yield* resolver.resolve(cwd))?.canonicalKey).toBe("github.com/t3tools/t3code");
+      expect((yield* resolver.resolve(cwd))?.canonicalKey).toBe("github.com/treyam/treyam");
     }).pipe(Effect.provide(ProcessRunner.layer)),
   );
 
@@ -349,7 +349,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         });
 
         yield* git(cwd, ["init"]);
-        yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/t3code.git"]);
+        yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/treyam.git"]);
         if (change === "replace") {
           yield* git(cwd, ["remote", "add", "upstream", "git@github.com:T3Tools/previous.git"]);
         }
@@ -357,22 +357,22 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
         const initialIdentity = yield* resolver.resolve(cwd);
         expect(initialIdentity?.canonicalKey).toBe(
-          change === "add" ? "github.com/julius/t3code" : "github.com/t3tools/previous",
+          change === "add" ? "github.com/julius/treyam" : "github.com/treyam/previous",
         );
 
         yield* git(cwd, [
           "remote",
           change === "add" ? "add" : "set-url",
           "upstream",
-          "git@github.com:T3Tools/t3code.git",
+          "git@github.com:T3Tools/treyam.git",
         ]);
         expect(yield* resolver.resolve(cwd)).toEqual(initialIdentity);
         const identity = yield* resolver.resolve(cwd, { refresh: true });
 
         expect(identity).not.toBeNull();
         expect(identity?.locator.remoteName).toBe("upstream");
-        expect(identity?.canonicalKey).toBe("github.com/t3tools/t3code");
-        expect(identity?.displayName).toBe("T3Tools/t3code");
+        expect(identity?.canonicalKey).toBe("github.com/treyam/treyam");
+        expect(identity?.displayName).toBe("T3Tools/treyam");
         expect(yield* resolver.resolve(cwd)).toEqual(identity);
       }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -385,18 +385,18 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/t3code-fork.git"]);
-      yield* git(cwd, ["remote", "add", "upstream", "git@github.com:T3Tools/t3code.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/treyam-fork.git"]);
+      yield* git(cwd, ["remote", "add", "upstream", "git@github.com:T3Tools/treyam.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/t3tools/t3code");
-      expect(identity?.displayName).toBe("T3Tools/t3code");
+      expect(identity?.canonicalKey).toBe("github.com/treyam/treyam");
+      expect(identity?.displayName).toBe("T3Tools/treyam");
       expect(identity?.origin).toEqual({
-        canonicalKey: "github.com/julius/t3code-fork",
-        remoteUrl: "git@github.com:julius/t3code-fork.git",
-        displayName: "julius/t3code-fork",
+        canonicalKey: "github.com/julius/treyam-fork",
+        remoteUrl: "git@github.com:julius/treyam-fork.git",
+        displayName: "julius/treyam-fork",
       });
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -409,14 +409,14 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/t3code-fork.git"]);
-      yield* git(cwd, ["remote", "add", "upstream", "git@github.com:T3Tools/t3code.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@github.com:julius/treyam-fork.git"]);
+      yield* git(cwd, ["remote", "add", "upstream", "git@github.com:T3Tools/treyam.git"]);
       yield* git(cwd, ["config", "remote.origin.gh-resolved", "base"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
-      expect(identity?.canonicalKey).toBe("github.com/julius/t3code-fork");
+      expect(identity?.canonicalKey).toBe("github.com/julius/treyam-fork");
       expect(identity?.locator.remoteName).toBe("origin");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
@@ -429,16 +429,16 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
       });
 
       yield* git(cwd, ["init"]);
-      yield* git(cwd, ["remote", "add", "origin", "git@gitlab.com:T3Tools/platform/t3code.git"]);
+      yield* git(cwd, ["remote", "add", "origin", "git@gitlab.com:T3Tools/platform/treyam.git"]);
 
       const resolver = yield* RepositoryIdentityResolver.RepositoryIdentityResolver;
       const identity = yield* resolver.resolve(cwd);
 
       expect(identity).not.toBeNull();
-      expect(identity?.canonicalKey).toBe("gitlab.com/t3tools/platform/t3code");
-      expect(identity?.displayName).toBe("T3Tools/platform/t3code");
+      expect(identity?.canonicalKey).toBe("gitlab.com/treyam/platform/treyam");
+      expect(identity?.displayName).toBe("T3Tools/platform/treyam");
       expect(identity?.owner).toBe("T3Tools");
-      expect(identity?.name).toBe("t3code");
+      expect(identity?.name).toBe("treyam");
     }).pipe(Effect.provide(RepositoryIdentityResolver.layer)),
   );
 
@@ -453,7 +453,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
           prefix: "t3-repository-identity-timeout-test-",
         });
         yield* git(cwd, ["init"]);
-        yield* git(cwd, ["remote", "add", "origin", "git@github.com:T3Tools/t3code.git"]);
+        yield* git(cwd, ["remote", "add", "origin", "git@github.com:T3Tools/treyam.git"]);
 
         const runner = yield* ProcessRunner.ProcessRunner;
         let stalled = false;
@@ -476,7 +476,7 @@ it.layer(NodeServices.layer)("RepositoryIdentityResolverLive", (it) => {
         );
 
         const resolved = yield* resolver.resolve(cwd);
-        expect(resolved?.canonicalKey).toBe("github.com/t3tools/t3code");
+        expect(resolved?.canonicalKey).toBe("github.com/treyam/treyam");
 
         stalled = true;
         const exit = yield* Effect.exit(resolver.resolve(cwd, { refresh: true }));

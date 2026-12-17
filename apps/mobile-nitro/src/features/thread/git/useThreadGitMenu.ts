@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import type { ThreadStructure } from "@t3tools/client-runtime/state/models";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { resolveMergeBackTargetThreadId } from "@t3tools/client-runtime/state/thread-relationships";
-import { resolveLatestMergeBackRun } from "@t3tools/client-runtime/state/thread-workflows";
-import { resolveQuickAction } from "@t3tools/client-runtime/state/vcs";
+import { sourceControlClients } from "@treyam/client-runtime/source-control-clients";
+import type { ThreadStructure } from "@treyam/client-runtime/state/models";
+import { runAtomCommand } from "@treyam/client-runtime/state/runtime";
+import { resolveMergeBackTargetThreadId } from "@treyam/client-runtime/state/thread-relationships";
+import { resolveLatestMergeBackRun } from "@treyam/client-runtime/state/thread-workflows";
+import { resolveQuickAction } from "@treyam/client-runtime/state/vcs";
 import {
   linkedPullRequestMenuIcon,
   linkedPullRequestMenuTitle,
@@ -12,9 +12,9 @@ import {
   selectInlineLinkedPullRequests,
   threadPullRequestKeyOf,
   truncateEnd,
-} from "@t3tools/client-runtime/thread-pull-requests";
-import type { ScopedThreadRef, VcsStatusResult } from "@t3tools/contracts";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
+} from "@treyam/client-runtime/thread-pull-requests";
+import type { ScopedThreadRef, VcsStatusResult } from "@treyam/contracts";
+import { splitsSurrogatePair } from "@treyam/shared/assistantCitations";
 import { msg, plural, part, select } from "gt-i18n";
 import { useRef } from "react";
 import type { StackNavigationProp } from "nitro-ui-navigation";

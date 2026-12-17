@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, expect, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@treyam/shared/HostProcess";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -16,7 +16,7 @@ import * as Schema from "effect/Schema";
 import * as TestClock from "effect/testing/TestClock";
 import { ChildProcessSpawner } from "effect/process";
 
-import { VcsProcessExitError, VcsProcessSpawnError } from "@t3tools/contracts";
+import { VcsProcessExitError, VcsProcessSpawnError } from "@treyam/contracts";
 import * as ProcessRunner from "../processRunner.ts";
 import * as VcsProcess from "./VcsProcess.ts";
 
@@ -150,8 +150,8 @@ describe("VcsProcess.run", () => {
   );
 
   it("stops Git discovery at the T3 home and keeps the user's own ceilings", () => {
-    expect(VcsProcess.ceilingDirectoriesEnv({}, "/home/me/.t3", "linux")).toEqual({
-      GIT_CEILING_DIRECTORIES: "/home/me/.t3",
+    expect(VcsProcess.ceilingDirectoriesEnv({}, "/home/me/.treyam", "linux")).toEqual({
+      GIT_CEILING_DIRECTORIES: "/home/me/.treyam",
     });
     expect(
       VcsProcess.ceilingDirectoriesEnv({ GIT_CEILING_DIRECTORIES: "D:\\work" }, "C:\\t3", "win32"),
@@ -214,13 +214,13 @@ describe("VcsProcess.run", () => {
     },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/t3/checkpoints/x': cannot update ref 'refs/t3/checkpoints/x': couldn't write '/Volumes/share/.git/refs/t3/checkpoints/x.lock'",
+        "fatal: update_ref failed for ref 'refs/treyam/checkpoints/x': cannot update ref 'refs/treyam/checkpoints/x': couldn't write '/Volumes/share/.git/refs/treyam/checkpoints/x.lock'",
       fsyncMethods: ["fsync", "writeout-only"],
     },
     { stderr: "fatal: Operation not supported", fsyncMethods: ["fsync"] },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/t3/checkpoints/x': cannot update ref 'refs/t3/checkpoints/x': couldn't write '/Volumes/share/.git/refs/t3/checkpoints/x.lock': Input/output error",
+        "fatal: update_ref failed for ref 'refs/treyam/checkpoints/x': cannot update ref 'refs/treyam/checkpoints/x': couldn't write '/Volumes/share/.git/refs/treyam/checkpoints/x.lock': Input/output error",
       fsyncMethods: ["fsync"],
     },
     {
@@ -244,7 +244,7 @@ describe("VcsProcess.run", () => {
     },
     {
       stderr:
-        "fatal: update_ref failed for ref 'refs/t3/checkpoints/x': cannot update ref 'refs/t3/checkpoints/x': couldn't write '/Volumes/share/.git/refs/t3/checkpoints/x.lock'",
+        "fatal: update_ref failed for ref 'refs/treyam/checkpoints/x': cannot update ref 'refs/treyam/checkpoints/x': couldn't write '/Volumes/share/.git/refs/treyam/checkpoints/x.lock'",
       fsyncMethods: ["batch", "writeout-only"],
     },
   ] as const)(
@@ -511,7 +511,7 @@ describe("VcsProcess.run", () => {
       const secretArgument = "--token=super-secret-token";
       const error = yield* run({
         operation: "test.spawn",
-        command: "definitely-not-a-t3code-executable",
+        command: "definitely-not-a-treyam-executable",
         args: [secretArgument],
         cwd: process.cwd(),
       }).pipe(Effect.flip);
@@ -519,7 +519,7 @@ describe("VcsProcess.run", () => {
       expect(error).toBeInstanceOf(VcsProcessSpawnError);
       expect(error).toMatchObject({
         operation: "test.spawn",
-        command: "definitely-not-a-t3code-executable",
+        command: "definitely-not-a-treyam-executable",
         argumentCount: 1,
       });
       expect(error).toHaveProperty("cause");

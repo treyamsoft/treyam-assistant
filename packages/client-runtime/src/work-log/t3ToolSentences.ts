@@ -2,7 +2,7 @@ import { msg, select, part, type Msg } from "gt-i18n";
 
 /**
  * Whole sentences for each T3 MCP tool row, keyed by the tool's labels from
- * `@t3tools/shared/t3McpToolPresentation`.
+ * `@treyam/shared/t3McpToolPresentation`.
  */
 export interface T3ToolSentence {
   readonly detail: (values: { status: string }) => string | Msg;
@@ -14,10 +14,10 @@ export interface T3ToolSentence {
 }
 
 export function t3ToolSentence(labels: ReadonlyArray<string>): T3ToolSentence | undefined {
-  return T3_TOOL_SENTENCES.get(labels.join("\n"));
+  return TREYAM_TOOL_SENTENCES.get(labels.join("\n"));
 }
 
-const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T3ToolSentence>([
+const TREYAM_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T3ToolSentence>([
   [
     "Link\nLinking\nLinked\na pull request",
     {

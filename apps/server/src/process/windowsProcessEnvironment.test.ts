@@ -2,7 +2,7 @@
 import * as NodeChildProcess from "node:child_process";
 
 import { assert, it } from "@effect/vitest";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@treyam/shared/HostProcess";
 import * as Effect from "effect/Effect";
 
 import * as WindowsProcessEnvironment from "./windowsProcessEnvironment.ts";
@@ -20,8 +20,8 @@ it.live.skipIf(!nativeHost)("reads process environments through FFI without Powe
           stdio: "ignore",
           env: {
             ...process.env,
-            T3CODE_AGENT_THREAD_ID: "thread-native-ffi-1",
-            T3CODE_EMPTY_TEST_VAR: "",
+            TREYAM_AGENT_THREAD_ID: "thread-native-ffi-1",
+            TREYAM_EMPTY_TEST_VAR: "",
           },
         }),
       ),
@@ -36,7 +36,7 @@ it.live.skipIf(!nativeHost)("reads process environments through FFI without Powe
       runner,
       process.env,
       [pid, process.pid, 999_999_999],
-      "t3code_agent_thread_id",
+      "treyam_agent_thread_id",
     );
     const childRow = found?.get(pid);
     assert.strictEqual(childRow?.parentPid, process.pid);
@@ -48,7 +48,7 @@ it.live.skipIf(!nativeHost)("reads process environments through FFI without Powe
       runner,
       process.env,
       [pid],
-      "T3CODE_EMPTY_TEST_VAR",
+      "TREYAM_EMPTY_TEST_VAR",
     );
     assert.strictEqual(empty?.get(pid)?.value, "");
   }).pipe(Effect.scoped),

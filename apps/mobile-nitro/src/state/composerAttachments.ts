@@ -1,11 +1,11 @@
 import { useAtomValue } from "@effect/atom-react";
-import { ConnectionTransientError } from "@t3tools/client-runtime/connection";
-import { IMAGE_ATTACHMENT_MAX_EDGE } from "@t3tools/client-runtime/image-attachment-size";
+import { ConnectionTransientError } from "@treyam/client-runtime/connection";
+import { IMAGE_ATTACHMENT_MAX_EDGE } from "@treyam/client-runtime/image-attachment-size";
 import {
   attachmentUploadError,
   type AttachmentUploadStatus,
   createAttachmentUploadRegistry,
-} from "@t3tools/client-runtime/state/attachment-uploads";
+} from "@treyam/client-runtime/state/attachment-uploads";
 import {
   clampFileAttachmentUploadBytes,
   createAttachmentEnvironmentAtoms,
@@ -13,12 +13,12 @@ import {
   fileAttachmentTooLargeMessage,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
-} from "@t3tools/client-runtime/state/attachments";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { nextPastedTextFileName } from "@t3tools/client-runtime/text-paste";
-import { VoiceTranscriptionError } from "@t3tools/client-runtime/voice-input";
-import { encodeSpeechWav, voiceMessageDuration } from "@t3tools/shared/speech";
+} from "@treyam/client-runtime/state/attachments";
+import { resolveAssetUrl } from "@treyam/client-runtime/state/assets";
+import { runAtomCommand } from "@treyam/client-runtime/state/runtime";
+import { nextPastedTextFileName } from "@treyam/client-runtime/text-paste";
+import { VoiceTranscriptionError } from "@treyam/client-runtime/voice-input";
+import { encodeSpeechWav, voiceMessageDuration } from "@treyam/shared/speech";
 import {
   AuthOrchestrationOperateScope,
   type ChatFileAttachment,
@@ -30,7 +30,7 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
   type ServerConfig,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import { T3UIKit, type PickedAttachment } from "app-t3uikit";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

@@ -2,15 +2,15 @@
 import * as NodeCrypto from "node:crypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import type * as Cloudflare from "@alchemy.run/cloudflare";
-import type { RelayT3ChatLink } from "@t3tools/contracts/relay";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+import type { RelayT3ChatLink } from "@treyam/contracts/relay";
+import * as NodeSqliteClient from "@treyam/shared/nodeSqliteClient";
 import {
   RELAY_HEALTH_REQUEST_TYP,
   RELAY_HEALTH_RESPONSE_TYP,
   RELAY_MINT_REQUEST_TYP,
   RELAY_MINT_RESPONSE_TYP,
   verifyRelayJwt,
-} from "@t3tools/shared/relayJwt";
+} from "@treyam/shared/relayJwt";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -732,13 +732,13 @@ const makeFakeExternalHttp = (
       if (parsed.hostname === "t3.chat") {
         logBoundaryCall(`t3chat ${request.method} ${parsed.pathname}`);
         const parsedBody = decodeJsonOrText(bodyText || "{}") as { readonly clerkUserId?: string };
-        if (parsed.pathname === "/api/t3code/link") {
+        if (parsed.pathname === "/api/treyam/link") {
           const link = parsedBody.clerkUserId
             ? (t3ChatLinks.get(parsedBody.clerkUserId) ?? null)
             : null;
           return HttpClientResponse.fromWeb(request, jsonResponse({ link }));
         }
-        if (parsed.pathname === "/api/t3code/unlink") {
+        if (parsed.pathname === "/api/treyam/unlink") {
           if (parsedBody.clerkUserId) t3ChatUnlinks.push(parsedBody.clerkUserId);
           return HttpClientResponse.fromWeb(request, jsonResponse({ ok: true }));
         }
@@ -880,7 +880,7 @@ export const makeRelayTestContext = Effect.fn("RelayStory.makeContext")(function
       teamId: "TESTTEAM12",
       keyId: "TESTKEY123",
       privateKey: Redacted.make(keys.apnsPrivateKey),
-      bundleId: "com.t3tools.t3code.dev",
+      bundleId: "com.treyam.assistant.dev",
       environment: "sandbox",
     },
     fcmServiceAccount: Redacted.make(keys.fcmServiceAccountJson),

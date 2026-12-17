@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentShellStatus } from "@t3tools/client-runtime/state/shell";
-import type { EnvironmentThreadState } from "@t3tools/client-runtime/state/threads";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@t3tools/contracts";
+import { scopeThreadRef } from "@treyam/client-runtime/environment";
+import type { EnvironmentShellStatus } from "@treyam/client-runtime/state/shell";
+import type { EnvironmentThreadState } from "@treyam/client-runtime/state/threads";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@treyam/contracts";
 import * as Option from "effect/Option";
 import type { DraftId } from "./composerDraftStore";
 

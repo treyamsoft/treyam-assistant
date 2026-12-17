@@ -7,17 +7,17 @@ import {
   type ModelSelection,
   type ProviderUserInputAnswers,
   type RuntimeMode,
-} from "@t3tools/contracts";
-import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as AcpRegistrySupport from "@t3tools/provider-acp-registry/server/AcpRegistrySupport";
-import { AcpRegistryAdapterDriver } from "@t3tools/provider-acp-registry/server";
-import { AcpRegistryDriver } from "@t3tools/provider-acp-registry/server/driver";
+} from "@treyam/contracts";
+import * as AcpRegistryRuntimeCoordinator from "@treyam/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as AcpRegistrySupport from "@treyam/provider-acp-registry/server/AcpRegistrySupport";
+import { AcpRegistryAdapterDriver } from "@treyam/provider-acp-registry/server";
+import { AcpRegistryDriver } from "@treyam/provider-acp-registry/server/driver";
 import {
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapter,
   type AcpRegistryLiveConfiguration,
-} from "@t3tools/provider-acp-registry/testing";
-import { ACP_SESSION_MODE_OPTION_ID } from "@t3tools/provider-acp/server/sessionConfig";
+} from "@treyam/provider-acp-registry/testing";
+import { ACP_SESSION_MODE_OPTION_ID } from "@treyam/provider-acp/server/sessionConfig";
 import {
   acpRequestError,
   acpTransportError,
@@ -26,17 +26,17 @@ import {
   type FakeAcpRuntimeAttachment,
   type FakeAcpRuntimeController,
   type FakeAcpRuntimeOptions,
-} from "@t3tools/provider-acp/testing";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import { t3AcpPromptWithInstructions } from "@t3tools/provider-core/server/orchestrationInstructions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type { ProviderContinuationRequest } from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { resolveSelfInvocation, selfInvocationArgs } from "@t3tools/shared/nodeRuntime";
-import { pendingBackgroundTurnItems } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+} from "@treyam/provider-acp/testing";
+import { makeProviderFailure } from "@treyam/provider-core/server/failure";
+import * as McpProviderSessions from "@treyam/provider-core/server/McpProviderSessions";
+import { t3AcpPromptWithInstructions } from "@treyam/provider-core/server/orchestrationInstructions";
+import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
+import type { ProviderContinuationRequest } from "@treyam/provider-core/server/ProviderContinuationRequests";
+import * as ProviderEventLoggers from "@treyam/provider-core/server/ProviderEventLoggers";
+import { buildRuntimeInstructions } from "@treyam/provider-core/server/runtimeInstructions";
+import * as AdapterHarness from "@treyam/provider-testing/adapterHarness";
+import { resolveSelfInvocation, selfInvocationArgs } from "@treyam/shared/nodeRuntime";
+import { pendingBackgroundTurnItems } from "@treyam/shared/orchestrationV2PendingBackgroundWork";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -1028,9 +1028,9 @@ describe("AcpRegistryAdapter", () => {
           args: [...selfInvocationArgs(selfInvocation, ["acp-mcp-bridge"])],
           env: [
             { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-            { name: "T3_ACP_MCP_ENDPOINT", value: endpoint },
-            { name: "T3_ACP_MCP_AUTHORIZATION", value: authorization },
-            ...(proxy ? [{ name: "T3_ACP_MCP_TOOL_EXPOSURE", value: "deferred-proxy" }] : []),
+            { name: "TREYAM_ACP_MCP_ENDPOINT", value: endpoint },
+            { name: "TREYAM_ACP_MCP_AUTHORIZATION", value: authorization },
+            ...(proxy ? [{ name: "TREYAM_ACP_MCP_TOOL_EXPOSURE", value: "deferred-proxy" }] : []),
           ],
         },
       ];
@@ -1047,12 +1047,12 @@ describe("AcpRegistryAdapter", () => {
       );
       assert.deepEqual(copilot.loadActivation?.mcpServers, stdio("Bearer rotated-token", false));
       assert.equal(
-        copilot.initial.processEnvironment?.T3CODE_THREAD_ID,
+        copilot.initial.processEnvironment?.TREYAM_THREAD_ID,
         "thread-acp-registry-mcp-transport",
       );
-      assert.equal(copilot.initial.processEnvironment?.T3_ACP_MCP_ENDPOINT, endpoint);
+      assert.equal(copilot.initial.processEnvironment?.TREYAM_ACP_MCP_ENDPOINT, endpoint);
       assert.equal(
-        copilot.initial.processEnvironment?.T3_ACP_MCP_AUTHORIZATION,
+        copilot.initial.processEnvironment?.TREYAM_ACP_MCP_AUTHORIZATION,
         "Bearer opened-token",
       );
 

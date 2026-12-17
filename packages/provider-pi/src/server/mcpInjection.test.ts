@@ -1,12 +1,12 @@
 import { assert, describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, ProviderInstanceId, ThreadId } from "@t3tools/contracts";
+import { EnvironmentId, ProviderInstanceId, ThreadId } from "@treyam/contracts";
 
 import {
-  T3_MCP_BEARER_ENV,
-  T3_MCP_BROWSER_TOOLS_ENV,
-  T3_MCP_URL_ENV,
-  T3_PI_RUNTIME_MODE_ENV,
-  T3_PI_MCP_EXTENSION_PATH_ENV,
+  TREYAM_MCP_BEARER_ENV,
+  TREYAM_MCP_BROWSER_TOOLS_ENV,
+  TREYAM_MCP_URL_ENV,
+  TREYAM_PI_RUNTIME_MODE_ENV,
+  TREYAM_PI_MCP_EXTENSION_PATH_ENV,
 } from "./mcpExtensionSource.ts";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -66,8 +66,8 @@ describe("pi T3 MCP injection", () => {
       "/tmp/cache/pi-t3-mcp-extension.ts",
     ]);
     assert.notInclude(launch.args, "--no-extensions");
-    assert.equal(launch.env[T3_MCP_URL_ENV], "http://127.0.0.1:43123/mcp");
-    assert.equal(launch.env[T3_MCP_BEARER_ENV], "secret-pi-token");
+    assert.equal(launch.env[TREYAM_MCP_URL_ENV], "http://127.0.0.1:43123/mcp");
+    assert.equal(launch.env[TREYAM_MCP_BEARER_ENV], "secret-pi-token");
     for (const preview of [false, true]) {
       const gated = buildPiRpcLaunch({
         launchArgs: [],
@@ -75,18 +75,18 @@ describe("pi T3 MCP injection", () => {
         extensionPath: "/tmp/extension.ts",
         mcpSession: { ...mcpSession, capabilities: new Set(preview ? ["preview" as const] : []) },
       });
-      assert.equal(gated.env[T3_MCP_BROWSER_TOOLS_ENV], preview ? "1" : "0");
+      assert.equal(gated.env[TREYAM_MCP_BROWSER_TOOLS_ENV], preview ? "1" : "0");
     }
-    assert.equal(launch.env[T3_PI_RUNTIME_MODE_ENV], "approval-required");
-    assert.equal(launch.env[T3_PI_MCP_EXTENSION_PATH_ENV], "/tmp/cache/pi-t3-mcp-extension.ts");
+    assert.equal(launch.env[TREYAM_PI_RUNTIME_MODE_ENV], "approval-required");
+    assert.equal(launch.env[TREYAM_PI_MCP_EXTENSION_PATH_ENV], "/tmp/cache/pi-t3-mcp-extension.ts");
 
     const permissionOnly = buildPiRpcLaunch({
       launchArgs: [],
       environment: {
-        [T3_MCP_URL_ENV]: "http://127.0.0.1:9999/stale",
-        [T3_MCP_BEARER_ENV]: "stale-token",
-        [T3_MCP_BROWSER_TOOLS_ENV]: "1",
-        [T3_PI_MCP_EXTENSION_PATH_ENV]: "/stale/extension.ts",
+        [TREYAM_MCP_URL_ENV]: "http://127.0.0.1:9999/stale",
+        [TREYAM_MCP_BEARER_ENV]: "stale-token",
+        [TREYAM_MCP_BROWSER_TOOLS_ENV]: "1",
+        [TREYAM_PI_MCP_EXTENSION_PATH_ENV]: "/stale/extension.ts",
       },
       mcpSession: undefined,
       extensionPath: "/tmp/cache/pi-t3-mcp-extension.ts",
@@ -98,12 +98,12 @@ describe("pi T3 MCP injection", () => {
       "--extension",
       "/tmp/cache/pi-t3-mcp-extension.ts",
     ]);
-    assert.isUndefined(permissionOnly.env[T3_MCP_URL_ENV]);
-    assert.isUndefined(permissionOnly.env[T3_MCP_BEARER_ENV]);
-    assert.isUndefined(permissionOnly.env[T3_MCP_BROWSER_TOOLS_ENV]);
-    assert.equal(permissionOnly.env[T3_PI_RUNTIME_MODE_ENV], "auto-accept-edits");
+    assert.isUndefined(permissionOnly.env[TREYAM_MCP_URL_ENV]);
+    assert.isUndefined(permissionOnly.env[TREYAM_MCP_BEARER_ENV]);
+    assert.isUndefined(permissionOnly.env[TREYAM_MCP_BROWSER_TOOLS_ENV]);
+    assert.equal(permissionOnly.env[TREYAM_PI_RUNTIME_MODE_ENV], "auto-accept-edits");
     assert.equal(
-      permissionOnly.env[T3_PI_MCP_EXTENSION_PATH_ENV],
+      permissionOnly.env[TREYAM_PI_MCP_EXTENSION_PATH_ENV],
       "/tmp/cache/pi-t3-mcp-extension.ts",
     );
   });
@@ -149,7 +149,7 @@ describe("pi T3 MCP injection", () => {
     assert.deepEqual(alreadyOffline.args, ["--mode", "rpc", "--no-session", "--offline"]);
     assert.deepInclude(resolvePiLaunchArgs("--mode text"), {
       ok: false,
-      message: "Pi launch argument '--mode' is controlled by T3 Code and cannot be overridden.",
+      message: "Pi launch argument '--mode' is controlled by TREYAM and cannot be overridden.",
     });
     assert.deepInclude(resolvePiLaunchArgs("--session old.jsonl"), { ok: false });
     assert.deepInclude(resolvePiLaunchArgs("prompt pi immediately"), { ok: false });

@@ -36,16 +36,16 @@ import {
   isRuntimeModeAbove,
   parseGoalCommand,
   type TurnTokenUsage,
-} from "@t3tools/contracts";
-import { imageMimeTypeFromBytes } from "@t3tools/shared/image";
-import { AgentScope, AgentScopeThreadId } from "@t3tools/shared/AgentScope";
-import { parseGrepOutput } from "@t3tools/shared/grepOutput";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { HTML_RENDER_TOOL_NAME } from "@t3tools/shared/htmlRender";
-import { modelSelectionsEqual, trimMessageText } from "@t3tools/shared/model";
-import { looksLikeInterimNarration } from "@t3tools/shared/orchestrationV2Timeline";
-import { type SelfInvocation, selfInvocationArgs } from "@t3tools/shared/nodeRuntime";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+} from "@treyam/contracts";
+import { imageMimeTypeFromBytes } from "@treyam/shared/image";
+import { AgentScope, AgentScopeThreadId } from "@treyam/shared/AgentScope";
+import { parseGrepOutput } from "@treyam/shared/grepOutput";
+import * as HostProcess from "@treyam/shared/HostProcess";
+import { HTML_RENDER_TOOL_NAME } from "@treyam/shared/htmlRender";
+import { modelSelectionsEqual, trimMessageText } from "@treyam/shared/model";
+import { looksLikeInterimNarration } from "@treyam/shared/orchestrationV2Timeline";
+import { type SelfInvocation, selfInvocationArgs } from "@treyam/shared/nodeRuntime";
+import { resolveT3McpToolId } from "@treyam/shared/t3McpToolPresentation";
 import {
   compactDynamicToolOutput,
   compactT3McpToolOutput,
@@ -53,8 +53,8 @@ import {
   mcpToolResultOutput,
   omitToolOutputImageData,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
-import { SpawnExecutableResolution } from "@t3tools/shared/shell";
+} from "@treyam/shared/toolOutput";
+import { SpawnExecutableResolution } from "@treyam/shared/shell";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -87,14 +87,14 @@ import {
   formatReadToolLabel,
   formatSearchToolLabel,
   searchToolLabelParts,
-} from "@t3tools/shared/toolActivity";
-import { viewedImagePreviewPath } from "@t3tools/shared/mediaPreview";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { offerablePromptSuggestion } from "@t3tools/provider-core/server/promptSuggestion";
+} from "@treyam/shared/toolActivity";
+import { viewedImagePreviewPath } from "@treyam/shared/mediaPreview";
+import * as ProviderHost from "@treyam/provider-core/server/ProviderHost";
+import { offerablePromptSuggestion } from "@treyam/provider-core/server/promptSuggestion";
 import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcpOverAcpBridge.ts";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@t3tools/provider-core/server/mcpSession";
+import { mcpToolPresentation } from "@treyam/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@treyam/provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@treyam/provider-core/server/mcpSession";
 import {
   applyAcpAgentTerminalUpdate,
   MAX_AGENT_TERMINAL_OUTPUT_CHARS,
@@ -149,31 +149,31 @@ import * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 import {
   t3AcpPromptWithInstructions,
   type T3AcpInstructionState,
-} from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+} from "@treyam/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@treyam/provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
+import type * as ProviderContinuationRequests from "@treyam/provider-core/server/ProviderContinuationRequests";
 import {
   type BackgroundWork,
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@t3tools/provider-core/server/notification";
+} from "@treyam/provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@t3tools/provider-core/server/failure";
-import { acpSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
+} from "@treyam/provider-core/server/failure";
+import { acpSelectionTransition } from "@treyam/provider-core/server/selectionTransition";
 import {
   hasWavHeader,
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@t3tools/provider-core/server/attachmentPrompt";
+} from "@treyam/provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@treyam/provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
 
 export const ACP_PROTOCOL = "acp.ndjson-jsonrpc" as const;
 
@@ -1212,11 +1212,11 @@ const ACP_MCP_CALL_LAUNCHER = [
   "@echo off",
   "setlocal EnableExtensions DisableDelayedExpansion",
   'set "ELECTRON_RUN_AS_NODE=1"',
-  "if not defined T3_ACP_MCP_ENTRYPOINT goto packaged",
-  '"%T3_ACP_MCP_NODE%" "%T3_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
+  "if not defined TREYAM_ACP_MCP_ENTRYPOINT goto packaged",
+  '"%TREYAM_ACP_MCP_NODE%" "%TREYAM_ACP_MCP_ENTRYPOINT%" acp-mcp-call %*',
   "exit /b %errorlevel%",
   ":packaged",
-  '"%T3_ACP_MCP_NODE%" acp-mcp-call %*',
+  '"%TREYAM_ACP_MCP_NODE%" acp-mcp-call %*',
   "",
 ].join("\r\n");
 
@@ -1282,12 +1282,12 @@ function acpMcpProcessEnvironment(
     // from its shell can find its T3 thread. Claude and Codex sessions set
     // the same variable (PortScanner.AGENT_THREAD_ENV; a string literal here
     // because this package cannot reach apps/server).
-    T3CODE_THREAD_ID: session.threadId,
-    T3_ACP_MCP_ENDPOINT: session.endpoint,
-    T3_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
-    T3_ACP_MCP_NODE: self.command,
-    ...(self.entrypoint === undefined ? {} : { T3_ACP_MCP_ENTRYPOINT: self.entrypoint }),
-    ...(callLauncher === undefined ? {} : { T3_ACP_MCP_CALL: callLauncher }),
+    TREYAM_THREAD_ID: session.threadId,
+    TREYAM_ACP_MCP_ENDPOINT: session.endpoint,
+    TREYAM_ACP_MCP_AUTHORIZATION: session.authorizationHeader,
+    TREYAM_ACP_MCP_NODE: self.command,
+    ...(self.entrypoint === undefined ? {} : { TREYAM_ACP_MCP_ENTRYPOINT: self.entrypoint }),
+    ...(callLauncher === undefined ? {} : { TREYAM_ACP_MCP_CALL: callLauncher }),
   };
 }
 
@@ -1324,10 +1324,10 @@ export function acpMcpContext(
       env: [
         { name: "ELECTRON_RUN_AS_NODE", value: "1" },
         {
-          name: "T3_ACP_MCP_ENDPOINT",
+          name: "TREYAM_ACP_MCP_ENDPOINT",
           value: server.transport.type === "http" ? server.transport.url : "",
         },
-        { name: "T3_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
+        { name: "TREYAM_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
       ],
     })),
   ];
@@ -1340,11 +1340,11 @@ export function acpMcpContext(
         args: [...selfInvocationArgs(self, ["acp-mcp-bridge"])],
         env: [
           { name: "ELECTRON_RUN_AS_NODE", value: "1" },
-          { name: "T3_ACP_MCP_ENDPOINT", value: session.endpoint },
-          { name: "T3_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
+          { name: "TREYAM_ACP_MCP_ENDPOINT", value: session.endpoint },
+          { name: "TREYAM_ACP_MCP_AUTHORIZATION", value: session.authorizationHeader },
           ...(bridgeToolExposure === undefined
             ? []
-            : [{ name: "T3_ACP_MCP_TOOL_EXPOSURE", value: bridgeToolExposure }]),
+            : [{ name: "TREYAM_ACP_MCP_TOOL_EXPOSURE", value: bridgeToolExposure }]),
         ],
       },
       ...bridgedUserServers,
@@ -7416,7 +7416,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
             // The row shows one truncated line, so the names come first.
             title: `MCP servers skipped: ${names.join(", ")}`,
             description:
-              "This agent does not accept MCP servers that connect over HTTP, so T3 Code left them out of this session. Local command servers and signed-in servers routed through the Labs MCP gateway still work.",
+              "This agent does not accept MCP servers that connect over HTTP, so TREYAM left them out of this session. Local command servers and signed-in servers routed through the Labs MCP gateway still work.",
           });
         });
 
@@ -12033,7 +12033,7 @@ export const makeAcpAdapter = Effect.fn("makeAcpAdapter")(function* (options: Ac
                 failed?.failure ??
                   makeProviderFailure({
                     class: "provider_error",
-                    message: `${flavor.runtimeHarness ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so T3 Code stopped the turn and restarted the agent. Send a message to continue.`,
+                    message: `${flavor.runtimeHarness ?? driver} sent nothing for ${minutes} ${minutes === 1 ? "minute" : "minutes"}, so TREYAM stopped the turn and restarted the agent. Send a message to continue.`,
                   }),
                 failed === undefined ? undefined : { threadDisposition: failed.threadDisposition },
               );

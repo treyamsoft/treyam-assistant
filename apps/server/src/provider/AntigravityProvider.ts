@@ -1,5 +1,5 @@
 import { ANTIGRAVITY_BUILTIN_SKILL_SCOPE } from "./Drivers/AntigravitySkills.ts";
-import { resolveProviderProbeTimeoutMs } from "@t3tools/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@treyam/provider-core/server/snapshotProbe";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   ProviderDriverKind,
@@ -10,8 +10,8 @@ import {
   type ServerProviderModel,
   type ServerProviderSlashCommand,
   type ServerProviderUsageLimits,
-} from "@t3tools/contracts";
-import { createModelCapabilities } from "@t3tools/shared/model";
+} from "@treyam/contracts";
+import { createModelCapabilities } from "@treyam/shared/model";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -28,29 +28,29 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@treyam/provider-acp/server/AcpSessionRuntime";
 import {
   acpProviderOptionDescriptors,
   parseSessionModeState,
-} from "@t3tools/provider-acp/server/sessionConfig";
+} from "@treyam/provider-acp/server/sessionConfig";
 import {
   DeferringFailedCheck,
   makeManagedServerProvider,
-} from "@t3tools/provider-core/server/managedProvider";
+} from "@treyam/provider-core/server/managedProvider";
 import {
   makeManualOnlyProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilities,
-} from "@t3tools/provider-core/server/maintenanceResolver";
+} from "@treyam/provider-core/server/maintenanceResolver";
 import {
   buildServerProvider,
   isCommandMissingCause,
   type ServerProviderDraft,
-} from "@t3tools/provider-core/server/snapshotProbe";
-import type { ManagedServerProvider } from "@t3tools/provider-core/server/snapshot";
+} from "@treyam/provider-core/server/snapshotProbe";
+import type { ManagedServerProvider } from "@treyam/provider-core/server/snapshot";
 import {
   resolveUsageLimitsAfterProbe,
   withUsageAccess,
-} from "@t3tools/provider-core/server/usageLimits";
+} from "@treyam/provider-core/server/usageLimits";
 
 import { antigravityThinkingConfig } from "./acp/AntigravityConfig.ts";
 
@@ -321,7 +321,7 @@ export const makeAntigravityProvider = Effect.fn("makeAntigravityProvider")(func
         auth: { status: "unknown", ...(options.auth ? { type: options.auth.type } : {}) },
         message: settings.enabled
           ? "Checking Antigravity availability."
-          : "Antigravity is disabled in T3 Code settings.",
+          : "Antigravity is disabled in TREYAM settings.",
       },
     }),
     setup: { canAuthenticate: true, canInstall: options.canInstall ?? true },

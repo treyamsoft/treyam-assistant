@@ -28,14 +28,14 @@ import {
   DesktopTelemetryControlMessage,
   type DesktopTelemetryControlMessage as DesktopTelemetryControlMessageValue,
   type DatabaseMigrationProgress,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import {
   databaseMigrationProgress,
   isRunningDatabaseMigrations,
-} from "@t3tools/shared/databaseMigrationLog";
-import * as NetService from "@t3tools/shared/Net";
-import { waitForHttpReady as waitForHttpReadyShared } from "@t3tools/shared/httpReadiness";
-import { manageTailscaleServe } from "@t3tools/tailscale";
+} from "@treyam/shared/databaseMigrationLog";
+import * as NetService from "@treyam/shared/Net";
+import { waitForHttpReady as waitForHttpReadyShared } from "@treyam/shared/httpReadiness";
+import { manageTailscaleServe } from "@treyam/tailscale";
 
 import { m } from "../i18n/messages.ts";
 import * as DesktopObservability from "../app/DesktopObservability.ts";
@@ -93,7 +93,7 @@ export interface BackendReadinessProbe {
 export interface DesktopBackendStartConfig extends BackendProcessContext {
   readonly args: ReadonlyArray<string>;
   readonly env: Record<string, string | undefined>;
-  /** False passes env verbatim, preventing the Windows T3CODE_HOME from leaking into WSL. */
+  /** False passes env verbatim, preventing the Windows TREYAM_HOME from leaking into WSL. */
   readonly extendEnv: boolean;
   readonly bootstrap: DesktopBackendBootstrapValue;
   readonly bootstrapDelivery: DesktopBackendBootstrapDelivery;
@@ -1072,7 +1072,7 @@ export const makeBackendInstance = Effect.fn("makeBackendInstance")(function* (
                       yield* reportStartupFailure(
                         m(
                           msg(
-                            "This version of T3 Code does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
+                            "This version of TREYAM does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
                           ),
                         ),
                         "incompatible-database",

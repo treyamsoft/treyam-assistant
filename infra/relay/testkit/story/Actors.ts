@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@t3tools/contracts";
+import { EnvironmentId } from "@treyam/contracts";
 import {
   RelayAccessTokenType,
   type RelayAgentActivityState,
@@ -11,8 +11,8 @@ import {
   RelayMobileRegistrationScope,
   type RelayPublicClientId,
   type RelayT3ChatLink,
-} from "@t3tools/contracts/relay";
-import { hostKeyThumbprint } from "@t3tools/shared/hostRequest";
+} from "@treyam/contracts/relay";
+import { hostKeyThumbprint } from "@treyam/shared/hostRequest";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -1282,7 +1282,7 @@ export const Cloudflare = {
   ): Runner.StoryStep =>
     step("cloudflare", label ?? `seed ${specs.length} managed tunnels`, (state) =>
       Effect.gen(function* () {
-        const prefix = `t3coderelay-managedendpoint-${Crypto.TEST_NAMESPACE}-`;
+        const prefix = `treyamrelay-managedendpoint-${Crypto.TEST_NAMESPACE}-`;
         const nowIso = DateTime.formatIso(yield* DateTime.now);
         const linkRows: Array<typeof RelaySchema.relayEnvironmentLinks.$inferInsert> = [];
         const allocationRows: Array<

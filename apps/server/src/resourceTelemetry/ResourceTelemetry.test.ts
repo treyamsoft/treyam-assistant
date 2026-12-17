@@ -2,7 +2,7 @@ import type {
   ResourceMonitorEvent,
   ResourceMonitorProcessSample,
   ResourceMonitorSnapshotEvent,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -264,7 +264,7 @@ describe("ResourceTelemetry", () => {
         const streamingEnabled = yield* Deferred.make<void>();
         const commands: Array<Record<string, unknown>> = [];
         const { layerClient, emit } = yield* makeMockNativeTelemetryLayer(
-          "t3code-native-ring-",
+          "treyam-native-ring-",
           (parsed) =>
             Effect.gen(function* () {
               commands.push(parsed);
@@ -346,7 +346,7 @@ describe("ResourceTelemetry", () => {
         }),
       );
       const { layerClient, emit } = yield* makeMockNativeTelemetryLayer(
-        "t3code-native-gap-",
+        "treyam-native-gap-",
         (parsed): Effect.Effect<void> =>
           Effect.gen(function* () {
             if (parsed.type === "setStreaming" && parsed.enabled === true) {

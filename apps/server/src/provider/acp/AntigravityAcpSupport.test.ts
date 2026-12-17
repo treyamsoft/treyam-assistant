@@ -2,7 +2,7 @@ import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { ChildProcessSpawner } from "effect/process";
 import { describe, expect, it } from "@effect/vitest";
-import { ANTIGRAVITY_DEFAULT_MODEL, type ChatAttachment } from "@t3tools/contracts";
+import { ANTIGRAVITY_DEFAULT_MODEL, type ChatAttachment } from "@treyam/contracts";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -18,7 +18,7 @@ import {
   applyAntigravityAcpModelSelection,
   antigravityPermissionDisposition,
   antigravityProfileMcpPollSchedule,
-  antigravityServesT3Code,
+  antigravityServesTreyam,
   antigravitySessionMeta,
   antigravitySessionMode,
   buildAntigravityPrompt,
@@ -63,13 +63,13 @@ function makeModelRuntime(
   };
 }
 
-describe("antigravityServesT3Code", () => {
+describe("antigravityServesTreyam", () => {
   // The model manifest accepts the same `v` and `agy_acp_server_` prefixes.
   it.each([
     ["1.5.0", false],
     ["1.5.1", true],
   ] as const)("%s → %s", (version, serves) => {
-    expect(antigravityServesT3Code(version)).toBe(serves);
+    expect(antigravityServesTreyam(version)).toBe(serves);
   });
 });
 
@@ -606,7 +606,7 @@ describe("readAntigravityProfileMcpNames", () => {
             command: process.execPath,
             args: [mockAgentPath],
             cwd: logs,
-            env: { T3_ACP_ANTIGRAVITY: "1", T3_ACP_REQUEST_LOG_PATH: requestLog },
+            env: { TREYAM_ACP_ANTIGRAVITY: "1", TREYAM_ACP_REQUEST_LOG_PATH: requestLog },
           },
           mcpServers: [t3, echoes, other],
           profileMcpNames: ["echoes"],

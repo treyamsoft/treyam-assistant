@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@treyam/client-runtime/state/shell";
 import {
   buildThreadListItems,
   buildThreadListRowItems,
@@ -17,9 +17,9 @@ import {
   type ThreadListGroupHeading,
   type ThreadListProjectFolders,
   type ThreadListThreadRow,
-} from "@t3tools/client-runtime/state/thread-list";
-import { toggleThreadGroupCollapse } from "@t3tools/client-runtime/state/thread-groups";
-import { computeThreadMoveAvailability } from "@t3tools/client-runtime/state/thread-order";
+} from "@treyam/client-runtime/state/thread-list";
+import { toggleThreadGroupCollapse } from "@treyam/client-runtime/state/thread-groups";
+import { computeThreadMoveAvailability } from "@treyam/client-runtime/state/thread-order";
 import {
   areAllVisibleThreadsSelected,
   beginThreadSelectionDelete,
@@ -33,7 +33,7 @@ import {
   toggleSelectAllThreads,
   toggleThreadSelection,
   type ThreadSelectionState,
-} from "@t3tools/client-runtime/state/thread-selection";
+} from "@treyam/client-runtime/state/thread-selection";
 import {
   filterSearchableThreads,
   groupProjectIdsByEnvironment,
@@ -42,11 +42,11 @@ import {
   threadSearchSubject,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@t3tools/client-runtime/state/thread-search";
+} from "@treyam/client-runtime/state/thread-search";
 import {
   deriveHomeEmptyState,
   workspaceConnectionStatusPresentation,
-} from "@t3tools/client-runtime/state/workspace";
+} from "@treyam/client-runtime/state/workspace";
 import {
   buildBoringProjectFolderScopes,
   buildHomeProjectScopes,
@@ -56,21 +56,21 @@ import {
   sortHomeProjectScopes,
   toProjectFolderGroups,
   type HomeProjectScope,
-} from "@t3tools/client-runtime/state/home-project-scopes";
-import { pickableProjectGroups } from "@t3tools/client-runtime/state/project-grouping";
-import { createThreadRowProviderInstanceResolver } from "@t3tools/client-runtime/state/thread-provider-instance";
+} from "@treyam/client-runtime/state/home-project-scopes";
+import { pickableProjectGroups } from "@treyam/client-runtime/state/project-grouping";
+import { createThreadRowProviderInstanceResolver } from "@treyam/client-runtime/state/thread-provider-instance";
 import {
   MOBILE_DEFAULT_STORED_LAYOUT,
   resolveSidebarRowLayout,
   withoutSidebarRowItem,
-} from "@t3tools/client-runtime/thread-row-layout";
+} from "@treyam/client-runtime/thread-row-layout";
 import {
   type EnvironmentId,
   type EnvironmentMachineKind,
   type ProjectId,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@t3tools/contracts";
-import { foldSearchQuery, rankMessageMatches } from "@t3tools/shared/paletteSearch";
+} from "@treyam/contracts";
+import { foldSearchQuery, rankMessageMatches } from "@treyam/shared/paletteSearch";
 import { msg } from "gt-i18n";
 import {
   useCallback,
@@ -1720,7 +1720,7 @@ function ChatsContent() {
       {focused ? null : <HiddenInboxObserver searching={searching} />}
       <NavigationBar
         title={{
-          text: "T3 Code",
+          text: "TREYAM",
           brand: true,
           ...(connectionStatus === null
             ? {}

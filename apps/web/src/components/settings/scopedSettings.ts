@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { errorDisplayMessage } from "@treyam/client-runtime/errors";
 import {
   ClientSettingsSchema,
   type ClientSettingsPatch,
@@ -14,16 +14,16 @@ import {
   ServerSettings,
   type T3ProjectFile,
   type ServerSettingsPatch,
-} from "@t3tools/contracts";
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/backgroundActivitySettings";
+} from "@treyam/contracts";
+import type { EnvironmentConnectionPhase } from "@treyam/client-runtime/connection";
+import { resolveServerBackgroundActivitySettings } from "@treyam/shared/backgroundActivitySettings";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
   resolveWorktreeCleanup,
   type ProjectSettingSource,
-} from "@t3tools/shared/projectSettings";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
+} from "@treyam/shared/projectSettings";
+import { applyServerSettingsPatch } from "@treyam/shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Cause from "effect/Cause";
 import { Atom } from "effect/reactivity";
@@ -254,8 +254,8 @@ export function scopedSettingsSource(
     ? "mixed"
     : sources.has("project")
       ? "project"
-      : sources.has("t3.json")
-        ? "t3.json"
+      : sources.has("treyam.json")
+        ? "treyam.json"
         : "environment";
 }
 
@@ -794,12 +794,8 @@ async function persistScopedSettingsPlan(
           message:
             environment.serverVersion !== undefined &&
             resolveVersionMismatch(environment.serverVersion) === null
-              ? m(
-                  msg(
-                    "This setting no longer exists in the T3 Code version this environment runs.",
-                  ),
-                )
-              : m(msg("This environment does not support this setting. Update T3 Code on it.")),
+              ? m(msg("This setting no longer exists in the TREYAM version this environment runs."))
+              : m(msg("This environment does not support this setting. Update TREYAM on it.")),
         },
       ];
     }

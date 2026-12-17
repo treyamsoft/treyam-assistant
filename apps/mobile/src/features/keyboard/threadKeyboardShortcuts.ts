@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@t3tools/contracts";
+import type { EnvironmentThreadShell } from "@treyam/client-runtime/state/shell";
+import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@treyam/contracts";
 
 import type { PendingNewTask } from "../../state/pending-new-tasks-model";
 import type { ThreadListRowItem } from "../threads/threadList";

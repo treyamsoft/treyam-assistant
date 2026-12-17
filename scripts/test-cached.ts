@@ -79,7 +79,7 @@ const request = JSON.stringify({
   uncached: values.uncached.map((file) => NodePath.relative(root, NodePath.resolve(file))),
 });
 function runCachedTests(requestFile: string) {
-  const env = { ...process.env, T3_CACHED_TESTS_FILE: requestFile };
+  const env = { ...process.env, TREYAM_CACHED_TESTS_FILE: requestFile };
   const started = performance.now();
   const result = NodeChildProcess.spawnSync(
     NodePath.join(root, "node_modules/.bin/vp"),

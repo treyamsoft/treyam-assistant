@@ -73,7 +73,7 @@ it.effect("answers device calls with T3's handlers over the case's world", () =>
     );
     const opened = json((yield* tools.call("device_open", { hostId: MAC, deviceId: IPHONE })).text);
     const { command } = opened.agentDevice;
-    assert.match(command, /^\/home\/user\/\.t3\/userdata\/device\/.+\/agent-device$/);
+    assert.match(command, /^\/home\/user\/\.treyam\/userdata\/device\/.+\/agent-device$/);
     assert.include(opened.quickStart, command);
     assert.deepEqual(tools.launchers, [command]);
     // The image never reaches the model; T3's text result has the rest.
@@ -113,11 +113,11 @@ it.effect("gives a native subagent T3's SubagentStart context instead of T3's ap
     );
     assert.include(reminders, subagentContext);
     // Claude Code 2.1.310 records the hook's context after the task, and sends it that way.
-    const blocks = shown({ ...native, subagentContext: "## T3 Code devices" }) ?? [];
+    const blocks = shown({ ...native, subagentContext: "## TREYAM devices" }) ?? [];
     assert.equal(blocks.at(-2), testCase.prompt);
     assert.equal(
       blocks.at(-1),
-      "<system-reminder>\nSubagentStart hook additional context: ## T3 Code devices\n</system-reminder>",
+      "<system-reminder>\nSubagentStart hook additional context: ## TREYAM devices\n</system-reminder>",
     );
   }),
 );

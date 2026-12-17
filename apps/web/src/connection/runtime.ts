@@ -1,13 +1,13 @@
-import * as ClientState from "@t3tools/client-runtime/state/client-state";
-import { Connection, type ConnectionTarget } from "@t3tools/client-runtime/connection";
-import { ClientCapabilities } from "@t3tools/client-runtime/platform";
-import type { ServerConfigSubscriptionOptions } from "@t3tools/client-runtime/state/server";
-import { ShellSnapshotLoader } from "@t3tools/client-runtime/state/shell";
+import * as ClientState from "@treyam/client-runtime/state/client-state";
+import { Connection, type ConnectionTarget } from "@treyam/client-runtime/connection";
+import { ClientCapabilities } from "@treyam/client-runtime/platform";
+import type { ServerConfigSubscriptionOptions } from "@treyam/client-runtime/state/server";
+import { ShellSnapshotLoader } from "@treyam/client-runtime/state/shell";
 import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
-} from "@t3tools/client-runtime/state/threads";
-import { PullRequestDiffLoader } from "@t3tools/client-runtime/state/pull-requests";
+} from "@treyam/client-runtime/state/threads";
+import { PullRequestDiffLoader } from "@treyam/client-runtime/state/pull-requests";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { Atom } from "effect/reactivity";

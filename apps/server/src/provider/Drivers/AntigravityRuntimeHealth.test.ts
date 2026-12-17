@@ -1,11 +1,11 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
+import { ProviderInstanceId } from "@treyam/contracts";
+import * as HostProcess from "@treyam/shared/HostProcess";
+import * as McpProviderSessions from "@treyam/provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
+import * as ProviderEventLoggers from "@treyam/provider-core/server/ProviderEventLoggers";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
@@ -75,7 +75,7 @@ const makeHarness = Effect.fn("AntigravityRuntimeHealthTest.makeHarness")(functi
                 'if [ "$1" = "acp" ] && [ "$2" = "--help" ]; then exit 0; fi',
               ]
             : []),
-          `export T3_ACP_AGENT_VERSION=${version === "variable" ? `$(cat ${shellQuote(versionFile)})` : shellQuote(version)}`,
+          `export TREYAM_ACP_AGENT_VERSION=${version === "variable" ? `$(cat ${shellQuote(versionFile)})` : shellQuote(version)}`,
           `exec ${shellQuote(node)} ${shellQuote(agent)} "$@"`,
           "",
         ].join("\n"),
@@ -101,7 +101,7 @@ const makeHarness = Effect.fn("AntigravityRuntimeHealthTest.makeHarness")(functi
     },
     environment: [
       { name: "PATH", value: `${root}:${environment.PATH ?? ""}`, sensitive: false },
-      { name: "T3_ACP_ANTIGRAVITY", value: "1", sensitive: false },
+      { name: "TREYAM_ACP_ANTIGRAVITY", value: "1", sensitive: false },
     ],
   }).pipe(Effect.provideService(AntigravityInstallation.AntigravityInstallation, installation));
   if (!instance.refreshModels) return yield* Effect.die("Antigravity model refresh is missing");

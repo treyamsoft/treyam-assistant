@@ -4,16 +4,16 @@ import {
   CodexSettings,
   isProviderDriverKind,
   ProviderDriverKind,
-} from "@t3tools/contracts";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@t3tools/provider-core/client";
-import { modelShortName } from "@t3tools/provider-core/modelShortName";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { fxClient } from "@t3tools/provider-fx/client";
-import { kiroClient } from "@t3tools/provider-kiro/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
+} from "@treyam/contracts";
+import { acpRegistryClient } from "@treyam/provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@treyam/provider-core/client";
+import { modelShortName } from "@treyam/provider-core/modelShortName";
+import { cursorClient } from "@treyam/provider-cursor/client";
+import { fxClient } from "@treyam/provider-fx/client";
+import { kiroClient } from "@treyam/provider-kiro/client";
+import { museClient } from "@treyam/provider-muse/client";
+import { openCodeClient } from "@treyam/provider-opencode/client";
+import { piClient } from "@treyam/provider-pi/client";
 
 // OpenRouter's Ink and Cloud glyphs from https://openrouter.ai/brand.
 export const openRouterIcon: ProviderIcon = {

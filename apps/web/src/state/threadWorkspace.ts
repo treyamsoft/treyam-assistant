@@ -1,12 +1,12 @@
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import { threadCanStartHandoff } from "@t3tools/client-runtime/state/peerLinks";
+import { scopedThreadKey } from "@treyam/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@treyam/client-runtime/state/models";
+import { threadCanStartHandoff } from "@treyam/client-runtime/state/peerLinks";
 import type {
   EnvironmentId,
   ProjectId,
   ScopedThreadRef,
   ThreadWorkspaceDestination,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import { Atom } from "effect/reactivity";
 
 import {

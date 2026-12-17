@@ -12,8 +12,8 @@ import type {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@treyam/contracts";
+import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
 
 interface CallViewBase {
   readonly instanceId: ProviderInstanceId;

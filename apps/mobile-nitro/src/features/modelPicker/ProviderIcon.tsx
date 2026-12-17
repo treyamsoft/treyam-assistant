@@ -3,8 +3,8 @@ import {
   providerAccentForegroundColor,
   providerInstanceInitials,
   providerInstanceTabMetrics,
-} from "@t3tools/client-runtime/state/provider-instance-display";
-import { resolveOfficialAcpRegistryIconUrl } from "@t3tools/contracts";
+} from "@treyam/client-runtime/state/provider-instance-display";
+import { resolveOfficialAcpRegistryIconUrl } from "@treyam/contracts";
 import { memo } from "react";
 import { Image, type ImageStyleProps, Text, View } from "nitro-ui-renderer";
 

@@ -1,5 +1,5 @@
 import { useMessages, msg } from "gt-react";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@treyam/client-runtime/errors";
 
 import type {
   KeybindingCommand,
@@ -7,17 +7,17 @@ import type {
   ProjectScript,
   EnvironmentId,
   ServerSettings,
-} from "@t3tools/contracts";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@t3tools/contracts";
-import type { UnifiedSettings } from "@t3tools/contracts/settings";
+} from "@treyam/contracts";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@treyam/contracts";
+import type { UnifiedSettings } from "@treyam/contracts/settings";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { resolveProjectScripts } from "@t3tools/shared/projectScripts";
+} from "@treyam/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@treyam/client-runtime/state/shell";
+import { resolveProjectScripts } from "@treyam/shared/projectScripts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { useRef } from "react";

@@ -1,20 +1,20 @@
-import type { OrchestrationV2TurnItem } from "@t3tools/contracts";
-import { splitsSurrogatePair } from "@t3tools/shared/assistantCitations";
-import { parseGrepOutput } from "@t3tools/shared/grepOutput";
-import { HTML_RENDER_TOOL_NAME } from "@t3tools/shared/htmlRender";
-import { resolveT3McpToolId } from "@t3tools/shared/t3McpToolPresentation";
+import type { OrchestrationV2TurnItem } from "@treyam/contracts";
+import { splitsSurrogatePair } from "@treyam/shared/assistantCitations";
+import { parseGrepOutput } from "@treyam/shared/grepOutput";
+import { HTML_RENDER_TOOL_NAME } from "@treyam/shared/htmlRender";
+import { resolveT3McpToolId } from "@treyam/shared/t3McpToolPresentation";
 import {
   commandDescription,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@t3tools/shared/toolActivity";
+} from "@treyam/shared/toolActivity";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   readToolOutputImage,
   SEND_TO_USER_TOOL_NAME,
   sentMessageFromToolItem,
   type ToolOutputImage,
-} from "@t3tools/shared/toolOutput";
+} from "@treyam/shared/toolOutput";
 
 export function openCodeToolOutput(
   output: string | undefined,

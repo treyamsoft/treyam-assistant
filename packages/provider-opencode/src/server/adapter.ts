@@ -9,10 +9,10 @@ import type {
   Todo as OpenCodeTodo,
   ToolPart,
 } from "@opencode-ai/sdk/v2";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import * as KeyedLock from "@t3tools/shared/KeyedLock";
-import { getModelSelectionStringOptionValue, trimMessageText } from "@t3tools/shared/model";
-import { causeErrorTag } from "@t3tools/shared/observability";
+import * as HostProcess from "@treyam/shared/HostProcess";
+import * as KeyedLock from "@treyam/shared/KeyedLock";
+import { getModelSelectionStringOptionValue, trimMessageText } from "@treyam/shared/model";
+import { causeErrorTag } from "@treyam/shared/observability";
 import {
   type AgentFeedbackMode,
   defaultInstanceIdForDriver,
@@ -39,7 +39,7 @@ import {
   type RuntimeRequestId,
   type ThreadId,
   settingsSecretLiteral,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import type { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";
@@ -59,35 +59,35 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { brokenVersionDetail } from "@t3tools/provider-core/server/compatibility";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { mcpToolPresentation } from "@t3tools/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
+import { brokenVersionDetail } from "@treyam/provider-core/server/compatibility";
+import * as ProviderHost from "@treyam/provider-core/server/ProviderHost";
+import { mcpToolPresentation } from "@treyam/provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@treyam/provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@treyam/provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@t3tools/provider-core/server/nativeProtocolLogging";
-import { mergeProviderInstanceEnvironment } from "@t3tools/provider-core/server/instanceEnvironment";
-import { t3OrchestrationSystemPrompt } from "@t3tools/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
+} from "@treyam/provider-core/server/nativeProtocolLogging";
+import { mergeProviderInstanceEnvironment } from "@treyam/provider-core/server/instanceEnvironment";
+import { t3OrchestrationSystemPrompt } from "@treyam/provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@treyam/provider-core/server/runtimeInstructions";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "./providerErrorMessage.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@t3tools/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@treyam/provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure } from "@treyam/provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@treyam/provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@treyam/provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@t3tools/provider-core/server/adapterDriver";
+} from "@treyam/provider-core/server/adapterDriver";
 import {
   makeSubagentChildThread,
   subagentThreadTitle,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@treyam/provider-core/server/subagentProjection";
 import { openCodeCommandFailed, openCodeToolOutput, openCodeToolTurnItem } from "./toolItems.ts";
 
 export const OPENCODE_PROVIDER = ProviderDriverKind.make("opencode");
@@ -860,7 +860,7 @@ function permissionRuleEquals(
  * has this permission, and an `ask` is neither forwarded to grandchildren nor an allow config adds.
  */
 const OPENCODE_CHILD_RULES_MARKER = {
-  permission: "t3code/child-rules",
+  permission: "treyam/child-rules",
   pattern: "*",
   action: "ask",
 } as const;

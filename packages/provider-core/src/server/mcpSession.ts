@@ -4,7 +4,7 @@ import type {
   ProviderInstanceId,
   ResolvedMcpServer,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import type * as Effect from "effect/Effect";
 
 /**

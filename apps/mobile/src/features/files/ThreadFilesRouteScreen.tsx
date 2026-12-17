@@ -1,6 +1,6 @@
-import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
-import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
-import { resolveFilesystemReadAccess } from "@t3tools/client-runtime/state/filesystem";
+import { formatFilePathForClipboard } from "@treyam/client-runtime/media-actions";
+import { resolvePathLinkTarget } from "@treyam/shared/fileLinks";
+import { resolveFilesystemReadAccess } from "@treyam/client-runtime/state/filesystem";
 import { environmentSession } from "../../state/session";
 import {
   StackActions,
@@ -20,21 +20,21 @@ import {
   ProjectReadFileError,
   type ProjectReadFileResult,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import { AsyncResult } from "effect/reactivity";
 import * as Schema from "effect/Schema";
-import { FILE_COMMENT_SECTION_TITLE } from "@t3tools/shared/reviewCommentFormat";
-import { videoMimeType } from "@t3tools/shared/video";
+import { FILE_COMMENT_SECTION_TITLE } from "@treyam/shared/reviewCommentFormat";
+import { videoMimeType } from "@treyam/shared/video";
 import {
   filePreviewKind,
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,
   mediaMimeTypeFromExtension,
-} from "@t3tools/shared/filePreview";
-import { mediaFileReference } from "@t3tools/client-runtime/media-reference";
+} from "@treyam/shared/filePreview";
+import { mediaFileReference } from "@treyam/client-runtime/media-reference";
 
 import { ScreenContent } from "../../components/ui/ScreenContent";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@t3tools/shared/delimitedPreview";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@treyam/shared/delimitedPreview";
 import { DelimitedFilePreview } from "./DelimitedFilePreview";
 import { AudioFilePreview } from "./AudioFilePreview";
 import { EpubFilePreview } from "./EpubFilePreview";
@@ -891,7 +891,7 @@ export function ThreadFileScreen(props: ThreadFileRouteScreenProps) {
     [canQuoteLines, fileContents, relativePath],
   );
   const [quotedToastCount, setQuotedToastCount] = useState(0);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- auto-dismisses the quote confirmation toast after a short delay
+  // oxlint-disable-next-line treyam/no-unreasoned-state-sync -- auto-dismisses the quote confirmation toast after a short delay
   useEffect(() => {
     if (quotedToastCount === 0) return;
     const timer = setTimeout(() => setQuotedToastCount(0), 2200);

@@ -13,8 +13,8 @@ import {
   type ProjectMutation,
   ProjectId,
   WsRpcGroup,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@treyam/contracts";
+import * as HostProcess from "@treyam/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -35,7 +35,7 @@ import {
 import { RpcClient, RpcSerialization } from "effect/rpc";
 import { Socket } from "effect/socket";
 
-import { APP_DIR, T3_HOME } from "../e2e.config.ts";
+import { APP_DIR, TREYAM_HOME } from "../e2e.config.ts";
 import { run, ScenarioError } from "./shell.ts";
 
 export interface T3State {
@@ -265,7 +265,7 @@ const sameSite = { lax: "Lax", strict: "Strict", none: "None" } as const;
 const signIn = Effect.fn("scenario.signIn")(function* (baseUrl: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const credential = yield* fs.readFileString(path.join(T3_HOME, "browser-dev-token"));
+  const credential = yield* fs.readFileString(path.join(TREYAM_HOME, "browser-dev-token"));
   const client = yield* HttpApiClient.make(EnvironmentHttpApi, { baseUrl });
   // Only the cookies are read: a proof runs this against a base server whose body may differ.
   const response = yield* client.auth
@@ -346,14 +346,14 @@ export const rpcClient = Effect.fn("scenario.rpcClient")(function* (home: string
 
 export const test = base.extend<{ t3: T3 }>({
   t3: async ({ app, browser }, use) => {
-    const { state, cleanup, trackProject } = makeState(T3_HOME);
+    const { state, cleanup, trackProject } = makeState(TREYAM_HOME);
     await use({
       ...state,
       trackProject,
       open: async (target = "/", settings) => {
         if (settings) {
           await browser.addInitScript(
-            (value) => localStorage.setItem("t3code:client-settings:v1", value),
+            (value) => localStorage.setItem("treyam:client-settings:v1", value),
             JSON.stringify(settings),
           );
         }

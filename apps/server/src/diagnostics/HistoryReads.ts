@@ -3,9 +3,9 @@ import type {
   OrchestrationV2TurnItem,
   ThreadId,
   TurnItemId,
-} from "@t3tools/contracts";
-import { makeAsyncRotatingFileSink } from "@t3tools/shared/logging";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+} from "@treyam/contracts";
+import { makeAsyncRotatingFileSink } from "@treyam/shared/logging";
+import * as NodeSqliteClient from "@treyam/shared/nodeSqliteClient";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
@@ -95,7 +95,7 @@ const batch = () => ({
 });
 
 const encode = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
-const flag = Config.String("T3CODE_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
+const flag = Config.String("TREYAM_DEBUG_HISTORY_READS").pipe(Config.withDefault(""));
 
 const make = Effect.gen(function* () {
   if ((yield* flag.parse(ConfigProvider.fromEnv())) !== "1") return null;

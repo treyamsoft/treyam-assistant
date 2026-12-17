@@ -14,14 +14,14 @@ import {
   type UsageLimitSourceId,
   isSecretReference,
   secretSettingsFields,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import * as Predicate from "effect/Predicate";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { kiroClient } from "@t3tools/provider-kiro/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
+import { acpRegistryClient } from "@treyam/provider-acp-registry/client";
+import { cursorClient } from "@treyam/provider-cursor/client";
+import { kiroClient } from "@treyam/provider-kiro/client";
+import { museClient } from "@treyam/provider-muse/client";
+import { openCodeClient } from "@treyam/provider-opencode/client";
+import { piClient } from "@treyam/provider-pi/client";
 import {
   readSecretFieldValues,
   SOURCE_CONTROL_HOST_SECRET_FIELDS,

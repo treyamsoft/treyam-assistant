@@ -1,6 +1,6 @@
 import { RegistryContext } from "@effect/atom-react";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, ThreadId } from "@t3tools/contracts";
+import type { EnvironmentThreadShell } from "@treyam/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, ThreadId } from "@treyam/contracts";
 import { Atom } from "effect/reactivity";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

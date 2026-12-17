@@ -1,7 +1,7 @@
 name: Mobile Nitro CD
 
 # On pushes to main that affect apps/mobile-nitro, uploads the Nitro UI iOS app
-# (com.t3tools.nitrotrial) to TestFlight and builds the Android release APK as a
+# (com.treyam.nitrotrial) to TestFlight and builds the Android release APK as a
 # workflow artifact. A manual dispatch builds either platform or both. A push
 # that leaves the iOS app's native inputs and JavaScript bundle as the last
 # upload had them uploads nothing.
@@ -53,7 +53,7 @@ permissions:
 jobs:
   ios-testflight:
     name: iOS TestFlight
-    if: github.repository == 'pingdotgg/t3code' && (github.event_name == 'push' || inputs.platform == 'ios' || inputs.platform == 'all')
+    if: github.repository == 'treyamsoft/treyam-assistant' && (github.event_name == 'push' || inputs.platform == 'ios' || inputs.platform == 'all')
     runs-on: macos-latest
     timeout-minutes: 60
     permissions:
@@ -107,8 +107,8 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          task-cache-read-token: ${{ secrets.T3_TASK_CACHE_READ_TOKEN }}
-          install-args: --filter=@t3tools/mobile-nitro...
+          task-cache-read-token: ${{ secrets.TREYAM_TASK_CACHE_READ_TOKEN }}
+          install-args: --filter=@treyam/mobile-nitro...
 
       - name: Cache T3Markdown vendor
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -127,7 +127,7 @@ jobs:
             nitro-swiftpm-v1-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Prepare native iOS project
-        run: vp run --filter @t3tools/mobile-nitro prepare:native
+        run: vp run --filter @treyam/mobile-nitro prepare:native
 
       # The trigger paths cover every package the app might import, so most pushes change
       # nothing it ships. The identity is the native inputs plus the release bundle; the
@@ -173,7 +173,7 @@ jobs:
       - name: Compute next TestFlight build number
         id: build_number
         env:
-          ASC_BUNDLE_ID: com.t3tools.nitrotrial
+          ASC_BUNDLE_ID: com.treyam.nitrotrial
           PBXPROJ_PATH: apps/mobile-nitro/ios/ReactNitro.xcodeproj/project.pbxproj
           BUILD_NUMBER_OVERRIDE: ${{ inputs.build_number }}
           APPLE_API_KEY_PATH: ${{ env.NITRO_ASC_KEY_PATH }}
@@ -300,7 +300,7 @@ jobs:
 
           {
             echo "### Nitro iOS TestFlight upload"
-            echo "- Bundle ID: \`com.t3tools.nitrotrial\`"
+            echo "- Bundle ID: \`com.treyam.nitrotrial\`"
             echo "- Build number: \`$NEXT_BUILD\`"
             echo "- Commit: \`$GITHUB_SHA\`"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -334,7 +334,7 @@ jobs:
 
   android-apk:
     name: Android Release APK
-    if: github.repository == 'pingdotgg/t3code' && (github.event_name == 'push' || inputs.platform == 'android' || inputs.platform == 'all')
+    if: github.repository == 'treyamsoft/treyam-assistant' && (github.event_name == 'push' || inputs.platform == 'android' || inputs.platform == 'all')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -356,7 +356,7 @@ jobs:
       - name: Build Android release APK
         uses: ./.github/actions/build-nitro-android
         with:
-          task-cache-read-token: ${{ secrets.T3_TASK_CACHE_READ_TOKEN }}
+          task-cache-read-token: ${{ secrets.TREYAM_TASK_CACHE_READ_TOKEN }}
           version-code: ${{ github.run_number }}
 
       - name: Name the APK artifact

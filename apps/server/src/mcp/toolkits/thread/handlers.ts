@@ -9,13 +9,13 @@ import {
   type RunId,
   OrchestratorMcpFailure,
   type OrchestrationV2Command,
-} from "@t3tools/contracts";
-import { INDEFINITE_SNOOZE_UNTIL } from "@t3tools/contracts/settings";
+} from "@treyam/contracts";
+import { INDEFINITE_SNOOZE_UNTIL } from "@treyam/contracts/settings";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { modelSelectionCommandType } from "@t3tools/shared/model";
-import { topOfPinnedRunOrderKey } from "@t3tools/shared/pinOrderKey";
+import { modelSelectionCommandType } from "@treyam/shared/model";
+import { topOfPinnedRunOrderKey } from "@treyam/shared/pinOrderKey";
 
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";

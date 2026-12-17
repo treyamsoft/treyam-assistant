@@ -1,8 +1,8 @@
 /// <reference lib="dom" />
-import { writeFakeCli } from "@t3tools/provider-testing/fakeCli";
+import { writeFakeCli } from "@treyam/provider-testing/fakeCli";
 import { expect } from "e2e";
 
-import { T3_HOME } from "../e2e.config.ts";
+import { TREYAM_HOME } from "../e2e.config.ts";
 import { run } from "./shell.ts";
 import { runPromise, test, WEB } from "./t3.ts";
 
@@ -11,7 +11,7 @@ test(
   WEB,
   async ({ t3, app, browser, screen }) => {
     const project = await t3.project("demo", {
-      "t3.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
+      "treyam.json": JSON.stringify({ defaultThreadEnvMode: "local" }),
     });
     const upstream = `${project}-upstream.git`;
     const git = (...args: string[]) => runPromise(run("git", args, { cwd: project }));
@@ -58,7 +58,7 @@ test(
       target_branch: "main",
     };
     writeFakeCli({
-      directory: `${T3_HOME}/bin`,
+      directory: `${TREYAM_HOME}/bin`,
       name: "glab",
       source: `
         const [command, subcommand] = process.argv.slice(2);

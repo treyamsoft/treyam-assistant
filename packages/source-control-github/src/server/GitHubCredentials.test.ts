@@ -13,10 +13,10 @@ import {
   SecretProviderId,
   SecretProviderKind,
   VcsProcessTimeoutError,
-} from "@t3tools/contracts";
-import type * as SourceControlHost from "@t3tools/source-control-core/server/SourceControlHost";
-import { applyServerSettingsPatch } from "@t3tools/shared/serverSettings";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+} from "@treyam/contracts";
+import type * as SourceControlHost from "@treyam/source-control-core/server/SourceControlHost";
+import { applyServerSettingsPatch } from "@treyam/shared/serverSettings";
+import * as TestSourceControlHost from "@treyam/source-control-testing/TestSourceControlHost";
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 
 const TOKEN_VARIABLES = [

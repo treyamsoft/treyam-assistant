@@ -3,8 +3,8 @@ import {
   type PendingUserInputDraftAnswer,
   setPendingUserInputCustomAnswer,
   togglePendingUserInputOptionSelection,
-} from "@t3tools/client-runtime/state/pending-user-input";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
+} from "@treyam/client-runtime/state/pending-user-input";
+import { runAtomCommand } from "@treyam/client-runtime/state/runtime";
 import {
   appendUnsentAnswers,
   declinePendingApprovals,
@@ -18,13 +18,13 @@ import {
   type ThreadUserInputQuestion,
   unsentCustomAnswers,
   userInputDraftKey,
-} from "@t3tools/client-runtime/state/thread-requests";
+} from "@treyam/client-runtime/state/thread-requests";
 import type {
   EnvironmentId,
   ProviderApprovalDecision,
   RuntimeRequestId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import { Atom } from "effect/reactivity";
 
 import { queueComposerDraft } from "../features/thread/Composer.tsx";

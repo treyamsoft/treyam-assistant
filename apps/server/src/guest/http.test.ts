@@ -17,9 +17,9 @@ import {
   ThreadId,
   TurnItemId,
   guestSessionCookieName,
-} from "@t3tools/contracts";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as RelayClient from "@t3tools/shared/relayClient";
+} from "@treyam/contracts";
+import type * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
+import * as RelayClient from "@treyam/shared/relayClient";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

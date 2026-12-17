@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@treyam/client-runtime/environment";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@t3tools/client-runtime/state/provider-instance-display";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
-import { resolveSubagentMetadata } from "@t3tools/client-runtime/state/subagent-display";
-import { isActiveSubagentStatus } from "@t3tools/client-runtime/state/subagentRuntime";
-import { formatSubagentEffort } from "@t3tools/client-runtime/state/thread-execution";
+} from "@treyam/client-runtime/state/provider-instance-display";
+import type { EnvironmentThreadShell } from "@treyam/client-runtime/state/shell";
+import { resolveSubagentMetadata } from "@treyam/client-runtime/state/subagent-display";
+import { isActiveSubagentStatus } from "@treyam/client-runtime/state/subagentRuntime";
+import { formatSubagentEffort } from "@treyam/client-runtime/state/thread-execution";
 import type {
   EnvironmentId,
   OrchestrationProjectShell,
@@ -17,9 +17,9 @@ import type {
   ProjectId,
   ProviderInstanceId,
   ServerConfig,
-} from "@t3tools/contracts";
-import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
-import { formatDuration, formatLiveDuration } from "@t3tools/shared/orchestrationTimingCopy";
+} from "@treyam/contracts";
+import { deriveSubagentElapsedMs } from "@treyam/shared/orchestrationTiming";
+import { formatDuration, formatLiveDuration } from "@treyam/shared/orchestrationTimingCopy";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import { type ComponentProps, useMemo } from "react";

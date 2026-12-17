@@ -37,7 +37,7 @@ concurrency:
 jobs:
   publish:
     name: Validate and publish
-    if: github.repository == 'pingdotgg/t3code'
+    if: github.repository == 'treyamsoft/treyam-assistant'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     container:

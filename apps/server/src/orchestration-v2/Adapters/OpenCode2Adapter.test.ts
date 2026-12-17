@@ -20,24 +20,24 @@ import {
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ProviderTurn,
   type ProviderReplayEntry,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import { buildRuntimeInstructions } from "@t3tools/provider-core/server/runtimeInstructions";
+} from "@treyam/contracts";
+import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@treyam/provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@treyam/provider-core/server/ProviderContinuationRequests";
+import { buildRuntimeInstructions } from "@treyam/provider-core/server/runtimeInstructions";
 import {
   OPENCODE_2_STILL_STOPPING,
   OPENCODE_PROVIDER,
   t3McpServerName,
-} from "@t3tools/provider-opencode/testing";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { makeProviderReplayGate } from "@t3tools/provider-testing/replayGate";
-import { T3_MCP_TOOL_NAMES } from "@t3tools/shared/t3McpToolPresentation";
+} from "@treyam/provider-opencode/testing";
+import * as AdapterHarness from "@treyam/provider-testing/adapterHarness";
+import { makeProviderReplayGate } from "@treyam/provider-testing/replayGate";
+import { TREYAM_MCP_TOOL_NAMES } from "@treyam/shared/t3McpToolPresentation";
 import {
   htmlRenderFromToolItem,
   sentMessageFromToolItem,
   toolOutputImages,
-} from "@t3tools/shared/toolOutput";
+} from "@treyam/shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -1780,7 +1780,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       assert.equal(ended.status, "failed");
       assert.equal(
         ended.failure?.message,
-        "OpenCode is waiting on a request T3 Code couldn't answer.",
+        "OpenCode is waiting on a request TREYAM couldn't answer.",
       );
       assert.equal(response._tag, s.outcome);
     }),
@@ -2953,7 +2953,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         const names = yield* Effect.forEach(ids, t3McpServerName);
         for (const name of names) {
           assert.match(name, /^t3-code-[0-9a-f]{16}$/);
-          for (const tool of T3_MCP_TOOL_NAMES) assert.isAtMost(`${name}_${tool}`.length, 64);
+          for (const tool of TREYAM_MCP_TOOL_NAMES) assert.isAtMost(`${name}_${tool}`.length, 64);
         }
         assert.equal(new Set(names).size, ids.length);
         assert.equal(names[0], "t3-code-63abb5df2b188bdd");

@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { scopeThreadRef } from "@treyam/client-runtime/environment";
+import { resolveProviderInstanceDisplayName } from "@treyam/client-runtime/state/provider-instance-display";
+import type { EnvironmentThreadShell } from "@treyam/client-runtime/state/shell";
 import {
   workflowMemberCachedLabel,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@t3tools/client-runtime/state/subagentRuntime";
-import type { ThreadSubagentOverviewRow } from "@t3tools/client-runtime/state/thread-subagents";
-import { ThreadId, type EnvironmentId, type OrchestrationV2Subagent } from "@t3tools/contracts";
+} from "@treyam/client-runtime/state/subagentRuntime";
+import type { ThreadSubagentOverviewRow } from "@treyam/client-runtime/state/thread-subagents";
+import { ThreadId, type EnvironmentId, type OrchestrationV2Subagent } from "@treyam/contracts";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import { useState, type ReactNode } from "react";

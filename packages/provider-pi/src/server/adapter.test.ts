@@ -18,17 +18,17 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2TurnItem,
   OrchestrationV2UserInputQuestion,
-} from "@t3tools/contracts";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import { PROMPT_SUGGESTION_INSTRUCTION } from "@t3tools/provider-core/server/promptSuggestion";
-import { handoffBudget } from "@t3tools/provider-core/server/handoffBudget";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { AgentScope } from "@t3tools/shared/AgentScope";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { compactDynamicToolOutput, toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@treyam/contracts";
+import * as McpProviderSessions from "@treyam/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
+import type * as ProviderContinuationRequests from "@treyam/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@treyam/provider-core/server/ProviderHost";
+import { PROMPT_SUGGESTION_INSTRUCTION } from "@treyam/provider-core/server/promptSuggestion";
+import { handoffBudget } from "@treyam/provider-core/server/handoffBudget";
+import * as AdapterHarness from "@treyam/provider-testing/adapterHarness";
+import { AgentScope } from "@treyam/shared/AgentScope";
+import * as HostProcess from "@treyam/shared/HostProcess";
+import { compactDynamicToolOutput, toolOutputImages } from "@treyam/shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -711,7 +711,7 @@ describe("PiAdapter", () => {
         Effect.provideService(AgentScope, {
           ...AgentScope.defaultValue(),
           wrap: ({ command, args }) =>
-            Effect.succeed({ command, args, unit: "t3code-pi-test.scope" }),
+            Effect.succeed({ command, args, unit: "treyam-pi-test.scope" }),
           stop: (unit) =>
             Effect.sync(() => void stopped.push({ unit, processReleased })).pipe(
               Effect.andThen(Deferred.succeed(scopeStopped, undefined)),
@@ -720,7 +720,7 @@ describe("PiAdapter", () => {
         }),
       );
       assert.deepStrictEqual(stopped, [
-        { unit: "t3code-pi-test.scope", processReleased: exit === "session" },
+        { unit: "treyam-pi-test.scope", processReleased: exit === "session" },
       ]);
     }).pipe(Effect.provide(layerTest)),
   );
@@ -760,10 +760,10 @@ describe("PiAdapter", () => {
       assert.notInclude(args, "--offline");
       assert.isUndefined(env.PI_OFFLINE);
       assert.deepInclude(env, {
-        T3_MCP_URL: "http://127.0.0.1:43123/mcp",
-        T3_MCP_BEARER_TOKEN: "secret-pi-token",
-        T3_PI_RUNTIME_MODE: "full-access",
-        T3CODE_THREAD_ID: THREAD_ID,
+        TREYAM_MCP_URL: "http://127.0.0.1:43123/mcp",
+        TREYAM_MCP_BEARER_TOKEN: "secret-pi-token",
+        TREYAM_PI_RUNTIME_MODE: "full-access",
+        TREYAM_THREAD_ID: THREAD_ID,
       });
     }),
   );
@@ -3259,7 +3259,7 @@ describe("PiAdapter", () => {
       assert.lengthOf(extensions, 2);
       // OpenAI keys its cache on the session id, so the copy's requests carry the live one.
       assert.equal(
-        forkFake.lastSpawn().env["T3_PI_CACHE_SESSION_ID"],
+        forkFake.lastSpawn().env["TREYAM_PI_CACHE_SESSION_ID"],
         "00000000-0000-4000-8000-000000000002",
       );
       assert.isTrue(extensions.some((arg) => arg.endsWith("suggestion-guard.ts")));

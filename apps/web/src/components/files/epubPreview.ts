@@ -1,7 +1,7 @@
 import { sha1 } from "@noble/hashes/legacy";
-import { GENERIC_MIME_TYPES } from "@t3tools/shared/image";
-import { graphemeCutIndex } from "@t3tools/shared/String";
-import { parseUrl } from "@t3tools/shared/url";
+import { GENERIC_MIME_TYPES } from "@treyam/shared/image";
+import { graphemeCutIndex } from "@treyam/shared/String";
+import { parseUrl } from "@treyam/shared/url";
 import type JSZip from "jszip";
 import { base64Bytes } from "../../lib/base64";
 import {

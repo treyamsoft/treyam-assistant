@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { subagentCardDetail } from "@t3tools/client-runtime/state/subagent-display";
-import { presentPendingBackgroundWork } from "@t3tools/client-runtime/state/thread-execution";
+import { scopeThreadRef } from "@treyam/client-runtime/environment";
+import { subagentCardDetail } from "@treyam/client-runtime/state/subagent-display";
+import { presentPendingBackgroundWork } from "@treyam/client-runtime/state/thread-execution";
 import {
   subagentThreadTarget,
   type SubagentThreadTarget,
-} from "@t3tools/client-runtime/state/thread-subagents";
-import { pullRequestAuthorPriority } from "@t3tools/client-runtime/thread-pull-requests";
-import { commandDisplayText } from "@t3tools/client-runtime/work-log/command-label";
-import type { EnvironmentId, ThreadId, ThreadPullRequestLink } from "@t3tools/contracts";
+} from "@treyam/client-runtime/state/thread-subagents";
+import { pullRequestAuthorPriority } from "@treyam/client-runtime/thread-pull-requests";
+import { commandDisplayText } from "@treyam/client-runtime/work-log/command-label";
+import type { EnvironmentId, ThreadId, ThreadPullRequestLink } from "@treyam/contracts";
 import {
   isPullRequestWatchTask,
   pullRequestWatchTaskId,
-} from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
+} from "@treyam/shared/orchestrationV2PendingBackgroundWork";
 import * as Haptics from "expo-haptics";
 import { T, Var, useGT, useMessages, plural, part } from "gt-react-native";
 import { useState, type ReactNode } from "react";

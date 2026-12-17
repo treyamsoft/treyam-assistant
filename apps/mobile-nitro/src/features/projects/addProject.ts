@@ -1,20 +1,20 @@
-import { connectionStatusText } from "@t3tools/client-runtime/connection";
-import { errorDisplayMessage } from "@t3tools/client-runtime/errors";
+import { connectionStatusText } from "@treyam/client-runtime/connection";
+import { errorDisplayMessage } from "@treyam/client-runtime/errors";
 import {
   canCreateProjectInEnvironment,
   findExistingAddProject,
   type OfferedSourceControlProviders,
-} from "@t3tools/client-runtime/operations/projects";
-import { appSignInTargetForRemote } from "@t3tools/client-runtime/source-control-clients";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { orderPinnedEnvironmentsFirst } from "@t3tools/client-runtime/state/presentation";
+} from "@treyam/client-runtime/operations/projects";
+import { appSignInTargetForRemote } from "@treyam/client-runtime/source-control-clients";
+import { sourceControlClients } from "@treyam/client-runtime/source-control-clients";
+import { orderPinnedEnvironmentsFirst } from "@treyam/client-runtime/state/presentation";
 import {
   type AtomCommandResult,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import type { EnvironmentId, ProjectId } from "@t3tools/contracts";
+} from "@treyam/client-runtime/state/runtime";
+import type { EnvironmentConnectionPhase } from "@treyam/client-runtime/connection";
+import type { EnvironmentId, ProjectId } from "@treyam/contracts";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import type { StackNavigationProp } from "nitro-ui-navigation";

@@ -7,7 +7,7 @@ import {
   ProjectId,
   type ServerConfig,
   type ServerSettings,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 
 import {
   clampAutoSettleDays,

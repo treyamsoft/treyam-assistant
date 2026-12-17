@@ -1,9 +1,9 @@
-import type { SourceControlProviderKind } from "@t3tools/contracts";
+import type { SourceControlProviderKind } from "@treyam/contracts";
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,
-} from "@t3tools/source-control-core/server/driver";
-import * as SourceControlRateLimit from "@t3tools/source-control-core/server/SourceControlRateLimit";
+} from "@treyam/source-control-core/server/driver";
+import * as SourceControlRateLimit from "@treyam/source-control-core/server/SourceControlRateLimit";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -28,7 +28,7 @@ export class SourceControlDrivers extends Context.Service<
     /** The instances built so far, in `kinds` order. */
     readonly loaded: () => ReadonlyArray<SourceControlDriverInstance>;
   }
->()("t3/sourceControl/builtInDrivers/SourceControlDrivers") {}
+>()("treyam/sourceControl/builtInDrivers/SourceControlDrivers") {}
 
 /** @public */
 export function fromInstances(
@@ -46,14 +46,14 @@ type DriverImport = () => Promise<{ readonly driver: Pick<SourceControlDriver, "
 
 // Each driver is a large module graph, and most servers only ever talk to one host.
 const DRIVERS: Readonly<Record<string, DriverImport>> = {
-  github: () => import("@t3tools/source-control-github/server/driver"),
-  "cursor-origin": () => import("@t3tools/source-control-cursor-origin/server/driver"),
-  gitlab: () => import("@t3tools/source-control-gitlab/server/driver"),
-  gitcafe: () => import("@t3tools/source-control-gitcafe/server/driver"),
-  "tanstack-source": () => import("@t3tools/source-control-tanstack-source/server/driver"),
-  forgejo: () => import("@t3tools/source-control-forgejo/server/driver"),
-  bitbucket: () => import("@t3tools/source-control-bitbucket/server/driver"),
-  "azure-devops": () => import("@t3tools/source-control-azure-devops/server/driver"),
+  github: () => import("@treyam/source-control-github/server/driver"),
+  "cursor-origin": () => import("@treyam/source-control-cursor-origin/server/driver"),
+  gitlab: () => import("@treyam/source-control-gitlab/server/driver"),
+  gitcafe: () => import("@treyam/source-control-gitcafe/server/driver"),
+  "tanstack-source": () => import("@treyam/source-control-tanstack-source/server/driver"),
+  forgejo: () => import("@treyam/source-control-forgejo/server/driver"),
+  bitbucket: () => import("@treyam/source-control-bitbucket/server/driver"),
+  "azure-devops": () => import("@treyam/source-control-azure-devops/server/driver"),
 };
 
 /** @public */

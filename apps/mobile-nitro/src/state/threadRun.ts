@@ -3,18 +3,18 @@ import {
   makeQueuedRunEditStore,
   makeQueuedRunsAtom,
   resolveQueuedEditExit,
-} from "@t3tools/client-runtime/queued-run-edit";
-import { resumeThread } from "@t3tools/client-runtime/state/resume-thread";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { threadRuntimeIsActive } from "@t3tools/client-runtime/state/shell";
+} from "@treyam/client-runtime/queued-run-edit";
+import { resumeThread } from "@treyam/client-runtime/state/resume-thread";
+import { runAtomCommand } from "@treyam/client-runtime/state/runtime";
+import { threadRuntimeIsActive } from "@treyam/client-runtime/state/shell";
 import {
   canResumeThread,
   deriveResumableRunId,
   deriveThreadRuntime,
   deriveThreadStructureRuntime,
   threadRuntimeHasInterruptibleRun,
-} from "@t3tools/client-runtime/state/thread-execution";
-import { runStopRequested } from "@t3tools/client-runtime/state/thread-workflows";
+} from "@treyam/client-runtime/state/thread-execution";
+import { runStopRequested } from "@treyam/client-runtime/state/thread-workflows";
 import {
   type ChatAttachment,
   type ComposerContextRecord,
@@ -25,12 +25,12 @@ import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type RunId,
   type ThreadId,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import {
   replaceComposerContextReferences,
   restoreAttachmentOnlyBootstrapPrompt,
-} from "@t3tools/shared/composerContextReferences";
-import { trimMessageText } from "@t3tools/shared/model";
+} from "@treyam/shared/composerContextReferences";
+import { trimMessageText } from "@treyam/shared/model";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 

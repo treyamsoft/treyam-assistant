@@ -1,5 +1,5 @@
-import { formatDiffCount } from "@t3tools/client-runtime/diff-count";
-import type { EnvironmentId, PullRequestRef } from "@t3tools/contracts";
+import { formatDiffCount } from "@treyam/client-runtime/diff-count";
+import type { EnvironmentId, PullRequestRef } from "@treyam/contracts";
 import { T } from "gt-react";
 import { useState } from "react";
 

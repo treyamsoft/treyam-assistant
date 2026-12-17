@@ -4,9 +4,9 @@ import type {
   PullRequestRef,
   RepositoryIdentity,
   SourceControlProviderKind,
-} from "@t3tools/contracts";
-import { canonicalRepositoryPath } from "@t3tools/shared/git";
-import type { ChangeRequestLink } from "@t3tools/source-control-core/shared/definition";
+} from "@treyam/contracts";
+import { canonicalRepositoryPath } from "@treyam/shared/git";
+import type { ChangeRequestLink } from "@treyam/source-control-core/shared/definition";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 

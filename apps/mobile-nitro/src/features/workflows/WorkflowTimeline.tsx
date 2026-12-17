@@ -10,9 +10,9 @@ import {
   type WorkflowBeat,
   type WorkflowFeedRow,
   type WorkflowRunNode,
-} from "@t3tools/client-runtime/workflows";
-import type { WorkflowQuestion } from "@t3tools/contracts";
-import { themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
+} from "@treyam/client-runtime/workflows";
+import type { WorkflowQuestion } from "@treyam/contracts";
+import { themeColorWithAlpha } from "@treyam/shared/mobileTheme";
 import { msg, plural, part } from "gt-i18n";
 import type { ReactNode } from "react";
 import { Text, View } from "nitro-ui-renderer";

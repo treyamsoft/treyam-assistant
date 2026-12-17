@@ -4,8 +4,8 @@ import {
   isSharedAddressSpaceHost,
   isTailnetHost,
   normalizeHostname,
-} from "@t3tools/shared/hostClassification";
-import type { DesktopSshEnvironmentTarget } from "@t3tools/contracts";
+} from "@treyam/shared/hostClassification";
+import type { DesktopSshEnvironmentTarget } from "@treyam/contracts";
 import * as Option from "effect/Option";
 
 import {
@@ -250,13 +250,13 @@ function routeAddressKey(route: ConnectionRoute): string | null {
   }
 }
 
-const T3_CONNECT_NAME = "T3 Connect";
+const TREYAM_CONNECT_NAME = "TREYAM Connect";
 
 /** @public */
 export function connectionRouteLabelText(route: ConnectionRoute, resolve: M = mSource): string {
   switch (connectionRouteKind(route)) {
     case "relay":
-      return T3_CONNECT_NAME;
+      return TREYAM_CONNECT_NAME;
     case "loopback":
       return resolve(msg("This device"));
     case "lan":
@@ -511,7 +511,7 @@ export function isRelayLearnedRoute(route: ConnectionRoute): boolean {
   );
 }
 
-/** A route that signs in through T3 Connect, so a code minted over it belongs to that account. */
+/** A route that signs in through TREYAM Connect, so a code minted over it belongs to that account. */
 export function signsInThroughConnect(route: ConnectionRoute | undefined): boolean {
   return (
     route !== undefined &&
@@ -525,7 +525,7 @@ export function isPairedOverConnect(route: ConnectionRoute): boolean {
 }
 
 /**
- * What a T3 Connect sign-out leaves: no Connect route, nothing learned through it, and no
+ * What a TREYAM Connect sign-out leaves: no Connect route, nothing learned through it, and no
  * address paired with a code minted over it, so the next account inherits none of them.
  */
 export function routesAfterSignOut(
@@ -541,7 +541,7 @@ export function routesAfterSignOut(
 
 /**
  * A learned route borrows the credential of the route it was learned over, so
- * it cannot outlive that route: removing T3 Connect also removes routes learned
+ * it cannot outlive that route: removing TREYAM Connect also removes routes learned
  * through it, and removing a paired address removes routes that borrow its
  * token.
  */
@@ -591,7 +591,7 @@ export function pendingRouteOrder(
   return pending.some((id, index) => id !== savedIds[index]) ? pending : null;
 }
 
-/** Whether a T3 Connect sign-out removes the whole environment. */
+/** Whether a TREYAM Connect sign-out removes the whole environment. */
 export function removedWithRelay(entry: ConnectionCatalogEntry): boolean {
   return routesAfterSignOut(connectionRoutes(entry)).length === 0;
 }

@@ -5,12 +5,12 @@ import {
   ProviderInstanceId,
   ThreadId,
   type OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as TextGenerationOperations from "@t3tools/provider-core/server/textGenerationOperations";
-import * as SecretResolver from "@t3tools/secret-provider-core/server/SecretResolver";
-import * as TestSourceControlHost from "@t3tools/source-control-testing/TestSourceControlHost";
+} from "@treyam/contracts";
+import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
+import * as TextGenerationOperations from "@treyam/provider-core/server/textGenerationOperations";
+import * as SecretResolver from "@treyam/secret-provider-core/server/SecretResolver";
+import * as TestSourceControlHost from "@treyam/source-control-testing/TestSourceControlHost";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -9,7 +9,7 @@ and every decrypt is logged in CloudTrail. Values that aren't secrets stay reada
 
 `T3StateKey` provisions:
 
-- the KMS key (`alias/t3code-alchemy-state`, yearly rotation, `RemovalPolicy.protect()`),
+- the KMS key (`alias/treyam-alchemy-state`, yearly rotation, `RemovalPolicy.protect()`),
 - the GitHub Actions OIDC provider (adopted if the account already has one),
 - one IAM role per GitHub environment that deploys relay stages. Each role may only open its own
   stages: `production` → `prod`, `relay-staging` → `staging`, `relay-preview` and

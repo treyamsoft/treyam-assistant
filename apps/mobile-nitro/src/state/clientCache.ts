@@ -1,6 +1,6 @@
-import { Persistence } from "@t3tools/client-runtime/platform";
-import { createRuntimeCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { Persistence } from "@treyam/client-runtime/platform";
+import { createRuntimeCommand } from "@treyam/client-runtime/state/runtime";
+import type { EnvironmentId } from "@treyam/contracts";
 import * as Effect from "effect/Effect";
 
 import { connectionAtomRuntime } from "../connection/runtime.ts";

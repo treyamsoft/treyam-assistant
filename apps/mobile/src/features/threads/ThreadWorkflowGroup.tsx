@@ -1,15 +1,15 @@
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { resolveProviderInstanceDisplayName } from "@t3tools/client-runtime/state/provider-instance-display";
+import { scopeThreadRef } from "@treyam/client-runtime/environment";
+import { resolveProviderInstanceDisplayName } from "@treyam/client-runtime/state/provider-instance-display";
 import {
   isActiveSubagentStatus,
   workflowMemberCachedLabel,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@t3tools/client-runtime/state/subagentRuntime";
-import type { ThreadSubagentOverviewRow } from "@t3tools/client-runtime/state/thread-subagents";
-import { ThreadId, type EnvironmentId, type OrchestrationV2Subagent } from "@t3tools/contracts";
-import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
-import { formatDuration, formatLiveDuration } from "@t3tools/shared/orchestrationTimingCopy";
+} from "@treyam/client-runtime/state/subagentRuntime";
+import type { ThreadSubagentOverviewRow } from "@treyam/client-runtime/state/thread-subagents";
+import { ThreadId, type EnvironmentId, type OrchestrationV2Subagent } from "@treyam/contracts";
+import { deriveSubagentElapsedMs } from "@treyam/shared/orchestrationTiming";
+import { formatDuration, formatLiveDuration } from "@treyam/shared/orchestrationTimingCopy";
 import { T, useGT, useMessages, select } from "gt-react-native";
 import { useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";

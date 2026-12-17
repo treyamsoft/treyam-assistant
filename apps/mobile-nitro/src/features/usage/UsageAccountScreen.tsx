@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { providerClients } from "@t3tools/client-runtime/provider-clients";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { resetCreditFailureText } from "@t3tools/client-runtime/state/usage";
+import { providerClients } from "@treyam/client-runtime/provider-clients";
+import { runAtomCommand } from "@treyam/client-runtime/state/runtime";
+import { resetCreditFailureText } from "@treyam/client-runtime/state/usage";
 import {
   AuthProvidersManageScope,
   EnvironmentId,
   type ProviderConsumeResetCreditInput,
   type ProviderConsumeResetCreditOutcome,
   type ServerProviderResetCredits,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import {
   collectLimitAccounts,
   collectLimitPools,
@@ -16,8 +16,8 @@ import {
   remainingPercent,
   usageLimitDisplayPercent,
   type ResetCreditChoice,
-} from "@t3tools/shared/usageLimits";
-import { resetCreditChoices } from "@t3tools/shared/usageLimitsCopy";
+} from "@treyam/shared/usageLimits";
+import { resetCreditChoices } from "@treyam/shared/usageLimitsCopy";
 import { msg } from "gt-i18n";
 import { type ReactNode, useState } from "react";
 import { useRoute } from "nitro-ui-navigation";

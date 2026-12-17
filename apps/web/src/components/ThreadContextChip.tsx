@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import { selectProjectGroupingSettings } from "@t3tools/client-runtime/state/project-grouping";
-import { scopeProjectRef } from "@t3tools/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
-import type { ThreadContextRecord, ProjectId } from "@t3tools/contracts";
+import { selectProjectGroupingSettings } from "@treyam/client-runtime/state/project-grouping";
+import { scopeProjectRef } from "@treyam/client-runtime/environment";
+import type { EnvironmentThreadShell } from "@treyam/client-runtime/state/models";
+import type { ThreadContextRecord, ProjectId } from "@treyam/contracts";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { MessagesSquareIcon } from "lucide-react";
 import { useGT } from "gt-react";

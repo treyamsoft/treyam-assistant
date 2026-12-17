@@ -74,15 +74,15 @@ import {
   resolveProjectProviderInstanceEnabled,
   liveQuestionRequestIds,
   SECRET_REQUEST_UNSAVED_NOTE,
-} from "@t3tools/contracts";
-import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@t3tools/shared/model";
-import { backgroundWorkHoldsCompletion } from "@t3tools/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@t3tools/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
-import { resolveModelFavoriteSlug } from "@t3tools/shared/serverSettings";
-import { formatThreadLink } from "@t3tools/shared/threadLinks";
-import { threadPullRequestUpdatedAtMs } from "@t3tools/shared/threadPullRequests";
-import { fileChangeOperation } from "@t3tools/shared/toolActivity";
+} from "@treyam/contracts";
+import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@treyam/shared/model";
+import { backgroundWorkHoldsCompletion } from "@treyam/shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@treyam/shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@treyam/shared/projectSettings";
+import { resolveModelFavoriteSlug } from "@treyam/shared/serverSettings";
+import { formatThreadLink } from "@treyam/shared/threadLinks";
+import { threadPullRequestUpdatedAtMs } from "@treyam/shared/threadPullRequests";
+import { fileChangeOperation } from "@treyam/shared/toolActivity";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
@@ -108,7 +108,7 @@ import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
   monitorUpdateRunIds,
-} from "@t3tools/provider-core/server/subagentProjection";
+} from "@treyam/provider-core/server/subagentProjection";
 import {
   DispatchModeLimit,
   type DispatchModeRefusal,
@@ -284,7 +284,7 @@ export interface OrchestratorMcpServiceShape {
 export class OrchestratorMcpService extends Context.Service<
   OrchestratorMcpService,
   OrchestratorMcpServiceShape
->()("t3/mcp/OrchestratorMcpService") {}
+>()("treyam/mcp/OrchestratorMcpService") {}
 
 export const isThreadManagementError = Schema.is(ThreadManagementService.ThreadManagementError);
 

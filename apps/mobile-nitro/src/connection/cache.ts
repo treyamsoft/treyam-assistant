@@ -7,11 +7,11 @@ import {
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
   yieldToHostTimer,
-} from "@t3tools/client-runtime/platform";
-import { EnvironmentQueryStore } from "@t3tools/client-runtime/state/query-persistence";
-import { decodeStoredShellSnapshot } from "@t3tools/client-runtime/state/shell";
-import { EnvironmentId, ServerConfig, ServerProviders } from "@t3tools/contracts";
-import { ServerSettingsFullWire } from "@t3tools/contracts/settings";
+} from "@treyam/client-runtime/platform";
+import { EnvironmentQueryStore } from "@treyam/client-runtime/state/query-persistence";
+import { decodeStoredShellSnapshot } from "@treyam/client-runtime/state/shell";
+import { EnvironmentId, ServerConfig, ServerProviders } from "@treyam/contracts";
+import { ServerSettingsFullWire } from "@treyam/contracts/settings";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

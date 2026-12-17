@@ -1,15 +1,15 @@
-set(T3_REPO_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../../../..")
-set(T3_GHOSTTY_JNILIBS "${T3_REPO_ROOT}/apps/mobile/modules/t3-terminal/android/src/main/jniLibs")
+set(TREYAM_REPO_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../../../..")
+set(TREYAM_GHOSTTY_JNILIBS "${TREYAM_REPO_ROOT}/apps/mobile/modules/t3-terminal/android/src/main/jniLibs")
 
 add_library(t3-ghostty-vt SHARED IMPORTED)
 set_target_properties(
   t3-ghostty-vt
-  PROPERTIES IMPORTED_LOCATION "${T3_GHOSTTY_JNILIBS}/${ANDROID_ABI}/libghostty-vt.so"
+  PROPERTIES IMPORTED_LOCATION "${TREYAM_GHOSTTY_JNILIBS}/${ANDROID_ABI}/libghostty-vt.so"
 )
 
 target_include_directories(
   T3Terminal
-  PRIVATE "${T3_REPO_ROOT}/native/libghostty-vt/include"
+  PRIVATE "${TREYAM_REPO_ROOT}/native/libghostty-vt/include"
 )
 
 target_link_libraries(T3Terminal t3-ghostty-vt log)
@@ -22,6 +22,6 @@ target_sources(
 )
 target_include_directories(
   NitroUIRuntime
-  PRIVATE "${T3_REPO_ROOT}/native/libghostty-vt/include"
+  PRIVATE "${TREYAM_REPO_ROOT}/native/libghostty-vt/include"
 )
 target_link_libraries(NitroUIRuntime PRIVATE t3-ghostty-vt log)

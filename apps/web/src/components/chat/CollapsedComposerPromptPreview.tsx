@@ -1,10 +1,10 @@
-import { isProviderSkillUserInvocable } from "@t3tools/client-runtime/providerSkills";
-import type { ServerProviderSkill } from "@t3tools/contracts";
-import { assistantCitationLabel } from "@t3tools/shared/assistantCitations";
-import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
-import { voiceMessageDuration } from "@t3tools/shared/speech";
+import { isProviderSkillUserInvocable } from "@treyam/client-runtime/providerSkills";
+import type { ServerProviderSkill } from "@treyam/contracts";
+import { assistantCitationLabel } from "@treyam/shared/assistantCitations";
+import { formatProviderSkillDisplayName } from "@treyam/shared/inlineSkills";
+import { voiceMessageDuration } from "@treyam/shared/speech";
 import { msg, useMessages } from "gt-react";
-import { fileDisplayName } from "@t3tools/shared/path";
+import { fileDisplayName } from "@treyam/shared/path";
 import {
   CircleDashedIcon,
   ImageIcon,

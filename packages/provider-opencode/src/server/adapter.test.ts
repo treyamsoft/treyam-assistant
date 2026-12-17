@@ -18,18 +18,18 @@ import {
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ProviderTurn,
   type ProviderOptionSelection,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
+} from "@treyam/contracts";
+import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@treyam/provider-core/server/McpProviderSessions";
 import {
   EMPTY_MCP_PROVIDER_SESSION_TOOLS,
   type McpProviderSessionTools,
-} from "@t3tools/provider-core/server/mcpSession";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
-import * as AdapterHarness from "@t3tools/provider-testing/adapterHarness";
-import { toolOutputImages } from "@t3tools/shared/toolOutput";
+} from "@treyam/provider-core/server/mcpSession";
+import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@treyam/provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@treyam/provider-core/server/ProviderHost";
+import * as AdapterHarness from "@treyam/provider-testing/adapterHarness";
+import { toolOutputImages } from "@treyam/shared/toolOutput";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

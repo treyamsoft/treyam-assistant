@@ -1,4 +1,4 @@
-/* oxlint-disable t3code/no-global-process-runtime -- This bootstrap runs before dependencies are installed. */
+/* oxlint-disable treyam/no-global-process-runtime -- This bootstrap runs before dependencies are installed. */
 // oxlint-disable effecttsgo/global-date, effecttsgo/global-fetch -- bootstrap has no Effect dependencies.
 // oxlint-disable effecttsgo/node-builtin-import -- standalone collector installed outside the checkout.
 import * as NodeCrypto from "node:crypto";
@@ -153,13 +153,13 @@ export function observeSummaries(
   const cache = env.VITE_CACHE_PATH || NodePath.join(root, "node_modules/.vite/task-cache");
   const queue = NodePath.join(home, ".cache/t3-task-cache/telemetry");
   let host =
-    env.T3_TASK_CACHE_HOST ||
+    env.TREYAM_TASK_CACHE_HOST ||
     (env.GITHUB_ACTIONS === "true"
       ? `${env.RUNNER_ENVIRONMENT || "github"}/${env.RUNNER_OS || NodeOS.platform()}/${env.RUNNER_ARCH || NodeOS.arch()}`
       : NodeOS.hostname());
   try {
     host =
-      env.T3_TASK_CACHE_HOST ||
+      env.TREYAM_TASK_CACHE_HOST ||
       NodeFS.readFileSync(NodePath.join(home, ".agents/MACHINE"), "utf8").trim() ||
       host;
   } catch {

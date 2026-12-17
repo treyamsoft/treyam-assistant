@@ -1,4 +1,4 @@
-import { EnvironmentId, type ProjectReadFileResult } from "@t3tools/contracts";
+import { EnvironmentId, type ProjectReadFileResult } from "@treyam/contracts";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
@@ -29,7 +29,7 @@ import { peekT3ProjectFile, readT3ProjectFile } from "./t3ProjectFileDefaults";
 const environmentId = EnvironmentId.make("environment-1");
 
 function t3Json(contents: string): ProjectReadFileResult {
-  return { relativePath: "t3.json", contents, byteLength: contents.length, truncated: false };
+  return { relativePath: "treyam.json", contents, byteLength: contents.length, truncated: false };
 }
 
 describe("peekT3ProjectFile", () => {

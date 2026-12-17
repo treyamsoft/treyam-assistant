@@ -10,11 +10,11 @@ if (file("google-services.json").exists()) {
 }
 
 android {
-  namespace = "com.t3tools.nitrotrial"
+  namespace = "com.treyam.nitrotrial"
   compileSdk = 36
   ndkVersion = "29.0.14206865"
   defaultConfig {
-    applicationId = "com.t3tools.nitrotrial"
+    applicationId = "com.treyam.nitrotrial"
     minSdk = 26
     targetSdk = 36
     versionCode = providers.gradleProperty("nitroVersionCode").orNull?.toInt() ?: 1

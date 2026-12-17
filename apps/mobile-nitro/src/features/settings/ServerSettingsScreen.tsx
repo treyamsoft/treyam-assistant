@@ -1,11 +1,11 @@
 import {
-  T3_TOOLS_TITLE,
+  TREYAM_TOOLS_TITLE,
   alwaysAllowedCount,
   projectToolApprovals,
   revokeToolApprovalWrites,
   supportsSharedSettingsSync,
-} from "@t3tools/client-runtime/state/shared-settings";
-import { runAtomCommand, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+} from "@treyam/client-runtime/state/shared-settings";
+import { runAtomCommand, squashAtomCommandFailure } from "@treyam/client-runtime/state/runtime";
 import {
   AuthSettingsWriteScope,
   codexMcpToolApprovalKey,
@@ -22,7 +22,7 @@ import {
   type ServerSettingsPatch,
   type ThreadEnvMode,
   type WorktreeSubmodules,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import { msg, part, plural, type Msg } from "gt-i18n";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useNavigation, useRoute } from "nitro-ui-navigation";
@@ -95,7 +95,7 @@ const WORKSPACE_CHOICES: ReadonlyArray<Choice<ThreadEnvMode | null>> = [
   {
     value: null,
     title: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or the current checkout."),
+    description: msg("Use the repository's treyam.json, or the current checkout."),
   },
   {
     value: "local",
@@ -149,7 +149,7 @@ const SUBMODULE_CHOICES: ReadonlyArray<Choice<WorktreeSubmodules | null>> = [
   {
     value: null,
     title: msg({ context: "use the inherited value" })`Inherit`,
-    description: msg("Use the repository's t3.json, or initialize recursively."),
+    description: msg("Use the repository's treyam.json, or initialize recursively."),
   },
   {
     value: "recursive",
@@ -815,7 +815,7 @@ export function ServerSettingsScreen() {
           <GroupedSection>
             <GroupedRow
               icon="wrench.and.screwdriver"
-              title={m(T3_TOOLS_TITLE)}
+              title={m(TREYAM_TOOLS_TITLE)}
               detail={m(alwaysAllowedCount(rememberedApprovals.length))}
               accessory={
                 <Icon

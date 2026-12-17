@@ -1,6 +1,6 @@
-import { EnvironmentId, type ServerConfig } from "@t3tools/contracts";
-import { clampFileAttachmentUploadBytes } from "@t3tools/client-runtime/state/attachments";
-import type { AttachmentUploadStatus } from "@t3tools/client-runtime/state/attachment-uploads";
+import { EnvironmentId, type ServerConfig } from "@treyam/contracts";
+import { clampFileAttachmentUploadBytes } from "@treyam/client-runtime/state/attachments";
+import type { AttachmentUploadStatus } from "@treyam/client-runtime/state/attachment-uploads";
 import { mSource, msg } from "gt-react-native";
 import type { MessageResolver } from "../i18n/messages";
 

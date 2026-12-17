@@ -8,19 +8,19 @@ import {
   type OrchestrationV2ThreadShell,
   type ScopedProjectRef,
   type ScopedThreadRef,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import type {
   EnvironmentThreadStructure,
   ThreadStructure,
-} from "@t3tools/client-runtime/state/models";
+} from "@treyam/client-runtime/state/models";
 import {
   presentThreadShell,
   type EnvironmentThreadShell,
-} from "@t3tools/client-runtime/state/shell";
+} from "@treyam/client-runtime/state/shell";
 import {
   deriveLatestThreadRun,
   deriveThreadStructureRuntime,
-} from "@t3tools/client-runtime/state/thread-execution";
+} from "@treyam/client-runtime/state/thread-execution";
 import { Atom } from "effect/reactivity";
 
 import { scopedThreadKey } from "../lib/scopedEntities";

@@ -4,17 +4,17 @@ import {
   pullRequestAgentThread,
   pullRequestComposerContext,
   type PullRequestAgentTask,
-} from "@t3tools/client-runtime/pull-request-agent-tasks";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { visibleLinkedThreads } from "@t3tools/client-runtime/state/threads";
-import { threadPullRequestLinkMode } from "@t3tools/client-runtime/thread-pull-request-compatibility";
-import { normalizeThreadPullRequestKey } from "@t3tools/client-runtime/thread-pull-requests";
+} from "@treyam/client-runtime/pull-request-agent-tasks";
+import { sourceControlClients } from "@treyam/client-runtime/source-control-clients";
+import { visibleLinkedThreads } from "@treyam/client-runtime/state/threads";
+import { threadPullRequestLinkMode } from "@treyam/client-runtime/thread-pull-request-compatibility";
+import { normalizeThreadPullRequestKey } from "@treyam/client-runtime/thread-pull-requests";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   type PullRequestDetail,
   type PullRequestLinkedThreadsResult,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, select } from "gt-i18n";
 import { type StackNavigationProp, useNavigation } from "nitro-ui-navigation";

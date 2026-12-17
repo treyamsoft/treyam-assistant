@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@t3tools/contracts";
+import type { PreviewViewportSetting } from "@treyam/contracts";
 
 export async function commitViewportAndAspectRatio(
   setting: PreviewViewportSetting,

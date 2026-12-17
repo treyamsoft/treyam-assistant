@@ -1,4 +1,4 @@
-import { translatableMessage } from "@t3tools/client-runtime/errors";
+import { translatableMessage } from "@treyam/client-runtime/errors";
 import { msg } from "gt-react-native";
 
 import {
@@ -8,7 +8,7 @@ import {
   type EnvironmentId,
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   type VoiceTranscriptionDestination,
-} from "@t3tools/contracts";
+} from "@treyam/contracts";
 import {
   getEnvironmentSpeechModels,
   getCloudSpeechKeys,
@@ -19,10 +19,10 @@ import {
   prewarmEnvironmentSpeech,
   transcribeEnvironmentPcm,
   VoiceTranscriptionError,
-} from "@t3tools/client-runtime/voice-input";
+} from "@treyam/client-runtime/voice-input";
 import { FetchHttpClient, type HttpClient } from "effect/http";
-import type { PreparedConnection } from "@t3tools/client-runtime/connection";
-import { effectiveSpeechLanguage } from "@t3tools/shared/speech";
+import type { PreparedConnection } from "@treyam/client-runtime/connection";
+import { effectiveSpeechLanguage } from "@treyam/shared/speech";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { Atom, AsyncResult, AtomRegistry } from "effect/reactivity";
@@ -98,7 +98,7 @@ export function decodeRecording(uri: string) {
   if (!native?.decodeRecording)
     throw new VoiceTranscriptionError({
       code: "unavailable",
-      ...translatableMessage(msg("Update T3 Code to transcribe on an environment.")),
+      ...translatableMessage(msg("Update TREYAM to transcribe on an environment.")),
     });
   return native.decodeRecording(uri);
 }
