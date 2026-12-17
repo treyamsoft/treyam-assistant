@@ -59,6 +59,10 @@ TREYAM Connect), and optionally `TREYAM_HUB_CLERK_AUDIENCE`, `TREYAM_HUB_HOST` (
 `127.0.0.1`) and `TREYAM_HUB_PORT` (default `8790`). An account is created the first time its Clerk
 user signs in.
 
+On the machine to pair, `treyam hub pair <code> --url <hub>` sends the code with the public half of
+the Node's existing environment key; `treyam hub status` and `treyam hub forget` show and drop the
+pairing.
+
 ## Security rules
 
 - Nodes dial out to the Hub; the Hub never needs inbound access to a user's machine.

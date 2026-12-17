@@ -22,6 +22,7 @@ import type { mcpCommand } from "./cli/connect.ts";
 import type { doctorCommand } from "./cli/doctor.ts";
 import type { environmentCommand } from "./cli/environment.ts";
 import type { feedbackCommand } from "./cli/feedback.ts";
+import type { hubCommand } from "./cli/hub.ts";
 import type { installCommand } from "./cli/install.ts";
 import type { pairCommand } from "./cli/pair.ts";
 import type { policyCommand } from "./cli/policy.ts";
@@ -125,6 +126,7 @@ type LoadedCliSubcommand =
   | typeof projectCommand
   | typeof threadCommand
   | typeof feedbackCommand
+  | typeof hubCommand
   | typeof workflowCommand
   | typeof upCommand
   | typeof statusCommand
@@ -291,6 +293,11 @@ function makeSubcommandEntries(
       name: "__service-preflight",
       unlisted: true,
       load: () => import("./cli/servicePreflight.ts").then((m) => m.servicePreflightCommand),
+    },
+    {
+      name: "hub",
+      description: "Pair this machine with a TREYAM Hub account.",
+      load: () => import("./cli/hub.ts").then((m) => m.hubCommand),
     },
     {
       name: "theme",
