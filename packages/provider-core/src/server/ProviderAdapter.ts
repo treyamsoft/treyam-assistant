@@ -77,6 +77,8 @@ export const ProviderAdapterRuntimePolicy = Schema.Struct({
   workspace: Schema.optional(ProviderAdapterRuntimeWorkspace),
   /** The user's instructions for every thread in the project. */
   projectInstructions: Schema.optional(Schema.String),
+  /** The thread is its project's chat, whose agent coordinates the project's other threads. */
+  projectChat: Schema.optional(Schema.Boolean),
 });
 export type ProviderAdapterRuntimePolicy = typeof ProviderAdapterRuntimePolicy.Type;
 

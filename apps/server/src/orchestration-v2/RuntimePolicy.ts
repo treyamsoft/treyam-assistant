@@ -16,6 +16,7 @@ import * as Schema from "effect/Schema";
 
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
+import { PROJECT_CHAT_TAG } from "@treyam/contracts";
 import { resolveProjectSettings } from "@treyam/shared/projectSettings";
 import * as ServerSettings from "../serverSettings.ts";
 import * as WorkspaceFolders from "../workspace/WorkspaceFolders.ts";
@@ -194,6 +195,7 @@ export const layerFromProjectStore: Layer.Layer<
           cwd,
           ...(maxRuntimeMode === undefined ? {} : { maxRuntimeMode }),
           ...(projectInstructions === "" ? {} : { projectInstructions }),
+          ...(input.thread.tags?.includes(PROJECT_CHAT_TAG) === true ? { projectChat: true } : {}),
         };
         if (input.includeWorkspace === false)
           return ProviderAdapter.ProviderAdapterRuntimePolicy.make(policy);

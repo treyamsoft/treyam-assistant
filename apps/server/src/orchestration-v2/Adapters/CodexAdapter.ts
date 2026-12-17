@@ -206,6 +206,7 @@ import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
 import {
   buildProjectInstructions,
   buildWorkspaceInstructions,
+  PROJECT_CHAT_INSTRUCTIONS,
 } from "@treyam/provider-core/server/runtimeInstructions";
 
 import {
@@ -1032,7 +1033,12 @@ export const buildCodexTurnStartParams = Effect.fn("CodexAdapter.buildCodexTurnS
         : undefined;
     // Its own entry, so the folder list reaches the model without TREYAM's MCP tools too.
     const workspaceInstructions = buildWorkspaceInstructions(input.runtimePolicy);
-    const projectInstructions = buildProjectInstructions(input.runtimePolicy);
+    const projectInstructions = [
+      buildProjectInstructions(input.runtimePolicy),
+      input.runtimePolicy.projectChat === true ? PROJECT_CHAT_INSTRUCTIONS : "",
+    ]
+      .filter((part) => part !== "")
+      .join("\n\n");
     const workspaceContext =
       workspaceInstructions === "" && projectInstructions === ""
         ? undefined
