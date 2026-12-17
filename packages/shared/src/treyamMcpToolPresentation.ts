@@ -57,6 +57,8 @@ export type TreyamMcpToolSummaryAction =
   | "environment-update"
   | "memory-read"
   | "memory-write"
+  | "library-read"
+  | "library-write"
   | "theme-read"
   | "theme-set"
   | "widget-set"
@@ -479,6 +481,21 @@ const TREYAM_MCP_TOOL_DEFINITIONS = {
   treyam_memory_append: tool(["Save", "Saving", "Saved", "project memory"], "memory-write"),
   treyam_memory_replace: tool(["Update", "Updating", "Updated", "project memory"], "memory-write"),
   treyam_memory_delete: tool(["Delete", "Deleting", "Deleted", "project memory"], "memory-write"),
+  treyam_library_list: tool(["List", "Listing", "Listed", "project library"], "library-read"),
+  treyam_library_read: tool(["Read", "Reading", "Read", "project library file"], "library-read"),
+  treyam_library_download: tool(
+    ["Copy", "Copying", "Copied", "project library file"],
+    "library-read",
+  ),
+  treyam_library_save: tool(["Save", "Saving", "Saved", "to project library"], "library-write"),
+  treyam_library_delete: tool(
+    ["Delete", "Deleting", "Deleted", "project library file"],
+    "library-write",
+  ),
+  treyam_library_set_storage: tool(
+    ["Change", "Changing", "Changed", "library storage"],
+    "library-write",
+  ),
   treyam_theme_read: tool(["Read", "Reading", "Read", "themes"], "theme-read"),
   treyam_theme_set: tool(["Set", "Setting", "Set", "the theme"], "theme-set"),
   treyam_widget_set: tool(["Set", "Setting", "Set", "a Home Screen widget"], "widget-set"),

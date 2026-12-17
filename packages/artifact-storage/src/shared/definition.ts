@@ -41,9 +41,3 @@ export const StorageBackendConfig = Schema.Union([
   GoogleDriveStorageConfig,
 ]);
 export type StorageBackendConfig = typeof StorageBackendConfig.Type;
-
-export const STORAGE_BACKEND_LABELS: Record<StorageBackendKind, string> = {
-  hub: "TREYAM Hub",
-  s3: "S3-compatible bucket",
-  google_drive: "Google Drive",
-};

@@ -6204,6 +6204,46 @@
       }
     ]
   ],
+  "7dae22fb8b92a56f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Kontrollerade projektbiblioteket ", ["count"], " gång"],
+        "other": ["Kontrollerade projektbiblioteket ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "b4e009b9ad759944": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte kontrollera projektbiblioteket ", ["count"], " gång"],
+        "other": ["Försökte kontrollera projektbiblioteket ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "d22cd31e42abe99b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Uppdaterade projektbiblioteket ", ["count"], " gång"],
+        "other": ["Uppdaterade projektbiblioteket ", ["count"], " gånger"]
+      }
+    ]
+  ],
+  "66d982435aab1f98": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Försökte uppdatera projektbiblioteket ", ["count"], " gång"],
+        "other": ["Försökte uppdatera projektbiblioteket ", ["count"], " gånger"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",

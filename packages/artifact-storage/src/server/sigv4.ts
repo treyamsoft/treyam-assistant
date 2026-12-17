@@ -13,7 +13,7 @@ export const encodeRfc3986 = (value: string): string =>
 const hmac = (key: string | Buffer, value: string) =>
   NodeCrypto.createHmac("sha256", key).update(value).digest();
 
-export const sha256HexOfString = (value: string): string =>
+const sha256HexOfString = (value: string): string =>
   NodeCrypto.createHash("sha256").update(value).digest("hex");
 
 export interface SignV4Input {

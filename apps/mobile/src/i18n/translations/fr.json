@@ -6281,6 +6281,46 @@
       }
     ]
   ],
+  "7dae22fb8b92a56f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Bibliothèque du projet consultée ", ["count"], " fois"],
+        "other": ["Bibliothèque du projet consultée ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "b4e009b9ad759944": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de consultation de la bibliothèque du projet ", ["count"], " fois"],
+        "other": ["Tentative de consultation de la bibliothèque du projet ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "d22cd31e42abe99b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Bibliothèque du projet mise à jour ", ["count"], " fois"],
+        "other": ["Bibliothèque du projet mise à jour ", ["count"], " fois"]
+      }
+    ]
+  ],
+  "66d982435aab1f98": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentative de mise à jour de la bibliothèque du projet ", ["count"], " fois"],
+        "other": ["Tentative de mise à jour de la bibliothèque du projet ", ["count"], " fois"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",
