@@ -91,6 +91,9 @@ import { EnvironmentToolkit } from "./toolkits/environment/tools.ts";
 import * as EnvironmentHandlers from "./toolkits/environment/handlers.ts";
 import { ThemeToolkit } from "./toolkits/theme/tools.ts";
 import * as ThemeHandlers from "./toolkits/theme/handlers.ts";
+import { MemoryToolkit } from "./toolkits/memory/tools.ts";
+import * as MemoryHandlers from "./toolkits/memory/handlers.ts";
+import * as ProjectMemory from "../project/ProjectMemory.ts";
 import { HomeWidgetToolkit } from "./toolkits/homeWidgets/tools.ts";
 import * as HomeWidgetHandlers from "./toolkits/homeWidgets/handlers.ts";
 import { ProjectToolkit } from "./toolkits/project/tools.ts";
@@ -1665,6 +1668,10 @@ const layerHomeWidgetToolkit = Layer.unwrap(
   ),
 );
 
+const layerMemoryToolkit = servedToolkitRegistration(MemoryToolkit, MemoryHandlers.layer).pipe(
+  Layer.provide(ProjectMemory.layer),
+);
+
 export const layerProjectRegistration = servedToolkitRegistration(
   ProjectToolkit,
   ProjectHandlers.layer,
@@ -1748,6 +1755,7 @@ export const layerTools = Layer.mergeAll(
   layerWorkflowToolkit,
   layerAttachmentToolkit,
   layerProjectRegistration,
+  layerMemoryToolkit,
   layerFeedbackToolkit,
   layerEnvironmentToolkit,
   layerThemeToolkit,

@@ -1728,6 +1728,46 @@
       }
     ]
   ],
+  "8872c3eaaf344bba": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Verificou a memória do projeto ", ["count"], " vez"],
+        "other": ["Verificou a memória do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "7ff8011112960267": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou verificar a memória do projeto ", ["count"], " vez"],
+        "other": ["Tentou verificar a memória do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "a8b5f5b0f73b8bd6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Atualizou a memória do projeto ", ["count"], " vez"],
+        "other": ["Atualizou a memória do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "d33e301f1d5fa0c1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou atualizar a memória do projeto ", ["count"], " vez"],
+        "other": ["Tentou atualizar a memória do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",

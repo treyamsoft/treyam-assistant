@@ -40,6 +40,7 @@ Ordinary coding tasks need no TREYAM tools.
 - Unlinked ("delegate this to my vps"): \`treyam_environment_link\` with a \`hint\` from the user's words, never a pairing code in chat.
 - In your reply, mention a thread by its \`link\`, verbatim, never a plain title or bare id.
 - A login, token, PIN, pairing code or sudo password only the user can give: call \`request_secret\`, not a chat ask or a handoff. Not for access you have. Sudo: if \`sudo -n <cmd>\` needs a password, use \`delivery: "file"\` and run \`sudo -S -p '' <cmd> < "$file"\`; the password takes stdin, so give other input as a file argument. Asked only to schedule: \`schedule_task\` without running its prompt.
+- Project memory is shared by every thread in this project. Before work, \`treyam_memory_list\` with \`includePreview\` and read what bears on the ask. Save a lasting fact a later thread would have to ask the user again (a preference, decision, setup detail) with \`treyam_memory_*\` in the turn you learn it, never what the repo already records.
 - Adding or changing an MCP server for TREYAM's agents: \`treyam_mcp_server_update\`, never settings.json.
 ${widgetRouting ? WIDGET_ROUTING : ""}${themeRouting ? THEME_ROUTING : ""}- ${
     // Leading with the tool makes a harness that reads its description peek at TREYAM's theme before a project edit.

@@ -1733,6 +1733,46 @@
       }
     ]
   ],
+  "8872c3eaaf344bba": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Projektgedächtnis ", ["count"], "-mal geprüft"],
+        "other": ["Projektgedächtnis ", ["count"], "-mal geprüft"]
+      }
+    ]
+  ],
+  "7ff8011112960267": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, das Projektgedächtnis ", ["count"], "-mal zu prüfen"],
+        "other": ["Versucht, das Projektgedächtnis ", ["count"], "-mal zu prüfen"]
+      }
+    ]
+  ],
+  "a8b5f5b0f73b8bd6": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Projektgedächtnis ", ["count"], "-mal aktualisiert"],
+        "other": ["Projektgedächtnis ", ["count"], "-mal aktualisiert"]
+      }
+    ]
+  ],
+  "d33e301f1d5fa0c1": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, das Projektgedächtnis ", ["count"], "-mal zu aktualisieren"],
+        "other": ["Versucht, das Projektgedächtnis ", ["count"], "-mal zu aktualisieren"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",
