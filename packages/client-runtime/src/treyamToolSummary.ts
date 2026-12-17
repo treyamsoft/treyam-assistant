@@ -1620,6 +1620,52 @@ export function summarizeTreyamToolCalls(
           );
       break;
     }
+    case "library-read": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Checked the project library ${{ count }} time`,
+                other: part`Checked the project library ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to check the project library ${{ count }} time`,
+                other: part`Tried to check the project library ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
+    case "library-write": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Updated the project library ${{ count }} time`,
+                other: part`Updated the project library ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to update the project library ${{ count }} time`,
+                other: part`Tried to update the project library ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
     case "theme-read": {
       const count = selected.length;
       label = done

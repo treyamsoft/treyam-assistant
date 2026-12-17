@@ -6234,6 +6234,46 @@
       }
     ]
   ],
+  "7dae22fb8b92a56f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Projektbibliothek ", ["count"], "-mal geprüft"],
+        "other": ["Projektbibliothek ", ["count"], "-mal geprüft"]
+      }
+    ]
+  ],
+  "b4e009b9ad759944": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, die Projektbibliothek ", ["count"], "-mal zu prüfen"],
+        "other": ["Versucht, die Projektbibliothek ", ["count"], "-mal zu prüfen"]
+      }
+    ]
+  ],
+  "d22cd31e42abe99b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Projektbibliothek ", ["count"], "-mal aktualisiert"],
+        "other": ["Projektbibliothek ", ["count"], "-mal aktualisiert"]
+      }
+    ]
+  ],
+  "66d982435aab1f98": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Versucht, die Projektbibliothek ", ["count"], "-mal zu aktualisieren"],
+        "other": ["Versucht, die Projektbibliothek ", ["count"], "-mal zu aktualisieren"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",

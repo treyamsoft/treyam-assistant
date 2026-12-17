@@ -94,6 +94,10 @@ import * as ThemeHandlers from "./toolkits/theme/handlers.ts";
 import { MemoryToolkit } from "./toolkits/memory/tools.ts";
 import * as MemoryHandlers from "./toolkits/memory/handlers.ts";
 import * as ProjectMemory from "../project/ProjectMemory.ts";
+import { LibraryToolkit } from "./toolkits/library/tools.ts";
+import * as LibraryHandlers from "./toolkits/library/handlers.ts";
+import * as GoogleDriveConnect from "../project/GoogleDriveConnect.ts";
+import * as ProjectLibrary from "../project/ProjectLibrary.ts";
 import { HomeWidgetToolkit } from "./toolkits/homeWidgets/tools.ts";
 import * as HomeWidgetHandlers from "./toolkits/homeWidgets/handlers.ts";
 import { ProjectToolkit } from "./toolkits/project/tools.ts";
@@ -1672,6 +1676,10 @@ const layerMemoryToolkit = servedToolkitRegistration(MemoryToolkit, MemoryHandle
   Layer.provide(ProjectMemory.layer),
 );
 
+const layerLibraryToolkit = servedToolkitRegistration(LibraryToolkit, LibraryHandlers.layer).pipe(
+  Layer.provide(Layer.merge(ProjectLibrary.layer, GoogleDriveConnect.layer)),
+);
+
 export const layerProjectRegistration = servedToolkitRegistration(
   ProjectToolkit,
   ProjectHandlers.layer,
@@ -1756,6 +1764,7 @@ export const layerTools = Layer.mergeAll(
   layerAttachmentToolkit,
   layerProjectRegistration,
   layerMemoryToolkit,
+  layerLibraryToolkit,
   layerFeedbackToolkit,
   layerEnvironmentToolkit,
   layerThemeToolkit,

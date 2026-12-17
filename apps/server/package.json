@@ -41,6 +41,7 @@
     "@effect/platform-node-shared": "catalog:",
     "@ff-labs/fff-node": "0.11.0",
     "@muse-code/sdk": "1.4.6",
+    "@treyam/artifact-storage": "workspace:*",
     "@treyam/issue-tracker-jira": "workspace:*",
     "@treyam/issue-tracker-linear": "workspace:*",
     "@treyam/provider-acp": "workspace:*",

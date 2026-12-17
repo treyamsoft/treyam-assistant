@@ -6641,6 +6641,54 @@
       }
     ]
   ],
+  "7dae22fb8b92a56f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Sprawdzono bibliotekę projektu ", ["count"], " raz"],
+        "few": ["Sprawdzono bibliotekę projektu ", ["count"], " razy"],
+        "many": ["Sprawdzono bibliotekę projektu ", ["count"], " razy"],
+        "other": ["Sprawdzono bibliotekę projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "b4e009b9ad759944": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano sprawdzić bibliotekę projektu ", ["count"], " raz"],
+        "few": ["Próbowano sprawdzić bibliotekę projektu ", ["count"], " razy"],
+        "many": ["Próbowano sprawdzić bibliotekę projektu ", ["count"], " razy"],
+        "other": ["Próbowano sprawdzić bibliotekę projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "d22cd31e42abe99b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Zaktualizowano bibliotekę projektu ", ["count"], " raz"],
+        "few": ["Zaktualizowano bibliotekę projektu ", ["count"], " razy"],
+        "many": ["Zaktualizowano bibliotekę projektu ", ["count"], " razy"],
+        "other": ["Zaktualizowano bibliotekę projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "66d982435aab1f98": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano zaktualizować bibliotekę projektu ", ["count"], " raz"],
+        "few": ["Próbowano zaktualizować bibliotekę projektu ", ["count"], " razy"],
+        "many": ["Próbowano zaktualizować bibliotekę projektu ", ["count"], " razy"],
+        "other": ["Próbowano zaktualizować bibliotekę projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",

@@ -1768,6 +1768,46 @@
       }
     ]
   ],
+  "7dae22fb8b92a56f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Biblioteca do projeto verificada ", ["count"], " vez"],
+        "other": ["Biblioteca do projeto verificada ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "b4e009b9ad759944": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou verificar a biblioteca do projeto ", ["count"], " vez"],
+        "other": ["Tentou verificar a biblioteca do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "d22cd31e42abe99b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Biblioteca do projeto atualizada ", ["count"], " vez"],
+        "other": ["Biblioteca do projeto atualizada ", ["count"], " vezes"]
+      }
+    ]
+  ],
+  "66d982435aab1f98": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tentou atualizar a biblioteca do projeto ", ["count"], " vez"],
+        "other": ["Tentou atualizar a biblioteca do projeto ", ["count"], " vezes"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",

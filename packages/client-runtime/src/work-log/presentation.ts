@@ -879,6 +879,7 @@ function summaryActionPriority(action: ToolGroupAction | TreyamMcpToolSummaryAct
     case "environment-update":
     case "theme-set":
     case "memory-write":
+    case "library-write":
     case "widget-set":
     case "widget-delete":
     case "mcp-server-update":

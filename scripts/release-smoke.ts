@@ -33,6 +33,7 @@ const workspaceFiles = [
   "apps/docs/package.json",
   "infra/relay/package.json",
   "oxlint-plugin-treyam/package.json",
+  "packages/artifact-storage/package.json",
   "packages/audio-cpp/package.json",
   "packages/client-runtime/package.json",
   "packages/contracts/package.json",
