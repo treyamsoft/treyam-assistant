@@ -12,7 +12,7 @@ import {
 import { canSnooze, resolveCustomSnooze } from "@treyam/client-runtime/state/thread-settled";
 import { pinOrderKeyBetween } from "@treyam/client-runtime/state/thread-sort";
 import * as ThreadUndo from "@treyam/client-runtime/state/thread-undo";
-import { AuthOrchestrationOperateScope } from "@treyam/contracts";
+import { AuthOrchestrationOperateScope, PROJECT_CHAT_TAG } from "@treyam/contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg, part, plural } from "gt-i18n";
@@ -734,6 +734,47 @@ export async function turnThreadIntoProject(thread: Thread) {
   );
   if (result._tag === "Failure" && !Cause.hasInterruptsOnly(result.cause)) {
     alert(title, failureText(result.cause, m(msg("Try again."))));
+  }
+}
+
+/** apps/mobile's setProjectChat: one chat per project, pinned, cleared from the others. */
+export async function setProjectChat(thread: Thread, on: boolean) {
+  const title = m(msg("Failed to change the project chat"));
+  if (!checkPermission(thread, title)) return;
+  impactHaptic();
+  const setTag = (threadId: Thread["id"], tagged: boolean) =>
+    runAtomCommand(
+      appAtomRegistry,
+      threadEnvironment.setTag,
+      { environmentId: thread.environmentId, input: { threadId, tag: PROJECT_CHAT_TAG, tagged } },
+      { reportFailure: false },
+    );
+  if (on) {
+    const snapshot = appAtomRegistry.get(threadEnvironment.snapshotAtom(thread.environmentId));
+    for (const other of snapshot?.threads ?? []) {
+      if (
+        other.id !== thread.id &&
+        other.projectId === thread.projectId &&
+        other.tags?.includes(PROJECT_CHAT_TAG) === true
+      ) {
+        await setTag(other.id, false);
+      }
+    }
+  }
+  const result = await setTag(thread.id, on);
+  if (result._tag === "Failure") {
+    if (!Cause.hasInterruptsOnly(result.cause)) {
+      alert(title, failureText(result.cause, m(msg("Try again."))));
+    }
+    return;
+  }
+  if (on && thread.pinnedAt == null) {
+    await runAtomCommand(
+      appAtomRegistry,
+      threadEnvironment.pin,
+      { environmentId: thread.environmentId, input: { threadId: thread.id } },
+      { reportFailure: false },
+    );
   }
 }
 

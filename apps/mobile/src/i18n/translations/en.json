@@ -730,6 +730,8 @@
   "a63790d180d14271": "Regenerate title",
   "9d28d58651b90271": "Mark unread",
   "be9c6f9e4e9bd781": "Turn into project",
+  "a4919aa0510aa87e": "Stop using as project chat",
+  "5509f22c9205a7a3": "Use as project chat",
   "b4ed06cfd051c3f4": "Wake thread",
   "3bcac46e6636e88c": [
     [
@@ -799,6 +801,7 @@
   "b96257e741d2d341": "Thread title cannot be empty.",
   "b6131c15e4f95d82": "The thread could not be renamed.",
   "34a59f5a86403a52": "Could not turn thread into a project",
+  "e3dfd2bf1826f15e": "Failed to change the project chat",
   "97be0bc26acbaf9b": "Could not move thread",
   "81e765a9d8205e0d": "This environment's server does not support reordering these threads. Update the server to arrange them.",
   "a43197fc01c3931b": "The thread could not be moved.",

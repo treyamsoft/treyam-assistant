@@ -54,6 +54,7 @@ import {
 import {
   type EnvironmentId,
   type EnvironmentMachineKind,
+  PROJECT_CHAT_TAG,
   type ThreadGroup,
 } from "@treyam/contracts";
 import type { SnoozePresetSetting } from "@treyam/contracts/settings";
@@ -1398,6 +1399,10 @@ function ThreadListRowView(props: ThreadRowData) {
       case "turn-into-project":
         void Actions.turnThreadIntoProject(thread);
         return;
+      case "project-chat":
+      case "stop-project-chat":
+        void Actions.setProjectChat(thread, id === "project-chat");
+        return;
       case "group:new":
         void addThreadToNewGroup(thread);
         return;
@@ -1498,6 +1503,10 @@ function ThreadListRowView(props: ThreadRowData) {
         thread.worktreePath !== null &&
         project?.isScratch === true &&
         config?.environment.capabilities.threadProjectFromScratch === true,
+      isProjectChat:
+        project && project.isScratch !== true && thread.lineage.relationshipToParent !== "subagent"
+          ? thread.source.tags?.includes(PROJECT_CHAT_TAG) === true
+          : undefined,
       canGroupThreads,
       threadGroups,
       resolve: m,
@@ -1967,6 +1976,8 @@ function threadRowMenu(input: {
   readonly canMoveWorkspace: boolean;
   readonly canContinueElsewhere: boolean;
   readonly canTurnIntoProject: boolean;
+  /** Whether this is its project's chat; undefined where the choice is not offered. */
+  readonly isProjectChat: boolean | undefined;
   readonly canGroupThreads: boolean;
   readonly threadGroups: ReadonlyArray<ThreadGroup>;
   readonly resolve: MessageResolver;
@@ -2122,6 +2133,21 @@ function threadRowMenu(input: {
           },
         ]
       : []),
+    ...(input.isProjectChat === undefined
+      ? []
+      : [
+          input.isProjectChat
+            ? {
+                id: "stop-project-chat",
+                title: m(msg("Stop using as project chat")),
+                image: "bubble.left.and.bubble.right",
+              }
+            : {
+                id: "project-chat",
+                title: m(msg("Use as project chat")),
+                image: "bubble.left.and.bubble.right",
+              },
+        ]),
     ...(thread.branch
       ? [
           {

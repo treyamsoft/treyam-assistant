@@ -808,6 +808,8 @@
   "a63790d180d14271": "Wygeneruj tytuł ponownie",
   "9d28d58651b90271": "Oznacz jako nieprzeczytane",
   "be9c6f9e4e9bd781": "Zamień w projekt",
+  "a4919aa0510aa87e": "Przestań używać jako czatu projektu",
+  "5509f22c9205a7a3": "Użyj jako czatu projektu",
   "b4ed06cfd051c3f4": "Obudź wątek",
   "3bcac46e6636e88c": [
     [
@@ -879,6 +881,7 @@
   "b96257e741d2d341": "Tytuł wątku nie może być pusty.",
   "b6131c15e4f95d82": "Nie udało się zmienić nazwy wątku.",
   "34a59f5a86403a52": "Nie udało się zamienić wątku w projekt",
+  "e3dfd2bf1826f15e": "Nie udało się zmienić czatu projektu",
   "97be0bc26acbaf9b": "Nie udało się przenieść wątku",
   "81e765a9d8205e0d": "Serwer tego środowiska nie obsługuje jeszcze zmieniania kolejności tych wątków. Zaktualizuj serwer, aby je ułożyć.",
   "a43197fc01c3931b": "Nie udało się przenieść wątku.",
