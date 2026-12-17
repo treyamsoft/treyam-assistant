@@ -1108,6 +1108,13 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "project-instructions",
+    title: msg("Project instructions"),
+    to: "/settings/threads",
+    scope: "project-defaults",
+    searchTerms: [msg("custom instructions system prompt rules agents every thread context")],
+  },
+  {
     id: "thread-title-instructions",
     title: msg("Thread title instructions"),
     to: "/settings/threads",
