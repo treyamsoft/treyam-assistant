@@ -7912,6 +7912,8 @@
   "a775ec2c21165f4b": "Failed to snooze threads",
   "f6781685f0d26730": "Add to group…",
   "78b96e6088c4cb45": "Remove from group",
+  "a4919aa0510aa87e": "Stop using as project chat",
+  "5509f22c9205a7a3": "Use as project chat",
   "67b15904fced4288": [
     [
       "count",
@@ -7924,6 +7926,7 @@
   ],
   "fda0450ccea561e4": "This permanently clears conversation history for these threads.",
   "2f1902bea5d4da3c": "Failed to delete threads",
+  "e3dfd2bf1826f15e": "Failed to change the project chat",
   "d8110806b37e275e": "Could not create thread",
   "d83ad0e030e11756": "Project created",
   "34a59f5a86403a52": "Could not turn thread into a project",

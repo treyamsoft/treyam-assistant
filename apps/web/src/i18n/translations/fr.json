@@ -8088,6 +8088,8 @@
   "a775ec2c21165f4b": "Échec du report des fils",
   "f6781685f0d26730": "Ajouter à un groupe…",
   "78b96e6088c4cb45": "Retirer du groupe",
+  "a4919aa0510aa87e": "Ne plus utiliser comme chat du projet",
+  "5509f22c9205a7a3": "Utiliser comme chat du projet",
   "67b15904fced4288": [
     [
       "count",
@@ -8100,6 +8102,7 @@
   ],
   "fda0450ccea561e4": "Cela efface définitivement l’historique de conversation de ces fils.",
   "2f1902bea5d4da3c": "Échec de la suppression des fils",
+  "e3dfd2bf1826f15e": "Impossible de changer le chat du projet",
   "d8110806b37e275e": "Impossible de créer le fil",
   "d83ad0e030e11756": "Projet créé",
   "34a59f5a86403a52": "Impossible de transformer le fil en projet",

@@ -17,6 +17,7 @@ import {
   AuthSourceControlWriteScope,
   EnvironmentAuthorizationError,
   EnvironmentId,
+  PROJECT_CHAT_TAG,
   type ScopedThreadRef,
   ThreadId,
   sessionGrantsScope,
@@ -330,6 +331,24 @@ export function canTurnThreadIntoProject(threadRef: ScopedThreadRef): boolean {
   return project !== null && isScratchProject(project, config.scratchWorkspaceRoot);
 }
 
+/**
+ * Whether the thread is its project's chat, or undefined where the choice is not offered: a
+ * thread outside a real project, or a subagent.
+ */
+export function projectChatState(threadRef: ScopedThreadRef): boolean | undefined {
+  const thread = readThreadShell(threadRef);
+  if (!thread || thread.lineage.relationshipToParent === "subagent") return undefined;
+  const config = appAtomRegistry.get(environmentServerConfigsAtom).get(threadRef.environmentId);
+  const project = readProject({
+    environmentId: threadRef.environmentId,
+    projectId: thread.projectId,
+  });
+  if (project === null || (config && isScratchProject(project, config.scratchWorkspaceRoot))) {
+    return undefined;
+  }
+  return thread.source.tags?.includes(PROJECT_CHAT_TAG) === true;
+}
+
 function threadOperationFailure(target: ScopedThreadRef, m: M) {
   return readEnvironmentScope(target.environmentId, AuthOrchestrationOperateScope)
     ? null
@@ -368,6 +387,9 @@ export function useThreadActions() {
     reportFailure: false,
   });
   const unpinThreadMutation = useOrchestrationCommand(threadEnvironment.unpin, {
+    reportFailure: false,
+  });
+  const setThreadTagMutation = useOrchestrationCommand(threadEnvironment.setTag, {
     reportFailure: false,
   });
   const setThreadAutoSettleMutation = useOrchestrationCommand(threadEnvironment.setAutoSettle, {
@@ -971,6 +993,32 @@ export function useThreadActions() {
     return result;
   };
 
+  /** A project has one chat: choosing a thread clears the others the client knows of, and pins it. */
+  const setProjectChat = async (target: ScopedThreadRef, on: boolean) => {
+    const thread = readThreadShell(target);
+    if (on && thread) {
+      const others = readThreadShells().filter(
+        (other) =>
+          other.environmentId === target.environmentId &&
+          other.projectId === thread.projectId &&
+          other.id !== target.threadId &&
+          other.source.tags?.includes(PROJECT_CHAT_TAG) === true,
+      );
+      for (const other of others) {
+        await setThreadTagMutation({
+          environmentId: other.environmentId,
+          input: { threadId: other.id, tag: PROJECT_CHAT_TAG, tagged: false },
+        });
+      }
+    }
+    const result = await setThreadTagMutation({
+      environmentId: target.environmentId,
+      input: { threadId: target.threadId, tag: PROJECT_CHAT_TAG, tagged: on },
+    });
+    if (result._tag === "Success" && on && thread?.pinnedAt == null) await sendPin(target);
+    return result;
+  };
+
   const unpinThread = async (target: ScopedThreadRef) => {
     if (!readEnvironmentServerConfigLoaded(target.environmentId)) {
       return AsyncResult.failure(
@@ -1261,6 +1309,7 @@ export function useThreadActions() {
     reorderActiveThread,
     markThreadUnread,
     setThreadAutoSettle,
+    setProjectChat,
     turnThreadIntoProject: (target: ScopedThreadRef) =>
       createProjectFromThread({
         environmentId: target.environmentId,

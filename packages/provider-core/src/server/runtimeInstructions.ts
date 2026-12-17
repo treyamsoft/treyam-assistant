@@ -26,7 +26,10 @@ export function buildRuntimeInstructions(runtime: {
   readonly pullRequestLinking?: boolean;
   /** Adds the folder list of a multi-folder thread. */
   readonly runtimePolicy?:
-    | Pick<ProviderAdapterRuntimePolicy, "cwd" | "workspace" | "projectInstructions">
+    | Pick<
+        ProviderAdapterRuntimePolicy,
+        "cwd" | "workspace" | "projectInstructions" | "projectChat"
+      >
     | undefined;
 }): string {
   const harness = toSingleLine(runtime.harness);
@@ -48,8 +51,16 @@ export function buildRuntimeInstructions(runtime: {
       : `${runtimeInfo}\n\n${PULL_REQUEST_LINKING_INSTRUCTIONS}`;
   const project =
     runtime.runtimePolicy === undefined ? "" : buildProjectInstructions(runtime.runtimePolicy);
-  return [linked + feedback, workspace, project].filter((part) => part !== "").join("\n\n");
+  const projectChat = runtime.runtimePolicy?.projectChat === true ? PROJECT_CHAT_INSTRUCTIONS : "";
+  return [linked + feedback, workspace, project, projectChat]
+    .filter((part) => part !== "")
+    .join("\n\n");
 }
+
+/** Only in the thread the user made their project's chat. */
+export const PROJECT_CHAT_INSTRUCTIONS = `<project_chat>
+This thread is the project chat. The user talks here about the whole project, and you coordinate: answer small questions yourself, and give each piece of real work its own thread with \`treyam_thread_launch\` (a short title and a full brief: goal, what is known, where to look, how to report back), in a worktree when it changes code. Follow up with \`treyam_thread_send\`, and \`treyam_thread_read\` a thread before you report on it. Check where threads stand with \`treyam_thread_list\` (working, waiting for input, settled), and settle one with \`treyam_thread_organize\` once its work is done and the user has what they need. Reply in a line or two that names and links each thread you started or updated. Keep lasting decisions in project memory.
+</project_chat>`;
 
 // Codex sends this as its own context entry, which it truncates past 4,000 bytes.
 const PROJECT_INSTRUCTIONS_MAX_BYTES = 3_600;

@@ -8829,6 +8829,8 @@
   "a775ec2c21165f4b": "Nie udało się uśpić wątków",
   "f6781685f0d26730": "Dodaj do grupy…",
   "78b96e6088c4cb45": "Usuń z grupy",
+  "a4919aa0510aa87e": "Przestań używać jako czatu projektu",
+  "5509f22c9205a7a3": "Użyj jako czatu projektu",
   "67b15904fced4288": [
     [
       "count",
@@ -8843,6 +8845,7 @@
   ],
   "fda0450ccea561e4": "To trwale czyści historię konwersacji tych wątków.",
   "2f1902bea5d4da3c": "Nie udało się usunąć wątków",
+  "e3dfd2bf1826f15e": "Nie udało się zmienić czatu projektu",
   "d8110806b37e275e": "Nie udało się utworzyć wątku",
   "d83ad0e030e11756": "Projekt utworzony",
   "34a59f5a86403a52": "Nie udało się przekształcić wątku w projekt",
