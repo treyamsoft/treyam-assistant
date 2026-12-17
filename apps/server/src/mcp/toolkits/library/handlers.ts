@@ -115,8 +115,7 @@ export const layer = McpToolAccess.toLayer(LibraryToolkit, {
         try: () => new TextDecoder("utf-8", { fatal: true }).decode(bytes),
         catch: () => binary,
       });
-      const { sha256: _sha256, ...summary } = file;
-      return { file: summary, content };
+      return { content };
     }),
   ),
   treyam_library_download: McpToolAccess.writes(
@@ -124,13 +123,12 @@ export const layer = McpToolAccess.toLayer(LibraryToolkit, {
       Effect.gen(function* () {
         const context = yield* libraryOf(projectId);
         const target = yield* workspaceFile(context, saveTo, false);
-        const { file, bytes } = yield* context.library
+        const { bytes } = yield* context.library
           .read(context.projectId, path)
           .pipe(Effect.mapError(failed));
         const fs = yield* FileSystem.FileSystem;
         yield* fs.writeFile(target, bytes).pipe(Effect.mapError(unavailable));
-        const { sha256: _sha256, ...summary } = file;
-        return { file: summary, savedTo: target };
+        return { savedTo: target };
       }),
     { linkedCallers },
   ),
@@ -167,8 +165,7 @@ export const layer = McpToolAccess.toLayer(LibraryToolkit, {
             sourceThreadId: context.thread?.id,
           })
           .pipe(Effect.mapError(failed));
-        const { sha256: _sha256, ...summary } = saved;
-        return summary;
+        return { path: saved.path, sizeBytes: saved.sizeBytes };
       }),
     { linkedCallers },
   ),
@@ -189,22 +186,15 @@ export const layer = McpToolAccess.toLayer(LibraryToolkit, {
         const input: ProjectLibrary.LibraryStorageInput =
           storage.kind === "local"
             ? { kind: "local" }
-            : storage.kind === "s3"
-              ? {
-                  kind: "s3",
-                  endpoint: storage.endpoint,
-                  region: storage.region,
-                  bucket: storage.bucket,
-                  ...(storage.prefix === undefined ? {} : { prefix: storage.prefix }),
-                  accessKeyId: storage.accessKeyId,
-                  secretAccessKey: yield* consumeSecret(storage.secretAccessKey, id),
-                }
-              : {
-                  kind: "google_drive",
-                  clientId: storage.clientId,
-                  clientSecret: yield* consumeSecret(storage.clientSecret, id),
-                  refreshToken: yield* consumeSecret(storage.refreshToken, id),
-                };
+            : {
+                kind: "s3",
+                endpoint: storage.endpoint,
+                region: storage.region,
+                bucket: storage.bucket,
+                ...(storage.prefix === undefined ? {} : { prefix: storage.prefix }),
+                accessKeyId: storage.accessKeyId,
+                secretAccessKey: yield* consumeSecret(storage.secretAccessKey, id),
+              };
         return yield* context.library
           .setStorage(id, input, context.project.title)
           .pipe(Effect.mapError(failed));

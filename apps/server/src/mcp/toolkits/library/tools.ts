@@ -45,8 +45,7 @@ const StorageSummary = Schema.Struct({
 
 const LibraryListTool = Tool.make("treyam_library_list", {
   ...shared,
-  description:
-    "List the project's library: files the user uploaded and outputs threads saved for them, shared by every thread in the project.",
+  description: "List the project library: files every thread in the project shares.",
   parameters: Schema.Struct({
     projectId,
     prefix: Schema.optionalKey(
@@ -60,18 +59,16 @@ const LibraryListTool = Tool.make("treyam_library_list", {
 
 const LibraryReadTool = Tool.make("treyam_library_read", {
   ...shared,
-  description:
-    "Read a text file from the project library (up to 256 KB). For other files use treyam_library_download.",
+  description: "Read a text file (up to 256 KB) from the project library.",
   parameters: Schema.Struct({ projectId, path }),
-  success: Schema.Struct({ file: LibraryFile, content: Schema.String }),
+  success: Schema.Struct({ content: Schema.String }),
 })
   .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false);
 
 const LibraryDownloadTool = Tool.make("treyam_library_download", {
   ...shared,
-  description:
-    "Copy a project library file into your workspace, such as a PDF or image to work with.",
+  description: "Copy a project library file into your workspace.",
   parameters: Schema.Struct({
     projectId,
     path,
@@ -79,13 +76,13 @@ const LibraryDownloadTool = Tool.make("treyam_library_download", {
       description: "File path inside your workspace, absolute or relative to it.",
     }),
   }),
-  success: Schema.Struct({ file: LibraryFile, savedTo: Schema.String }),
+  success: Schema.Struct({ savedTo: Schema.String }),
 }).annotate(Tool.Destructive, false);
 
 const LibrarySaveTool = Tool.make("treyam_library_save", {
   ...shared,
   description:
-    "Save a file to the project library so the user and later threads can find it: a report, export, or other output the user asked for, not scratch work. Pass `content` for text, or `sourceFile` for a file in your workspace. An existing path is replaced.",
+    "Save a deliverable the user asked for to the project library, not scratch work. Pass `content` (text) or `sourceFile`. Replaces an existing path.",
   parameters: Schema.Struct({
     projectId,
     path,
@@ -99,13 +96,12 @@ const LibrarySaveTool = Tool.make("treyam_library_save", {
       Schema.String.annotate({ description: "MIME type. Defaults from the file extension." }),
     ),
   }),
-  success: LibraryFile,
+  success: Schema.Struct({ path: Schema.String, sizeBytes: Schema.Number }),
 }).annotate(Tool.Destructive, true);
 
 const LibraryDeleteTool = Tool.make("treyam_library_delete", {
   ...shared,
-  description:
-    "Delete a file from the project library. Only when the user asks; in Google Drive it goes to the trash.",
+  description: "Delete a project library file, only when the user asks.",
   parameters: Schema.Struct({ projectId, path }),
   success: Schema.Struct({ deleted: Schema.String }),
 }).annotate(Tool.Destructive, true);
@@ -116,7 +112,7 @@ const LibraryStorageSetTool = Tool.make("treyam_library_set_storage", {
   ...shared,
   dependencies: [...shared.dependencies, SecretRequests.SecretRequests],
   description:
-    "Choose where this project's library files are stored, only when the user asks: `local` (this device, the default), `s3` (any S3-compatible bucket: AWS, Cloudflare R2, Backblaze B2, MinIO), or `google_drive` (a folder TREYAM creates in the user's Drive, through the user's own Google OAuth client and refresh token). Ask for every secret with `request_secret`. Existing files move to the new storage; if one cannot be moved, nothing changes.",
+    "Only when the user asks, store this project's library on this device (`local`, the default) or in an S3-compatible bucket (AWS, R2, B2, MinIO). For Google Drive use treyam_library_connect_google_drive. Files move; if one cannot, nothing changes.",
   parameters: Schema.Struct({
     projectId,
     storage: Schema.Union([
@@ -135,12 +131,6 @@ const LibraryStorageSetTool = Tool.make("treyam_library_set_storage", {
         accessKeyId: Schema.String,
         secretAccessKey: secretField,
       }),
-      Schema.Struct({
-        kind: Schema.Literal("google_drive"),
-        clientId: Schema.String,
-        clientSecret: secretField,
-        refreshToken: secretField,
-      }),
     ]),
   }),
   success: Schema.Struct({ storage: StorageSummary, moved: Schema.Number }),
@@ -154,7 +144,7 @@ const LibraryGoogleDriveConnectTool = Tool.make("treyam_library_connect_google_d
     GoogleDriveConnect.GoogleDriveConnect,
   ],
   description:
-    "Move this project's library to the user's Google Drive by having them sign in to Google, only when the user asks. Needs the user's own Google OAuth client of type Desktop app (Google Cloud console, APIs & Services, Credentials, with the Google Drive API enabled). First call with `clientId` and `clientSecret` (from `request_secret`): send the user the returned `authorizationUrl` to open. Then call again with no client fields to wait for them to allow access; the files then move to Drive. If the user's browser is on another computer, the page after allowing access will not load: ask them to paste that page's whole address and pass it as `callbackUrl`.",
+    "Only when the user asks, move this project's library to their Google Drive. Needs their own Google OAuth client of type Desktop app with the Drive API enabled. Call with `clientId` and `clientSecret`, send the user `authorizationUrl`, then call with neither to wait for consent. If their browser is on another computer, pass the address it ended on as `callbackUrl`.",
   parameters: Schema.Struct({
     projectId,
     clientId: Schema.optionalKey(Schema.String),
