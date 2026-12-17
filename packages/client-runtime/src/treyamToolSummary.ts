@@ -1574,6 +1574,52 @@ export function summarizeTreyamToolCalls(
           );
       break;
     }
+    case "memory-read": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Checked project memory ${{ count }} time`,
+                other: part`Checked project memory ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to check project memory ${{ count }} time`,
+                other: part`Tried to check project memory ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
+    case "memory-write": {
+      const count = selected.length;
+      label = done
+        ? resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Updated project memory ${{ count }} time`,
+                other: part`Updated project memory ${{ count }} times`,
+              },
+            )}`,
+          )
+        : resolve(
+            msg`${plural(
+              { count },
+              {
+                one: part`Tried to update project memory ${{ count }} time`,
+                other: part`Tried to update project memory ${{ count }} times`,
+              },
+            )}`,
+          );
+      break;
+    }
     case "theme-read": {
       const count = selected.length;
       label = done

@@ -6590,6 +6590,54 @@
       }
     ]
   ],
+  "8872c3eaaf344bba": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Sprawdzono pamięć projektu ", ["count"], " razy"],
+        "many": ["Sprawdzono pamięć projektu ", ["count"], " razy"],
+        "one": ["Sprawdzono pamięć projektu ", ["count"], " raz"],
+        "other": ["Sprawdzono pamięć projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "7ff8011112960267": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano sprawdzić pamięć projektu ", ["count"], " razy"],
+        "many": ["Próbowano sprawdzić pamięć projektu ", ["count"], " razy"],
+        "one": ["Próbowano sprawdzić pamięć projektu ", ["count"], " raz"],
+        "other": ["Próbowano sprawdzić pamięć projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "a8b5f5b0f73b8bd6": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Zaktualizowano pamięć projektu ", ["count"], " razy"],
+        "many": ["Zaktualizowano pamięć projektu ", ["count"], " razy"],
+        "one": ["Zaktualizowano pamięć projektu ", ["count"], " raz"],
+        "other": ["Zaktualizowano pamięć projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "d33e301f1d5fa0c1": [
+    [
+      "count",
+      "plural",
+      {
+        "few": ["Próbowano zaktualizować pamięć projektu ", ["count"], " razy"],
+        "many": ["Próbowano zaktualizować pamięć projektu ", ["count"], " razy"],
+        "one": ["Próbowano zaktualizować pamięć projektu ", ["count"], " raz"],
+        "other": ["Próbowano zaktualizować pamięć projektu ", ["count"], " razy"]
+      }
+    ]
+  ],
   "5c1b76d71d997bd9": [
     [
       "count",
