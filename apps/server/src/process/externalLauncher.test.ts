@@ -706,11 +706,11 @@ it.effect.skipIf(windowsHost)(
       assert.include(decodedCommand, "'Directory', 'Folder'");
       assert.include(
         decodedCommand,
-        "Invoke-Item -LiteralPath '\\\\wsl.localhost\\Ubuntu-24.04\\home\\t3\\workspace [draft]\\author''s ‘‘$media'",
+        "Invoke-Item -LiteralPath '\\\\wsl.localhost\\Ubuntu-24.04\\home\\treyam\\workspace [draft]\\author''s ‘‘$media'",
       );
       assert.include(
         decodedCommand,
-        "'\\\\wsl.localhost\\Ubuntu-24.04\\home\\t3\\workspace [draft]\\author''s ‘‘$media\\clip|draft.mp4'",
+        "'\\\\wsl.localhost\\Ubuntu-24.04\\home\\treyam\\workspace [draft]\\author''s ‘‘$media\\clip|draft.mp4'",
       );
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
 );
@@ -923,16 +923,16 @@ it.effect.each([
     assert.deepEqual(
       desktopReveals,
       testCase.reveal === "explorer" || testCase.reveal === "desktop-select"
-        ? ["C:\\Users\\t3\\my project\\a,b.ts"]
+        ? ["C:\\Users\\treyam\\my project\\a,b.ts"]
         : [],
     );
     assert.deepEqual(
       verbatim,
       testCase.reveal === "explorer"
-        ? [["C:\\Windows\\explorer.exe", ['/select,"C:\\Users\\t3\\my project\\a,b.ts"']]]
+        ? [["C:\\Windows\\explorer.exe", ['/select,"C:\\Users\\treyam\\my project\\a,b.ts"']]]
         : [],
     );
-    assert.deepEqual(folderOpens, "opener" in testCase ? ["C:\\Users\\t3\\my project"] : []);
+    assert.deepEqual(folderOpens, "opener" in testCase ? ["C:\\Users\\treyam\\my project"] : []);
     if (testCase.reveal === "no-desktop") {
       assert.isTrue(Exit.isFailure(exit));
       if (Exit.isFailure(exit)) {

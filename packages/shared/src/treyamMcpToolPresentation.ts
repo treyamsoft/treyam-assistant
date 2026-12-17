@@ -116,13 +116,7 @@ function tool(
 }
 
 // Codex registers "treyam-direct" for TREYAM tools kept out of Code Mode.
-const TREYAM_MCP_SERVER_ALIASES = new Set([
-  "treyam",
-  "treyam",
-  "treyam",
-  "treyam-direct",
-  "treyam_direct",
-]);
+const TREYAM_MCP_SERVER_ALIASES = new Set(["treyam", "treyam-direct", "treyam_direct"]);
 
 // `server: null` removes the server, so that call reads as a removal.
 const MCP_SERVER_REMOVE = tool(
@@ -574,6 +568,8 @@ function parseTreyamMcpToolName(value: string): string | null {
     return namespaceMatch.groups.tool ?? null;
   }
 
+  // Tool names start with `treyam_` themselves, so a bare name must win over the prefix strip.
+  if (Object.hasOwn(TREYAM_MCP_TOOLS, label)) return label;
   const prefixed = /^(?:mcp[-_]{1,2})?treyam(?:__|[-_.:/ ])(?<tool>.+)$/i.exec(label);
   const candidate = prefixed?.groups?.tool ?? label;
   if (Object.hasOwn(TREYAM_MCP_TOOLS, candidate)) return candidate;
