@@ -25,7 +25,9 @@ export function buildRuntimeInstructions(runtime: {
   /** False when the session's system prompt already carries the linking instructions. */
   readonly pullRequestLinking?: boolean;
   /** Adds the folder list of a multi-folder thread. */
-  readonly runtimePolicy?: Pick<ProviderAdapterRuntimePolicy, "cwd" | "workspace"> | undefined;
+  readonly runtimePolicy?:
+    | Pick<ProviderAdapterRuntimePolicy, "cwd" | "workspace" | "projectInstructions">
+    | undefined;
 }): string {
   const harness = toSingleLine(runtime.harness);
   const model = toSingleLine(runtime.model ?? "");
@@ -44,7 +46,28 @@ export function buildRuntimeInstructions(runtime: {
     runtime.pullRequestLinking === false
       ? runtimeInfo
       : `${runtimeInfo}\n\n${PULL_REQUEST_LINKING_INSTRUCTIONS}`;
-  return [linked + feedback, ...(workspace === "" ? [] : [workspace])].join("\n\n");
+  const project =
+    runtime.runtimePolicy === undefined ? "" : buildProjectInstructions(runtime.runtimePolicy);
+  return [linked + feedback, workspace, project].filter((part) => part !== "").join("\n\n");
+}
+
+// Codex sends this as its own context entry, which it truncates past 4,000 bytes.
+const PROJECT_INSTRUCTIONS_MAX_BYTES = 3_600;
+
+/** The project's instructions from its settings, or empty when it has none. */
+export function buildProjectInstructions(
+  runtimePolicy: Pick<ProviderAdapterRuntimePolicy, "projectInstructions">,
+): string {
+  const text = runtimePolicy.projectInstructions?.trim() ?? "";
+  if (text === "") return "";
+  // The user wrote it, so it may say anything; only keep it from closing the block early.
+  let body = text.replaceAll("</project_instructions>", "</project-instructions>");
+  if (byteLength(body) > PROJECT_INSTRUCTIONS_MAX_BYTES) {
+    const bytes = textEncoder.encode(body).slice(0, PROJECT_INSTRUCTIONS_MAX_BYTES - 16);
+    // A cut inside a multi-byte character decodes to U+FFFD; drop it.
+    body = `${new TextDecoder().decode(bytes).replace(/\uFFFD$/u, "")}… (cut short)`;
+  }
+  return `<project_instructions>\nThe user's standing instructions for every thread in this project. Follow them unless the user says otherwise in this thread.\n\n${body}\n</project_instructions>`;
 }
 
 function toSingleLine(value: string): string {

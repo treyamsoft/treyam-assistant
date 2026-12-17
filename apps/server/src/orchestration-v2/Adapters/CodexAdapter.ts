@@ -203,7 +203,10 @@ import {
 } from "@treyam/provider-core/server/subagentProjection";
 import * as IdAllocator from "@treyam/provider-core/server/IdAllocator";
 import * as ProviderAdapter from "@treyam/provider-core/server/ProviderAdapter";
-import { buildWorkspaceInstructions } from "@treyam/provider-core/server/runtimeInstructions";
+import {
+  buildProjectInstructions,
+  buildWorkspaceInstructions,
+} from "@treyam/provider-core/server/runtimeInstructions";
 
 import {
   CODEX_DRIVER_KIND,
@@ -1029,10 +1032,20 @@ export const buildCodexTurnStartParams = Effect.fn("CodexAdapter.buildCodexTurnS
         : undefined;
     // Its own entry, so the folder list reaches the model without TREYAM's MCP tools too.
     const workspaceInstructions = buildWorkspaceInstructions(input.runtimePolicy);
+    const projectInstructions = buildProjectInstructions(input.runtimePolicy);
     const workspaceContext =
-      workspaceInstructions === ""
+      workspaceInstructions === "" && projectInstructions === ""
         ? undefined
-        : { treyam_workspace: { kind: "application" as const, value: workspaceInstructions } };
+        : {
+            ...(workspaceInstructions === ""
+              ? {}
+              : {
+                  treyam_workspace: { kind: "application" as const, value: workspaceInstructions },
+                }),
+            ...(projectInstructions === ""
+              ? {}
+              : { treyam_project: { kind: "application" as const, value: projectInstructions } }),
+          };
     const additionalContext =
       treyamContext === undefined &&
       workspaceContext === undefined &&

@@ -154,12 +154,13 @@ function seededProjectStoreLayer(
 const layerWithPolicy = (
   policy?: ManagedPolicySummary,
   options?: {
+    readonly settings?: Parameters<typeof ServerSettings.layerTest>[0];
     readonly workspaceFolders?: Layer.Layer<WorkspaceFolders.WorkspaceFolders>;
     readonly trackedFolders?: ReadonlyArray<{ readonly name: string; readonly path: string }>;
   },
 ) =>
   RuntimePolicy.layerFromProjectStore.pipe(
-    Layer.provide(ServerSettings.layerTest({}, policy)),
+    Layer.provide(ServerSettings.layerTest(options?.settings ?? {}, policy)),
     Layer.provide(options?.workspaceFolders ?? layerWorkspaceFoldersTest()),
     Layer.provide(
       Layer.succeed(ProviderInstanceRegistry.ProviderInstanceRegistry, {
@@ -216,6 +217,24 @@ it.effect("resolves the checkpoint root without walking the workspace until turn
     assert.deepEqual(turn.workspace, trackedWorkspace);
   }).pipe(Effect.provide(layerWithPolicy(undefined, { workspaceFolders })));
 });
+
+it.effect("gives a turn the project's own instructions over the environment's", () =>
+  Effect.gen(function* () {
+    const policy = yield* RuntimePolicy.RuntimePolicyV2;
+    const thread = makeThread({ now: yield* DateTime.now, worktreePath: null });
+    const turn = yield* policy.resolve({ thread, modelSelection });
+    assert.equal(turn.projectInstructions, "Use pnpm.");
+  }).pipe(
+    Effect.provide(
+      layerWithPolicy(undefined, {
+        settings: {
+          projectInstructions: "Answer briefly.",
+          projectSettingsOverrides: { [projectId]: { projectInstructions: "Use pnpm." } },
+        },
+      }),
+    ),
+  ),
+);
 
 it.layer(layerTest)("RuntimePolicyV2", (it) => {
   it.effect("runs a mode the provider does not offer in Supervised", () =>
