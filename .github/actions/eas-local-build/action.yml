@@ -28,7 +28,7 @@ runs:
   using: composite
   steps:
     - name: Prepare Android build cache
-      if: inputs.platform == 'android' && inputs.cache == 'true'
+      if: inputs.platform == 'android' && inputs.cache == 'true' && startsWith(runner.name, 'blacksmith')
       shell: bash
       env:
         CACHE_NAME: ${{ inputs.environment == 'production' && 'store' || 'preview' }}
@@ -51,21 +51,21 @@ runs:
         } >> "$GITHUB_ENV"
 
     - name: Mount Android build cache
-      if: inputs.platform == 'android' && inputs.cache == 'true'
+      if: inputs.platform == 'android' && inputs.cache == 'true' && startsWith(runner.name, 'blacksmith')
       uses: useblacksmith/stickydisk@3f6be1451e3cad893b778bc93495c80452a5da26 # v1.7.2
       with:
         key: ${{ github.repository }}-android-${{ inputs.environment == 'production' && 'store' || 'preview' }}-build
         path: ~/.cache/t3-android-${{ inputs.environment == 'production' && 'store' || 'preview' }}
 
     - name: Configure Gradle and ccache
-      if: inputs.platform == 'android' && inputs.cache == 'true'
+      if: inputs.platform == 'android' && inputs.cache == 'true' && startsWith(runner.name, 'blacksmith')
       shell: bash
       run: |
         mkdir -p "$GRADLE_USER_HOME" "$CCACHE_DIR"
         rm -rf "$EAS_LOCAL_BUILD_WORKINGDIR"
         # No daemon: nothing should hold the sticky disk open when it is committed.
         printf 'org.gradle.caching=true\norg.gradle.daemon=false\n' > "$GRADLE_USER_HOME/gradle.properties"
-        sudo sed -i 's|http://|https://|g' /etc/apt/blacksmith-ubuntu-mirrors.txt /etc/apt/sources.list.d/ubuntu.sources
+        for f in /etc/apt/blacksmith-ubuntu-mirrors.txt /etc/apt/sources.list.d/ubuntu.sources; do [ ! -f "$f" ] || sudo sed -i 's|http://|https://|g' "$f"; done
         sudo apt-get update -qq && sudo apt-get install -y -qq ccache
         ccache --zero-stats
 
@@ -178,7 +178,7 @@ runs:
         eas build --local --platform "$PLATFORM" --profile "$PROFILE" --non-interactive --output "$OUTPUT"
 
     - name: Report ccache
-      if: inputs.platform == 'android' && inputs.cache == 'true'
+      if: inputs.platform == 'android' && inputs.cache == 'true' && startsWith(runner.name, 'blacksmith')
       shell: bash
       run: |
         {
