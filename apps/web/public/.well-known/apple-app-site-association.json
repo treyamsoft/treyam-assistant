@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "ARK85ZXQ4Z.com.treyam.assistant",
+          "ARK85ZXQ4Z.com.treyam.assistant.preview",
+          "ARK85ZXQ4Z.com.treyam.assistant.dev"
+        ],
+        "components": [{ "/": "/threads/*" }]
+      }
+    ]
+  }
+}

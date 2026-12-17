@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "treyamuikit"],
+  "apple": {
+    "moduleName": "TreyamUIKit"
+  },
+  "android": {
+    "namespace": ["app", "treyamuikit"],
+    "cxxLibName": "TreyamUIKit"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "treyamhighlights"],
+  "apple": {
+    "moduleName": "TreyamHighlights"
+  },
+  "android": {
+    "namespace": ["app", "treyamhighlights"],
+    "cxxLibName": "TreyamHighlights"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/lexer"]
+}

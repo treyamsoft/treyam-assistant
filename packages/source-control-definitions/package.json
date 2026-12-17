@@ -1,0 +1,22 @@
+{
+  "name": "@treyam/source-control-definitions",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./registry": {
+      "types": "./src/registry.ts",
+      "import": "./src/registry.ts"
+    }
+  },
+  "dependencies": {
+    "@treyam/source-control-azure-devops": "workspace:*",
+    "@treyam/source-control-bitbucket": "workspace:*",
+    "@treyam/source-control-core": "workspace:*",
+    "@treyam/source-control-cursor-origin": "workspace:*",
+    "@treyam/source-control-forgejo": "workspace:*",
+    "@treyam/source-control-gitcafe": "workspace:*",
+    "@treyam/source-control-github": "workspace:*",
+    "@treyam/source-control-gitlab": "workspace:*",
+    "@treyam/source-control-tanstack-source": "workspace:*"
+  }
+}

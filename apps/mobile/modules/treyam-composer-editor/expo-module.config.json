@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["TreyamComposerEditorModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.treyamcomposereditor.TreyamComposerEditorModule"]
+  }
+}

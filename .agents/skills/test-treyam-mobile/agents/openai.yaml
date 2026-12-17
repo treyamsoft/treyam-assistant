@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test TREYAM Mobile"
+  short_description: "Test iOS and Android in TREYAM's Device panel"
+  default_prompt: "Use $test-treyam-mobile to verify the affected native mobile flow through TREYAM's Device panel and AgentDevice."

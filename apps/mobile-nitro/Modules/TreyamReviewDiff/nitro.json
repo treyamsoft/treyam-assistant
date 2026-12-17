@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "treyamreviewdiff"],
+  "apple": {
+    "moduleName": "TreyamReviewDiff"
+  },
+  "android": {
+    "namespace": ["app", "treyamreviewdiff"],
+    "cxxLibName": "TreyamReviewDiff"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

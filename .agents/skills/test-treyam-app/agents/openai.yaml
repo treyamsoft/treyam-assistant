@@ -1,0 +1,4 @@
+interface:
+  display_name: "TREYAM App Testing"
+  short_description: "Test web and desktop in TREYAM's Browser panel"
+  default_prompt: "Use $test-treyam-app to verify the affected web or desktop flow through TREYAM's Browser panel."

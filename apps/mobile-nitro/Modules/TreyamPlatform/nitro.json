@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "treyamplatform"],
+  "apple": {
+    "moduleName": "TreyamPlatform"
+  },
+  "android": {
+    "namespace": ["app", "treyamplatform"],
+    "cxxLibName": "TreyamPlatform"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

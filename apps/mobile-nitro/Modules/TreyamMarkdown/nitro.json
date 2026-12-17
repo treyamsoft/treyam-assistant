@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "treyammarkdown"],
+  "apple": {
+    "moduleName": "TreyamMarkdown"
+  },
+  "android": {
+    "namespace": ["app", "treyammarkdown"],
+    "cxxLibName": "TreyamMarkdown"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/vendor"]
+}

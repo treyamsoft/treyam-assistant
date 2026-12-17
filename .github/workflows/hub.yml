@@ -1,0 +1,43 @@
+name: Hub
+
+on:
+  pull_request:
+    paths:
+      - "apps/hub/**"
+      - ".github/workflows/hub.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/hub/**"
+      - ".github/workflows/hub.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  schema:
+    name: Schema loads on Postgres 16
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply migrations in order
+        env:
+          PGPASSWORD: postgres
+        run: |
+          for f in apps/hub/schema/*.sql; do
+            echo "Applying $f"
+            psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q -f "$f"
+          done

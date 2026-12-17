@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["TreyamVoiceTranscriptionModule"],
+    "podspecPath": "ios/TreyamVoiceTranscription.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.treyamvoicetranscription.TreyamVoiceTranscriptionModule"]
+  }
+}

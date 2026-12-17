@@ -1,0 +1,20 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["treyamhighlights"],
+  "ios": {
+    "iosModuleName": "TreyamHighlightsNative"
+  },
+  "android": {
+    "androidNamespace": ["treyamhighlights"],
+    "androidCxxLibName": "treyamhighlights"
+  },
+  "autolinking": {
+    "TreyamHighlights": {
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridTreyamHighlights"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules", "Vendor"]
+}

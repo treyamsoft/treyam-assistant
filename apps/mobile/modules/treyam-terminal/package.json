@@ -1,0 +1,17 @@
+{
+  "name": "@treyam/mobile-terminal-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "TreyamTerminalModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.treyamterminal.TreyamTerminalModule"
+      ]
+    }
+  }
+}

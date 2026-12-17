@@ -1,0 +1,9 @@
+{
+  "name": "@treyam/mobile-highlights-native",
+  "version": "0.0.0",
+  "private": true,
+  "types": "./src/TreyamHighlights.nitro.ts",
+  "peerDependencies": {
+    "react-native-nitro-modules": "*"
+  }
+}

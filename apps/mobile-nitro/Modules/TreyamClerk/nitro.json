@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "treyamclerk"],
+  "apple": {
+    "moduleName": "TreyamClerk"
+  },
+  "android": {
+    "namespace": ["app", "treyamclerk"],
+    "cxxLibName": "TreyamClerk"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

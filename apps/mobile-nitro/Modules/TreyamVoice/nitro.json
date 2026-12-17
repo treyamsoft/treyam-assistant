@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "treyamvoice"],
+  "apple": {
+    "moduleName": "TreyamVoice"
+  },
+  "android": {
+    "namespace": ["app", "treyamvoice"],
+    "cxxLibName": "TreyamVoice"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

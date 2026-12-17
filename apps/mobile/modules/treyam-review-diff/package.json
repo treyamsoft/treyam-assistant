@@ -1,0 +1,17 @@
+{
+  "name": "@treyam/mobile-review-diff-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "TreyamReviewDiffModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.treyamreviewdiff.TreyamReviewDiffModule"
+      ]
+    }
+  }
+}

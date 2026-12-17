@@ -1,0 +1,133 @@
+import { assert, describe, it } from "@effect/vitest";
+
+import {
+  stripDesktopOriginHeaders,
+  type MainWindowRequestHeaderPolicy,
+} from "./RemoteRequestHeaders.ts";
+
+const packagedPolicy: MainWindowRequestHeaderPolicy = {
+  desktopOrigin: "treyam://app",
+  mainWebContentsId: 42,
+  clerkFrontendApiHostname: "clerk.treyam.in",
+  isDevelopment: false,
+};
+
+describe("RemoteRequestHeaders", () => {
+  it.each(["https://remote.example.com/.well-known/treyam/environment"])(
+    "strips Origin and Sec-Fetch-* on outbound main-window %s requests",
+    (url) => {
+      const headers = stripDesktopOriginHeaders(packagedPolicy, {
+        url,
+        webContentsId: 42,
+        frame: { parent: null },
+        requestHeaders: {
+          Origin: "treyam://app",
+          "Sec-Fetch-Site": "cross-site",
+          "Sec-Fetch-Mode": "cors",
+          "Sec-Fetch-Dest": "empty",
+          "sec-fetch-user": "?1",
+          Authorization: "Bearer secret",
+          DPoP: "proof-jwt",
+        },
+      });
+
+      assert.deepEqual(headers, {
+        Authorization: "Bearer secret",
+        DPoP: "proof-jwt",
+      });
+    },
+  );
+
+  it("strips lowercase origin headers and allows null frames (WebSocket upgrades and workers)", () => {
+    const headers = stripDesktopOriginHeaders(packagedPolicy, {
+      url: "wss://remote.example.com/ws",
+      webContentsId: 42,
+      frame: null,
+      requestHeaders: {
+        origin: "treyam://app",
+        "Sec-Fetch-Site": "cross-site",
+        Upgrade: "websocket",
+      },
+    });
+
+    assert.deepEqual(headers, {
+      Upgrade: "websocket",
+    });
+  });
+
+  it("preserves headers for Clerk frontend API requests", () => {
+    for (const url of ["https://clerk.treyam.in/v1/client", "https://CLERK.TREYAM.IN./v1/client"]) {
+      const headers = stripDesktopOriginHeaders(packagedPolicy, {
+        url,
+        webContentsId: 42,
+        frame: { parent: null },
+        requestHeaders: {
+          Origin: "treyam://app",
+          "Sec-Fetch-Site": "cross-site",
+        },
+      });
+      assert.isUndefined(headers);
+    }
+  });
+
+  it("never touches sandboxed iframes (Origin: null), subframes, or other webContents", () => {
+    assert.isUndefined(
+      stripDesktopOriginHeaders(packagedPolicy, {
+        url: "https://remote.example.com/api/test",
+        webContentsId: 42,
+        frame: { parent: null },
+        requestHeaders: {
+          Origin: "null",
+          "Sec-Fetch-Site": "cross-site",
+        },
+      }),
+    );
+
+    assert.isUndefined(
+      stripDesktopOriginHeaders(packagedPolicy, {
+        url: "https://remote.example.com/api/test",
+        webContentsId: 42,
+        frame: { parent: {} },
+        requestHeaders: {
+          Origin: "treyam://app",
+          "Sec-Fetch-Site": "cross-site",
+        },
+      }),
+    );
+
+    assert.isUndefined(
+      stripDesktopOriginHeaders(packagedPolicy, {
+        url: "https://remote.example.com/api/test",
+        webContentsId: 99,
+        frame: { parent: null },
+        requestHeaders: {
+          Origin: "treyam://app",
+          "Sec-Fetch-Site": "cross-site",
+        },
+      }),
+    );
+
+    assert.isUndefined(
+      stripDesktopOriginHeaders(packagedPolicy, {
+        url: "https://remote.example.com/api/test",
+        webContentsId: undefined,
+        frame: null,
+        requestHeaders: {
+          Origin: "treyam://app",
+          "Sec-Fetch-Site": "cross-site",
+        },
+      }),
+    );
+
+    assert.isUndefined(
+      stripDesktopOriginHeaders(packagedPolicy, {
+        url: "https://remote.example.com/api/test",
+        webContentsId: 42,
+        frame: { parent: null },
+        requestHeaders: {
+          "Sec-Fetch-Site": "cross-site",
+        },
+      }),
+    );
+  });
+});

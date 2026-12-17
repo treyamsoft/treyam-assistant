@@ -1,0 +1,20 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["TreyamNativeControlsModule", "TreyamKeyboardCommandsModule"],
+    "appDelegateSubscribers": [
+      "TreyamWorkspaceOrientationSubscriber",
+      "TreyamMenuDismissTouchGateSubscriber",
+      "TreyamBackgroundGraceSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.treyamnativecontrols.TreyamNativeControlsModule",
+      "expo.modules.treyamnativecontrols.TreyamWorkspaceNavigationModule",
+      "expo.modules.treyamnativecontrols.TreyamKeyboardCommandsModule",
+      "expo.modules.treyamnativecontrols.TreyamFoldPostureModule",
+      "expo.modules.treyamnativecontrols.TreyamSecretInputModule"
+    ]
+  }
+}
